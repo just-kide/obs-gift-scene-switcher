@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGSS — Live Gift Scene Switcher: TikTok LIVE gifts → OBS scenes, alerts and voice</title>
+<meta name="description" content="LGSS (Live Gift Scene Switcher) — a Windows app for TikTok LIVE streamers: viewers' gifts switch OBS scenes, play sounds and alerts, chat is read aloud, and chats from TikTok, Twitch, Kick and YouTube are merged into one.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.svg" alt=""><span>LGSS<small>Live Gift Scene Switcher</small></span></a>
+    <nav class="nav">
+      <a href="#features"><span class="en">Features</span><span class="ru">Возможности</span></a>
+      <a href="#pricing"><span class="en">Pricing</span><span class="ru">Цены</span></a>
+      <a href="#download"><span class="en">Download</span><span class="ru">Скачать</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button data-set="en">EN</button><button data-set="ru">RU</button></div>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div class="eyebrow">LGSS · Live Gift Scene Switcher</div>
+    <h1>
+      <span class="en">Make your TikTok LIVE <span class="grad">react to every gift</span></span>
+      <span class="ru">Пусть ваш эфир в TikTok LIVE <span class="grad">отвечает на каждый подарок</span></span>
+    </h1>
+    <p class="lead">
+      <span class="en">A Windows app that switches OBS scenes, plays sounds and alerts, reads chat aloud and merges the chats of TikTok, Twitch, Kick and YouTube into one — driven by gifts, likes, follows and donations.</span>
+      <span class="ru">Программа для Windows: переключает сцены OBS, включает звуки и алерты, озвучивает чат и собирает чаты TikTok, Twitch, Kick и YouTube в один. Срабатывает на подарки, лайки, подписки и донаты.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/LGSS-Setup.exe"><span class="en">Download for Windows — free</span><span class="ru">Скачать для Windows — бесплатно</span></a>
+      <a class="btn" href="#pricing"><span class="en">PRO — $5 / month</span><span class="ru">PRO — $5 в месяц</span></a>
+    </div>
+    <div class="meta">
+      <span class="en">Windows 10 / 11 · works with OBS Studio and TikTok LIVE Studio</span>
+      <span class="ru">Windows 10 / 11 · работает с OBS Studio и TikTok LIVE Studio</span>
+    </div>
+    <img class="shot" src="img/triggers.png" width="1440" height="900" alt="Gift triggers in the app: a Rose gift switches an OBS scene for 5 seconds">
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="sec"><span class="en">Everything a live stream needs to feel alive</span><span class="ru">Всё, чтобы эфир был живым</span></h2>
+      <p class="sec-sub"><span class="en">Set it up once — then your viewers control the show.</span><span class="ru">Настраиваете один раз — дальше шоу управляют зрители.</span></p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🎁</div>
+          <h3><span class="en">Gift triggers</span><span class="ru">Триггеры подарков</span></h3>
+          <p><span class="en">A gift switches an OBS scene or shows a source for a few seconds, or presses a hotkey. Combos are counted correctly and triggers wait their turn in a queue.</span><span class="ru">Подарок переключает сцену OBS, показывает источник на несколько секунд или нажимает горячую клавишу. Комбо считаются правильно, триггеры идут по очереди.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">🔔</div>
+          <h3><span class="en">Alerts and sounds</span><span class="ru">Алерты и звуки</span></h3>
+          <p><span class="en">A picture, video or sound for any trigger, shown in a browser source in OBS or TikTok LIVE Studio — with chroma key and placement.</span><span class="ru">Картинка, видео или звук на любой триггер — в браузерном источнике OBS или TikTok LIVE Studio, с хромакеем и выбором места.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">🗣️</div>
+          <h3><span class="en">Chat read aloud</span><span class="ru">Озвучка чата</span></h3>
+          <p><span class="en">Comments are read aloud with free voices; Google and ElevenLabs voices in PRO. You can voice only your followers and skip commands.</span><span class="ru">Комментарии читаются бесплатными голосами, в PRO — голосами Google и ElevenLabs. Можно озвучивать только подписчиков и пропускать команды.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">❤️</div>
+          <h3><span class="en">Likes</span><span class="ru">Лайки</span></h3>
+          <p><span class="en">A likes gauge and top likers on screen, triggers for every N likes, and a random gift effect when the stream gets liked.</span><span class="ru">Шкала лайков и топ зрителей на экране, триггеры на каждые N лайков и случайный эффект подарка за лайки.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3><span class="en">One chat for all platforms</span><span class="ru">Общий чат</span><span class="tag pro">PRO</span></h3>
+          <p><span class="en">TikTok, Twitch, Kick and YouTube in one feed — in the app and as an overlay for your stream. Gifts, subs, raids and Super Chats show up too.</span><span class="ru">TikTok, Twitch, Kick и YouTube в одной ленте — в программе и оверлеем на эфире. Подарки, подписки, рейды и Super Chat тоже видны.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">💸</div>
+          <h3><span class="en">Donations and song requests</span><span class="ru">Донаты и заказ песен</span><span class="tag pro">PRO</span></h3>
+          <p><span class="en">Monobank donations (Ukraine) fire their own effects and fill a goal gauge; viewers can order a song with a donation.</span><span class="ru">Донаты Monobank (Украина) запускают свои эффекты и заполняют шкалу сбора, зрители могут заказать песню донатом.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2 class="sec"><span class="en">See every message in one place</span><span class="ru">Все сообщения в одном месте</span></h2>
+        <p class="sec-sub"><span class="en">Streaming to several platforms at once? The unified chat keeps everything together.</span><span class="ru">Ведёте эфир сразу на нескольких площадках? Общий чат собирает всё вместе.</span></p>
+        <ul>
+          <li><span class="en">Each message is marked with its platform</span><span class="ru">У каждого сообщения — значок площадки</span></li>
+          <li><span class="en">Gift combos merge into one line</span><span class="ru">Комбо подарков складываются в одну строку</span></li>
+          <li><span class="en">Overlay for OBS with your font size and look</span><span class="ru">Оверлей для OBS с вашим размером шрифта и видом</span></li>
+          <li><span class="en">Twitch, Kick and YouTube triggers: bits, subs, raids, Super Chats</span><span class="ru">Триггеры Twitch, Kick и YouTube: Bits, подписки, рейды, Super Chat</span></li>
+        </ul>
+      </div>
+      <img class="shot" style="margin:0" src="img/chat.png" width="1440" height="900" alt="Unified chat with messages from TikTok, Twitch, Kick and YouTube">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="sec"><span class="en">Up and running in minutes</span><span class="ru">Запуск за несколько минут</span></h2>
+      <p class="sec-sub"><span class="en">No TikTok password needed — only your public username.</span><span class="ru">Пароль от TikTok не нужен — только ваш публичный ник.</span></p>
+      <div class="steps">
+        <div class="card"><h3><span class="en">Install</span><span class="ru">Установите</span></h3><p><span class="en">Download the installer and enter your TikTok username.</span><span class="ru">Скачайте установщик и введите свой ник в TikTok.</span></p></div>
+        <div class="card"><h3><span class="en">Connect OBS</span><span class="ru">Подключите OBS</span></h3><p><span class="en">Turn on OBS WebSocket and add triggers: which gift does what.</span><span class="ru">Включите OBS WebSocket и добавьте триггеры: какой подарок что делает.</span></p></div>
+        <div class="card"><h3><span class="en">Go live</span><span class="ru">Выходите в эфир</span></h3><p><span class="en">Press “Connect to TikTok LIVE” — your viewers do the rest.</span><span class="ru">Нажмите «Подключиться к TikTok LIVE» — остальное сделают зрители.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2 class="sec"><span class="en">Pricing</span><span class="ru">Цены</span></h2>
+      <p class="sec-sub"><span class="en">The free version has no time limit. PRO removes the limits and adds more platforms.</span><span class="ru">Бесплатная версия без ограничения по времени. PRO снимает лимиты и добавляет площадки.</span></p>
+      <div class="plans">
+        <div class="plan">
+          <h3><span class="en">Free</span><span class="ru">Бесплатно</span></h3>
+          <div class="price">$0</div>
+          <div class="note"><span class="en">Forever</span><span class="ru">Навсегда</span></div>
+          <ul>
+            <li><span class="en">TikTok LIVE: up to 5 gift triggers, likes, follow trigger, inactivity timer, “Protection” mode</span><span class="ru">TikTok LIVE: до 5 триггеров подарков, лайки, «Подписался», таймер неактивности, «Защита»</span></li>
+            <li><span class="en">Chat read aloud with free voices</span><span class="ru">Озвучка чата бесплатными голосами</span></li>
+            <li><span class="en">1 OBS connection</span><span class="ru">1 подключение OBS</span></li>
+            <li><span class="en">Likes gauge, top likers, chat feed in the app</span><span class="ru">Шкала лайков, топ зрителей, лента чата в программе</span></li>
+            <li><span class="en">Alerts with picture, video or sound on 3 triggers</span><span class="ru">Алерты с картинкой, видео или звуком на 3 триггера</span></li>
+          </ul>
+          <a class="btn" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/LGSS-Setup.exe"><span class="en">Download</span><span class="ru">Скачать</span></a>
+        </div>
+        <div class="plan pro">
+          <h3>PRO</h3>
+          <div class="price">$5 <small><span class="en">/ month</span><span class="ru">/ месяц</span></small></div>
+          <div class="note"><span class="en">Cancel anytime · 1 key = 2 computers</span><span class="ru">Отмена в любой момент · 1 ключ = 2 компьютера</span></div>
+          <ul>
+            <li><span class="en">Unlimited gift triggers and “All other gifts”</span><span class="ru">Триггеры без лимита и «Все остальные подарки»</span></li>
+            <li><span class="en">Google and ElevenLabs voices</span><span class="ru">Голоса Google и ElevenLabs</span></li>
+            <li><span class="en">Several OBS connections and profiles</span><span class="ru">Несколько OBS и профили</span></li>
+            <li><span class="en">Twitch, Kick, YouTube and the unified chat overlay</span><span class="ru">Twitch, Kick, YouTube и оверлей общего чата</span></li>
+            <li><span class="en">Unlimited alerts and sounds, Monobank donations, song requests</span><span class="ru">Медиа и звуки без лимита, донаты Monobank, заказ песен</span></li>
+          </ul>
+          <a class="btn primary" href="mailto:vasilenkoed@gmail.com?subject=LGSS%20PRO"><span class="en">Buy PRO — $5 / month</span><span class="ru">Купить PRO — $5 в месяц</span></a>
+        </div>
+      </div>
+      <p class="fine">
+        <span class="en">Prices in USD. Sales tax or VAT may be added at checkout depending on your country. Payments are processed by Creem, our Merchant of Record. 14-day refund on your first payment — see the <a href="refund.html">Refund Policy</a>.</span>
+        <span class="ru">Цены в долларах США. В зависимости от страны при оплате может добавиться налог (VAT / sales tax). Платежи принимает Creem — наш продавец-посредник (Merchant of Record). Возврат первого платежа в течение 14 дней — см. <a href="refund.html">Правила возврата</a>.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap" style="text-align:center">
+      <h2 class="sec"><span class="en">Download</span><span class="ru">Скачать</span></h2>
+      <p class="sec-sub">
+        <span class="en">Free installer for Windows 10 / 11 (64-bit). The app updates itself. Interface language: Russian.</span>
+        <span class="ru">Бесплатный установщик для Windows 10 / 11 (64-bit). Программа обновляется сама. Язык интерфейса: русский.</span>
+      </p>
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/LGSS-Setup.exe"><span class="en">Download the installer</span><span class="ru">Скачать установщик</span></a>
+      <p class="fine"><span class="en">The download starts right away. Files are hosted on GitHub — <a href="https://github.com/just-kide/obs-gift-scene-switcher/releases">all versions and changes</a>.</span><span class="ru">Скачивание начнётся сразу. Файлы лежат на GitHub — <a href="https://github.com/just-kide/obs-gift-scene-switcher/releases">все версии и изменения</a>.</span></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="sec">FAQ</h2>
+      <p class="sec-sub"><span class="en">Something else? Write to us: </span><span class="ru">Остались вопросы? Пишите: </span><a href="mailto:vasilenkoed@gmail.com">vasilenkoed@gmail.com</a></p>
+      <div class="faq">
+        <details>
+          <summary><span class="en">Do I need to give my TikTok password?</span><span class="ru">Нужен ли пароль от TikTok?</span></summary>
+          <p><span class="en">No. The app only needs your public TikTok username to read your live stream’s events. Twitch login is optional and goes through Twitch’s official sign-in page.</span><span class="ru">Нет. Программе нужен только ваш публичный ник, чтобы получать события эфира. Вход в Twitch необязателен и идёт через официальную страницу входа Twitch.</span></p>
+        </details>
+        <details>
+          <summary><span class="en">How do I get PRO after paying?</span><span class="ru">Как получить PRO после оплаты?</span></summary>
+          <p><span class="en">You receive a license key by email right after payment. Paste it in the app under “Settings → PRO subscription”.</span><span class="ru">Сразу после оплаты на почту придёт ключ. Вставьте его в программе: «Настройка → Подписка PRO».</span></p>
+        </details>
+        <details>
+          <summary><span class="en">On how many computers can I use PRO?</span><span class="ru">На скольких компьютерах работает PRO?</span></summary>
+          <p><span class="en">On 2 at the same time. To move it to another computer, press “Deactivate on this PC” in the app.</span><span class="ru">На двух одновременно. Чтобы перенести на другой компьютер, нажмите в программе «Отключить на этом ПК».</span></p>
+        </details>
+        <details>
+          <summary><span class="en">How do I cancel?</span><span class="ru">Как отменить подписку?</span></summary>
+          <p><span class="en">At any time, from the customer portal link in your payment receipt, or write to us. PRO stays active until the end of the period you have paid for; no further charges are made.</span><span class="ru">В любой момент — по ссылке на кабинет покупателя в письме с чеком, или напишите нам. PRO работает до конца оплаченного периода, дальше списаний не будет.</span></p>
+        </details>
+        <details>
+          <summary><span class="en">What happens when PRO ends?</span><span class="ru">Что будет, когда PRO закончится?</span></summary>
+          <p><span class="en">The app keeps working as the free version. Your PRO settings are kept and work again as soon as you renew. PRO never switches off in the middle of a live stream.</span><span class="ru">Программа продолжит работать как бесплатная. Настройки PRO сохраняются и снова заработают после продления. Посреди эфира PRO не отключается.</span></p>
+        </details>
+        <details>
+          <summary><span class="en">Who processes the payment?</span><span class="ru">Кто принимает оплату?</span></summary>
+          <p><span class="en">Creem (creem.io), our Merchant of Record. It handles the payment, taxes and invoices. We never see your card details.</span><span class="ru">Creem (creem.io) — наш продавец-посредник (Merchant of Record). Он принимает платёж, платит налоги и выдаёт чеки. Данные вашей карты мы не видим.</span></p>
+        </details>
+        <details>
+          <summary><span class="en">Is this an official TikTok or OBS product?</span><span class="ru">Это официальный продукт TikTok или OBS?</span></summary>
+          <p><span class="en">No. It is an independent app that works with these services. Platforms can change how they work, which may temporarily break a feature until we update the app.</span><span class="ru">Нет. Это независимая программа, которая работает с этими сервисами. Площадки могут что-то менять у себя — тогда функция может временно не работать, пока мы не обновим программу.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 LGSS · <a href="mailto:vasilenkoed@gmail.com">vasilenkoed@gmail.com</a></div>
+      <nav>
+        <a href="terms.html"><span class="en">Terms of Service</span><span class="ru">Условия использования</span></a>
+        <a href="privacy.html"><span class="en">Privacy Policy</span><span class="ru">Конфиденциальность</span></a>
+        <a href="refund.html"><span class="en">Refund Policy</span><span class="ru">Возврат средств</span></a>
+      </nav>
+    </div>
+    <p class="disclaimer">
+      <span class="en">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google, ElevenLabs and Monobank are trademarks of their respective owners. This app is not affiliated with, endorsed or sponsored by them.</span>
+      <span class="ru">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google, ElevenLabs и Monobank — товарные знаки их владельцев. Программа не связана с ними и не одобрена ими.</span>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
