@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="../style.css?v=d2fda062">
+<link rel="stylesheet" href="../style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">До вмісту</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="Меню">
       <a href="#demo">Спробувати</a>
       <a href="#features">Можливості</a>
+      <a href="#videos">Відео</a>
       <a href="#pricing">Ціни</a>
       <a href="#faq">Питання</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">Завантажити</a>
     <details class="menu nav-menu">
       <summary aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">Спробувати</a><a href="#features">Можливості</a><a href="#pricing">Ціни</a><a href="#faq">Питання</a><a href="#download">Завантажити</a></div>
+      <div class="menu-list"><a href="#demo">Спробувати</a><a href="#features">Можливості</a><a href="#videos">Відео</a><a href="#pricing">Ціни</a><a href="#faq">Питання</a><a href="#download">Завантажити</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>Подивіться, як усе налаштувати</h2>
+      <p class="sub">Чотири відео приблизно по хвилині: від першого запуску до ефіру з алертами, оверлеями та голосуванням. Із субтитрами.</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../video/uk-1.webp?v=5396c2f4" src="../video/uk-1.mp4?v=765f5958"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Дивитися</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="../video/uk-1.mp4?v=765f5958" data-poster="../video/uk-1.webp?v=5396c2f4" aria-current="true"><i aria-hidden="true"></i><span><b>Перший запуск</b>Додайте оверлей в ефір і побачте перший алерт.</span><time>1:25</time></a></li>
+          <li><a href="../video/uk-2.mp4?v=cb5b1e62" data-poster="../video/uk-2.webp?v=0019003c"><i aria-hidden="true"></i><span><b>Тригери на подарунки</b>Оберіть подарунок і вирішіть, що станеться, коли його надішлють.</span><time>1:08</time></a></li>
+          <li><a href="../video/uk-3.mp4?v=973887b8" data-poster="../video/uk-3.webp?v=0727014b"><i aria-hidden="true"></i><span><b>Оверлеї для ефіру</b>Розставте мишею ціль ефіру, чат і топ за лайками.</span><time>1:00</time></a></li>
+          <li><a href="../video/uk-4.mp4?v=0ce60a3d" data-poster="../video/uk-4.webp?v=8c5fc325"><i aria-hidden="true"></i><span><b>Озвучка чату та віджети</b>Увімкніть читання коментарів, голосування, сабатон-таймер і колесо фортуни.</span><time>1:05</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>Ціни</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'uk'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} надсилає {gift} ×{count}","thanks":"Дякую, {nick}!","chatText":"{nick}: {message}","likesText":"{count} лайків! Дякую, {nick}!","goal":"На новий мікрофон","wheel":"Колесо фортуни","poll":"У що граємо далі?","timer":"Стрім триватиме ще","hello":"привіт","dance":"!танець","draw":"Розіграш за лайками","followed":"Новий підписник","newFollower":"Новий підписник","test":"Тест","you":"Глядач","chat":["Привіт! Як справи?","Чудовий стрім!","🔥🔥🔥","Увімкни улюблену пісню","1","❤️❤️","2","!танець","😂😂"],"sector0":"Танець","sector1":"Пісня","sector2":"Загадка","sector3":"Віджимання","sector4":"Жарт","sector5":"Приз","scene":"Космос","inApp":"Цей розділ є в програмі, у демо його вимкнено","noFiles":"У демо файли не завантажуються"}; window.UI_TEXT = {"scene":"Сцена: {0}","keys":"Клавіші: {0}"};</script>
-<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/data.js?v=cd4b670a"></script>
 <script defer src="../demo/server.js?v=8a3485f6"></script>
-<script defer src="../app.js?v=11872221"></script>
+<script defer src="../app.js?v=ebc38e0c"></script>
 </body>
 </html>

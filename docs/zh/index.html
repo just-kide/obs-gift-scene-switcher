@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="../style.css?v=d2fda062">
+<link rel="stylesheet" href="../style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">跳到内容</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="菜单">
       <a href="#demo">试用</a>
       <a href="#features">功能</a>
+      <a href="#videos">视频</a>
       <a href="#pricing">价格</a>
       <a href="#faq">问题</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">下载</a>
     <details class="menu nav-menu">
       <summary aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">试用</a><a href="#features">功能</a><a href="#pricing">价格</a><a href="#faq">问题</a><a href="#download">下载</a></div>
+      <div class="menu-list"><a href="#demo">试用</a><a href="#features">功能</a><a href="#videos">视频</a><a href="#pricing">价格</a><a href="#faq">问题</a><a href="#download">下载</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>看看如何完成设置</h2>
+      <p class="sub">四个视频，每个约一分钟：从首次启动，到带有提醒、叠加层和投票的直播。英语讲解，配英文字幕。</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../video/en-1.webp?v=2ebeaded" src="../video/en-1.mp4?v=6702bd7b"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>观看</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="../video/en-1.mp4?v=6702bd7b" data-poster="../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>首次启动</b>把叠加层添加到直播，看到你的第一个提醒。</span><time>1:14</time></a></li>
+          <li><a href="../video/en-2.mp4?v=00a88b0b" data-poster="../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>礼物触发器</b>选择一个礼物，决定收到它时会发生什么。</span><time>0:59</time></a></li>
+          <li><a href="../video/en-3.mp4?v=16f24986" data-poster="../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>直播叠加层</b>用鼠标摆放直播目标、聊天和点赞榜。</span><time>0:52</time></a></li>
+          <li><a href="../video/en-4.mp4?v=6c2ffb03" data-poster="../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>聊天朗读和小组件</b>开启评论朗读、投票、续时倒计时和幸运转盘。</span><time>0:59</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>价格</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'zh'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} 送出 {gift} ×{count}","thanks":"谢谢你，{nick}！","chatText":"{nick}: {message}","likesText":"{count} 个赞！谢谢你，{nick}！","goal":"为了新麦克风","wheel":"幸运转盘","poll":"接下来玩什么？","timer":"直播还将持续","hello":"你好","dance":"!跳舞","draw":"点赞抽奖","followed":"新关注者","newFollower":"新关注者","test":"测试","you":"观众","chat":["你好！最近怎么样？","直播真棒！","🔥🔥🔥","放我最喜欢的歌","1","❤️❤️","2","!跳舞","😂😂"],"sector0":"跳舞","sector1":"唱歌","sector2":"猜谜","sector3":"俯卧撑","sector4":"笑话","sector5":"奖品","scene":"太空","inApp":"此部分在程序中可用，演示中已关闭","noFiles":"演示中无法上传文件","font":"\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif"}; window.UI_TEXT = {"scene":"场景：{0}","keys":"按键：{0}"};</script>
-<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/data.js?v=cd4b670a"></script>
 <script defer src="../demo/server.js?v=8a3485f6"></script>
-<script defer src="../app.js?v=11872221"></script>
+<script defer src="../app.js?v=ebc38e0c"></script>
 </body>
 </html>

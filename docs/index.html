@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=d2fda062">
+<link rel="stylesheet" href="style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="Menu">
       <a href="#demo">Try it</a>
       <a href="#features">Features</a>
+      <a href="#videos">Videos</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">Download</a>
     <details class="menu nav-menu">
       <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">Try it</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#download">Download</a></div>
+      <div class="menu-list"><a href="#demo">Try it</a><a href="#features">Features</a><a href="#videos">Videos</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#download">Download</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>See how to set it all up</h2>
+      <p class="sub">Four videos, about a minute each: from the first launch to a stream with alerts, overlays and polls. With captions.</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="video/en-1.webp?v=2ebeaded" src="video/en-1.mp4?v=6702bd7b"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="video/en-1.mp4?v=6702bd7b" data-poster="video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>First launch</b>Add the overlay to your stream and see your first alert.</span><time>1:14</time></a></li>
+          <li><a href="video/en-2.mp4?v=00a88b0b" data-poster="video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>Gift triggers</b>Pick a gift and decide what happens when a viewer sends it.</span><time>0:59</time></a></li>
+          <li><a href="video/en-3.mp4?v=16f24986" data-poster="video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>Stream overlays</b>Place the stream goal, chat and top likers with your mouse.</span><time>0:52</time></a></li>
+          <li><a href="video/en-4.mp4?v=6c2ffb03" data-poster="video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>Chat voice and widgets</b>Turn on comment reading, a poll, the subathon timer and the wheel of fortune.</span><time>0:59</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>Pricing</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'en'; window.DEMO_BASE = new URL('', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} sent {gift} ×{count}","thanks":"Thank you, {nick}!","chatText":"{nick}: {message}","likesText":"{count} likes! Thank you, {nick}!","goal":"For a new microphone","wheel":"Wheel of fortune","poll":"What do we play next?","timer":"The stream goes on for","hello":"hello","dance":"!dance","draw":"Draw by likes","followed":"New follower","newFollower":"New follower","test":"Test","you":"Viewer","chat":["Hi! How are you?","Great stream!","🔥🔥🔥","Play my favorite song","1","❤️❤️","2","!dance","😂😂"],"sector0":"Dance","sector1":"Song","sector2":"Riddle","sector3":"Push-ups","sector4":"Joke","sector5":"Prize","scene":"Space","inApp":"This section is in the app, it is switched off in the demo","noFiles":"Files can't be uploaded in the demo"}; window.UI_TEXT = {"scene":"Scene: {0}","keys":"Keys: {0}"};</script>
-<script defer src="demo/data.js?v=ef39f46b"></script>
+<script defer src="demo/data.js?v=cd4b670a"></script>
 <script defer src="demo/server.js?v=8a3485f6"></script>
-<script defer src="app.js?v=11872221"></script>
+<script defer src="app.js?v=ebc38e0c"></script>
 </body>
 </html>

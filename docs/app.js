@@ -44,6 +44,34 @@
   S.on('scene', function (name) { scene = name; phone.classList.toggle('space', !!name); if (name) note(UI.scene.replace('{0}', name)); });
   S.on('keys', function (keys) { note(UI.keys.replace('{0}', keys)); });
 
+  // Video lessons: one player, the list picks what it plays, the next one follows by itself.
+  var video = $('video'), stage = $('vidStage'), lessons = all('#vidList a');
+  function lesson(a) {
+    lessons.forEach(function (x) { if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+    video.poster = a.dataset.poster; video.src = a.href;
+  }
+  function cover(on) { stage.classList.toggle('cover', on); video.controls = !on; }
+  function play() { cover(false); var p = video.play(); if (p) p.catch(function () {}); }
+  cover(true);
+  $('vidPlay').addEventListener('click', function () { play(); video.focus({preventScroll: true}); });
+  video.addEventListener('click', function () { if (stage.classList.contains('cover')) play(); });
+  lessons.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (a.getAttribute('aria-current') && !video.paused) { video.pause(); return; }
+      if (!a.getAttribute('aria-current')) lesson(a);
+      play();
+      var top = stage.getBoundingClientRect().top - 78;
+      if (top < 0) scrollBy({top: top, behavior: 'smooth'});
+    });
+  });
+  ['play', 'pause'].forEach(function (n) { video.addEventListener(n, function () { stage.parentNode.classList.toggle('playing', !video.paused); }); });
+  video.addEventListener('ended', function () {
+    var i = lessons.findIndex(function (a) { return a.getAttribute('aria-current'); }) + 1;
+    if (i < lessons.length) { lesson(lessons[i]); play(); } else { lesson(lessons[0]); cover(true); }
+  });
+
   $('danceWord').textContent = window.DEMO_TEXT.dance;
   var acts = {
     chat: function () { S.chat(window.DEMO_TEXT.dance); }, like: function () { S.like(20); }, follow: function () { S.follow(); },

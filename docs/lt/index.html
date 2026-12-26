@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="../style.css?v=d2fda062">
+<link rel="stylesheet" href="../style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">Prie turinio</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="Meniu">
       <a href="#demo">Išbandyti</a>
       <a href="#features">Galimybės</a>
+      <a href="#videos">Vaizdo įrašai</a>
       <a href="#pricing">Kainos</a>
       <a href="#faq">Klausimai</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">Atsisiųsti</a>
     <details class="menu nav-menu">
       <summary aria-label="Meniu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">Išbandyti</a><a href="#features">Galimybės</a><a href="#pricing">Kainos</a><a href="#faq">Klausimai</a><a href="#download">Atsisiųsti</a></div>
+      <div class="menu-list"><a href="#demo">Išbandyti</a><a href="#features">Galimybės</a><a href="#videos">Vaizdo įrašai</a><a href="#pricing">Kainos</a><a href="#faq">Klausimai</a><a href="#download">Atsisiųsti</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>Pažiūrėkite, kaip viską nustatyti</h2>
+      <p class="sub">Keturi maždaug minutės trukmės vaizdo įrašai: nuo pirmo paleidimo iki eterio su pranešimais, perdangomis ir balsavimu. Anglų kalba, su subtitrais.</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../video/en-1.webp?v=2ebeaded" src="../video/en-1.mp4?v=6702bd7b"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Žiūrėti</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="../video/en-1.mp4?v=6702bd7b" data-poster="../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>Pirmas paleidimas</b>Pridėkite perdangą prie eterio ir pamatykite pirmą pranešimą.</span><time>1:14</time></a></li>
+          <li><a href="../video/en-2.mp4?v=00a88b0b" data-poster="../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>Dovanų trigeriai</b>Pasirinkite dovaną ir nuspręskite, kas nutiks, kai ją atsiųs.</span><time>0:59</time></a></li>
+          <li><a href="../video/en-3.mp4?v=16f24986" data-poster="../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>Perdangos eteriui</b>Pele išdėstykite transliacijos tikslą, pokalbį ir daugiausia paspaudusių „patinka“ sąrašą.</span><time>0:52</time></a></li>
+          <li><a href="../video/en-4.mp4?v=6c2ffb03" data-poster="../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>Pokalbio balsas ir valdikliai</b>Įjunkite komentarų skaitymą, balsavimą, subatono laikmatį ir sėkmės ratą.</span><time>0:59</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>Kainos</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'lt'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} siunčia {gift} ×{count}","thanks":"Ačiū, {nick}!","chatText":"{nick}: {message}","likesText":"{count} patiktukų! Ačiū, {nick}!","goal":"Naujam mikrofonui","wheel":"Sėkmės ratas","poll":"Ką žaisime toliau?","timer":"Eteris tęsis dar","hello":"labas","dance":"!šokis","draw":"Patiktukų žaidimas","followed":"Naujas sekėjas","newFollower":"Naujas sekėjas","test":"Testas","you":"Žiūrovas","chat":["Labas! Kaip sekasi?","Puikus eteris!","🔥🔥🔥","Paleisk mano mėgstamą dainą","1","❤️❤️","2","!šokis","😂😂"],"sector0":"Šokis","sector1":"Daina","sector2":"Mįslė","sector3":"Atsispaudimai","sector4":"Anekdotas","sector5":"Prizas","scene":"Kosmosas","inApp":"Ši dalis yra programoje, demonstracijoje ji išjungta","noFiles":"Demonstracijoje failų įkelti negalima"}; window.UI_TEXT = {"scene":"Scena: {0}","keys":"Klavišai: {0}"};</script>
-<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/data.js?v=cd4b670a"></script>
 <script defer src="../demo/server.js?v=8a3485f6"></script>
-<script defer src="../app.js?v=11872221"></script>
+<script defer src="../app.js?v=ebc38e0c"></script>
 </body>
 </html>

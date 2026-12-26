@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="../style.css?v=d2fda062">
+<link rel="stylesheet" href="../style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="Menu">
       <a href="#demo">Essayer</a>
       <a href="#features">Fonctions</a>
+      <a href="#videos">Vidéos</a>
       <a href="#pricing">Tarifs</a>
       <a href="#faq">Questions</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">Télécharger</a>
     <details class="menu nav-menu">
       <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">Essayer</a><a href="#features">Fonctions</a><a href="#pricing">Tarifs</a><a href="#faq">Questions</a><a href="#download">Télécharger</a></div>
+      <div class="menu-list"><a href="#demo">Essayer</a><a href="#features">Fonctions</a><a href="#videos">Vidéos</a><a href="#pricing">Tarifs</a><a href="#faq">Questions</a><a href="#download">Télécharger</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>Voyez comment tout configurer</h2>
+      <p class="sub">Quatre vidéos d&#x27;environ une minute : du premier lancement à un direct avec alertes, overlays et sondages. En anglais, avec sous-titres.</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../video/en-1.webp?v=2ebeaded" src="../video/en-1.mp4?v=6702bd7b"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Regarder</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="../video/en-1.mp4?v=6702bd7b" data-poster="../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>Premier lancement</b>Ajoutez l&#x27;overlay à votre direct et voyez votre première alerte.</span><time>1:14</time></a></li>
+          <li><a href="../video/en-2.mp4?v=00a88b0b" data-poster="../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>Déclencheurs de cadeaux</b>Choisissez un cadeau et décidez de ce qui se passe quand on l&#x27;envoie.</span><time>0:59</time></a></li>
+          <li><a href="../video/en-3.mp4?v=16f24986" data-poster="../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>Overlays pour le direct</b>Placez à la souris l&#x27;objectif du live, le chat et le top des likes.</span><time>0:52</time></a></li>
+          <li><a href="../video/en-4.mp4?v=6c2ffb03" data-poster="../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>Voix du chat et widgets</b>Activez la lecture des commentaires, un sondage, le minuteur subathon et la roue de la fortune.</span><time>0:59</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>Tarifs</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'fr'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} envoie {gift} ×{count}","thanks":"Merci, {nick} !","chatText":"{nick}: {message}","likesText":"{count} likes ! Merci, {nick} !","goal":"Pour un nouveau micro","wheel":"Roue de la fortune","poll":"On joue à quoi ensuite ?","timer":"Le direct dure encore","hello":"bonjour","dance":"!danse","draw":"Tirage par likes","followed":"Nouveau follower","newFollower":"Nouveau follower","test":"Test","you":"Spectateur","chat":["Salut ! Ça va ?","Super direct !","🔥🔥🔥","Mets ma chanson préférée","1","❤️❤️","2","!danse","😂😂"],"sector0":"Danse","sector1":"Chanson","sector2":"Devinette","sector3":"Pompes","sector4":"Blague","sector5":"Prix","scene":"Espace","inApp":"Cette section existe dans le logiciel, elle est désactivée dans la démo","noFiles":"Impossible d'envoyer des fichiers dans la démo"}; window.UI_TEXT = {"scene":"Scène : {0}","keys":"Touches : {0}"};</script>
-<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/data.js?v=cd4b670a"></script>
 <script defer src="../demo/server.js?v=8a3485f6"></script>
-<script defer src="../app.js?v=11872221"></script>
+<script defer src="../app.js?v=ebc38e0c"></script>
 </body>
 </html>

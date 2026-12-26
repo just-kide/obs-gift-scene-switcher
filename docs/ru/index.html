@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="../style.css?v=d2fda062">
+<link rel="stylesheet" href="../style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="Меню">
       <a href="#demo">Попробовать</a>
       <a href="#features">Возможности</a>
+      <a href="#videos">Видео</a>
       <a href="#pricing">Цены</a>
       <a href="#faq">Вопросы</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">Скачать</a>
     <details class="menu nav-menu">
       <summary aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">Попробовать</a><a href="#features">Возможности</a><a href="#pricing">Цены</a><a href="#faq">Вопросы</a><a href="#download">Скачать</a></div>
+      <div class="menu-list"><a href="#demo">Попробовать</a><a href="#features">Возможности</a><a href="#videos">Видео</a><a href="#pricing">Цены</a><a href="#faq">Вопросы</a><a href="#download">Скачать</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>Посмотрите, как всё настроить</h2>
+      <p class="sub">Четыре видео примерно по минуте: от первого запуска до эфира с алертами, оверлеями и голосованием. На английском, с субтитрами.</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../video/en-1.webp?v=2ebeaded" src="../video/en-1.mp4?v=6702bd7b"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Смотреть</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="../video/en-1.mp4?v=6702bd7b" data-poster="../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>Первый запуск</b>Добавьте оверлей в эфир и увидьте первый алерт.</span><time>1:14</time></a></li>
+          <li><a href="../video/en-2.mp4?v=00a88b0b" data-poster="../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>Триггеры на подарки</b>Выберите подарок и решите, что произойдёт, когда его пришлют.</span><time>0:59</time></a></li>
+          <li><a href="../video/en-3.mp4?v=16f24986" data-poster="../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>Оверлеи для эфира</b>Расставьте мышью цель эфира, чат и топ по лайкам.</span><time>0:52</time></a></li>
+          <li><a href="../video/en-4.mp4?v=6c2ffb03" data-poster="../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>Озвучка чата и виджеты</b>Включите чтение комментариев, голосование, сабатон-таймер и колесо удачи.</span><time>0:59</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>Цены</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'ru'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} отправляет {gift} ×{count}","thanks":"Спасибо, {nick}!","chatText":"{nick}: {message}","likesText":"{count} лайков! Спасибо, {nick}!","goal":"На новый микрофон","wheel":"Колесо удачи","poll":"Во что играем дальше?","timer":"Стрим продлится ещё","hello":"привет","dance":"!танец","draw":"Розыгрыш по лайкам","followed":"Новый подписчик","newFollower":"Новый подписчик","test":"Тест","you":"Зритель","chat":["Привет! Как дела?","Отличный стрим!","🔥🔥🔥","Включи любимую песню","1","❤️❤️","2","!танец","😂😂"],"sector0":"Танец","sector1":"Песня","sector2":"Загадка","sector3":"Отжимания","sector4":"Шутка","sector5":"Приз","scene":"Космос","inApp":"Этот раздел есть в программе, в демо он выключен","noFiles":"В демо файлы не загружаются"}; window.UI_TEXT = {"scene":"Сцена: {0}","keys":"Клавиши: {0}"};</script>
-<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/data.js?v=cd4b670a"></script>
 <script defer src="../demo/server.js?v=8a3485f6"></script>
-<script defer src="../app.js?v=11872221"></script>
+<script defer src="../app.js?v=ebc38e0c"></script>
 </body>
 </html>

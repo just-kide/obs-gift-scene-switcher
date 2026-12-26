@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="../style.css?v=d2fda062">
+<link rel="stylesheet" href="../style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="メニュー">
       <a href="#demo">試す</a>
       <a href="#features">機能</a>
+      <a href="#videos">動画</a>
       <a href="#pricing">料金</a>
       <a href="#faq">質問</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">ダウンロード</a>
     <details class="menu nav-menu">
       <summary aria-label="メニュー"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">試す</a><a href="#features">機能</a><a href="#pricing">料金</a><a href="#faq">質問</a><a href="#download">ダウンロード</a></div>
+      <div class="menu-list"><a href="#demo">試す</a><a href="#features">機能</a><a href="#videos">動画</a><a href="#pricing">料金</a><a href="#faq">質問</a><a href="#download">ダウンロード</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>設定の流れを動画で見る</h2>
+      <p class="sub">1本約1分の動画が4本。初回起動から、アラート、オーバーレイ、投票のある配信まで紹介します。英語音声、英語字幕です。</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../video/en-1.webp?v=2ebeaded" src="../video/en-1.mp4?v=6702bd7b"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>再生</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="../video/en-1.mp4?v=6702bd7b" data-poster="../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>初回起動</b>オーバーレイを配信に追加して、最初のアラートを確認します。</span><time>1:14</time></a></li>
+          <li><a href="../video/en-2.mp4?v=00a88b0b" data-poster="../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>ギフトのトリガー</b>ギフトを選び、届いたときに何が起きるかを決めます。</span><time>0:59</time></a></li>
+          <li><a href="../video/en-3.mp4?v=16f24986" data-poster="../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>配信用オーバーレイ</b>配信目標、チャット、いいね上位をマウスで配置します。</span><time>0:52</time></a></li>
+          <li><a href="../video/en-4.mp4?v=6c2ffb03" data-poster="../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>チャット読み上げとウィジェット</b>コメント読み上げ、投票、サブアソンタイマー、ラッキーホイールを使います。</span><time>0:59</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>料金</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'ja'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} が {gift} ×{count} を贈りました","thanks":"ありがとう、{nick}！","chatText":"{nick}: {message}","likesText":"{count} いいね！ありがとう、{nick}！","goal":"新しいマイクのために","wheel":"ラッキーホイール","poll":"次は何をプレイする？","timer":"配信は残り","hello":"こんにちは","dance":"!ダンス","draw":"いいね抽選","followed":"新しいフォロワー","newFollower":"新しいフォロワー","test":"テスト","you":"視聴者","chat":["こんにちは！元気？","最高の配信！","🔥🔥🔥","好きな曲を流して","1","❤️❤️","2","!ダンス","😂😂"],"sector0":"ダンス","sector1":"歌","sector2":"なぞなぞ","sector3":"腕立て伏せ","sector4":"ジョーク","sector5":"賞品","scene":"宇宙","inApp":"この画面はアプリにあります。デモではオフです","noFiles":"デモではファイルをアップロードできません","font":"\"Segoe UI\", \"Yu Gothic UI\", \"Meiryo UI\", \"Meiryo\", sans-serif"}; window.UI_TEXT = {"scene":"シーン：{0}","keys":"キー：{0}"};</script>
-<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/data.js?v=cd4b670a"></script>
 <script defer src="../demo/server.js?v=8a3485f6"></script>
-<script defer src="../app.js?v=11872221"></script>
+<script defer src="../app.js?v=ebc38e0c"></script>
 </body>
 </html>

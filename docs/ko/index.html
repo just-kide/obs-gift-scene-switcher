@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="../style.css?v=d2fda062">
+<link rel="stylesheet" href="../style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="메뉴">
       <a href="#demo">체험</a>
       <a href="#features">기능</a>
+      <a href="#videos">영상</a>
       <a href="#pricing">가격</a>
       <a href="#faq">질문</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">다운로드</a>
     <details class="menu nav-menu">
       <summary aria-label="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">체험</a><a href="#features">기능</a><a href="#pricing">가격</a><a href="#faq">질문</a><a href="#download">다운로드</a></div>
+      <div class="menu-list"><a href="#demo">체험</a><a href="#features">기능</a><a href="#videos">영상</a><a href="#pricing">가격</a><a href="#faq">질문</a><a href="#download">다운로드</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>설정 과정을 영상으로 보세요</h2>
+      <p class="sub">약 1분짜리 영상 4편입니다. 첫 실행부터 알림, 오버레이, 투표가 있는 방송까지 보여 드립니다. 영어 음성과 영어 자막입니다.</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../video/en-1.webp?v=2ebeaded" src="../video/en-1.mp4?v=6702bd7b"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>보기</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="../video/en-1.mp4?v=6702bd7b" data-poster="../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>첫 실행</b>방송에 오버레이를 추가하고 첫 알림을 확인하세요.</span><time>1:14</time></a></li>
+          <li><a href="../video/en-2.mp4?v=00a88b0b" data-poster="../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>선물 트리거</b>선물을 고르고, 받았을 때 무슨 일이 일어날지 정하세요.</span><time>0:59</time></a></li>
+          <li><a href="../video/en-3.mp4?v=16f24986" data-poster="../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>방송용 오버레이</b>방송 목표, 채팅, 좋아요 순위를 마우스로 배치하세요.</span><time>0:52</time></a></li>
+          <li><a href="../video/en-4.mp4?v=6c2ffb03" data-poster="../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>채팅 읽어주기와 위젯</b>댓글 읽기, 투표, 서브어손 타이머, 행운의 룰렛을 켜세요.</span><time>0:59</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>가격</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'ko'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} 님이 {gift} ×{count} 선물","thanks":"고마워요, {nick}!","chatText":"{nick}: {message}","likesText":"좋아요 {count}개! 고마워요, {nick}!","goal":"새 마이크를 위해","wheel":"행운의 룰렛","poll":"다음엔 뭐 할까요?","timer":"방송이 계속되는 시간","hello":"안녕","dance":"!댄스","draw":"좋아요 추첨","followed":"새 팔로워","newFollower":"새 팔로워","test":"테스트","you":"시청자","chat":["안녕! 잘 지내?","방송 최고예요!","🔥🔥🔥","좋아하는 노래 틀어줘","1","❤️❤️","2","!댄스","😂😂"],"sector0":"댄스","sector1":"노래","sector2":"수수께끼","sector3":"팔굽혀펴기","sector4":"농담","sector5":"상품","scene":"우주","inApp":"이 부분은 프로그램에 있으며 데모에서는 꺼져 있습니다","noFiles":"데모에서는 파일을 올릴 수 없습니다","font":"\"Segoe UI\", \"Malgun Gothic\", sans-serif"}; window.UI_TEXT = {"scene":"장면: {0}","keys":"키: {0}"};</script>
-<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/data.js?v=cd4b670a"></script>
 <script defer src="../demo/server.js?v=8a3485f6"></script>
-<script defer src="../app.js?v=11872221"></script>
+<script defer src="../app.js?v=ebc38e0c"></script>
 </body>
 </html>

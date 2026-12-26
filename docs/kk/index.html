@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="../style.css?v=d2fda062">
+<link rel="stylesheet" href="../style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="Мәзір">
       <a href="#demo">Көріп шығу</a>
       <a href="#features">Мүмкіндіктер</a>
+      <a href="#videos">Бейнелер</a>
       <a href="#pricing">Бағалар</a>
       <a href="#faq">Сұрақтар</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">Жүктеу</a>
     <details class="menu nav-menu">
       <summary aria-label="Мәзір"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">Көріп шығу</a><a href="#features">Мүмкіндіктер</a><a href="#pricing">Бағалар</a><a href="#faq">Сұрақтар</a><a href="#download">Жүктеу</a></div>
+      <div class="menu-list"><a href="#demo">Көріп шығу</a><a href="#features">Мүмкіндіктер</a><a href="#videos">Бейнелер</a><a href="#pricing">Бағалар</a><a href="#faq">Сұрақтар</a><a href="#download">Жүктеу</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>Бәрін қалай баптау керегін көріңіз</h2>
+      <p class="sub">Әрқайсысы шамамен бір минуттық төрт бейне: алғашқы іске қосудан алерт, оверлей және дауыс беруі бар эфирге дейін. Ағылшын тілінде, субтитрмен.</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../video/en-1.webp?v=2ebeaded" src="../video/en-1.mp4?v=6702bd7b"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Көру</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="../video/en-1.mp4?v=6702bd7b" data-poster="../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>Алғашқы іске қосу</b>Оверлейді эфирге қосып, алғашқы алертті көріңіз.</span><time>1:14</time></a></li>
+          <li><a href="../video/en-2.mp4?v=00a88b0b" data-poster="../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>Сыйлық триггерлері</b>Сыйлықты таңдап, оны жібергенде не болатынын шешіңіз.</span><time>0:59</time></a></li>
+          <li><a href="../video/en-3.mp4?v=16f24986" data-poster="../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>Эфирге арналған оверлейлер</b>Эфир мақсатын, чатты және лайк бойынша топты тышқанмен орналастырыңыз.</span><time>0:52</time></a></li>
+          <li><a href="../video/en-4.mp4?v=6c2ffb03" data-poster="../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>Чатты дауыстау және виджеттер</b>Пікірлерді оқуды, дауыс беруді, сабатон-таймерді және сәттілік дөңгелегін қосыңыз.</span><time>0:59</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>Бағалар</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'kk'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} {gift} ×{count} жіберді","thanks":"Рақмет, {nick}!","chatText":"{nick}: {message}","likesText":"{count} лайк! Рақмет, {nick}!","goal":"Жаңа микрофонға","wheel":"Сәттілік дөңгелегі","poll":"Әрі қарай не ойнаймыз?","timer":"Стрим әлі жалғасады","hello":"сәлем","dance":"!би","draw":"Лайктар бойынша ұтыс","followed":"Жаңа жазылушы","newFollower":"Жаңа жазылушы","test":"Тест","you":"Көрермен","chat":["Сәлем! Қалайсың?","Керемет стрим!","🔥🔥🔥","Сүйікті әнімді қосшы","1","❤️❤️","2","!би","😂😂"],"sector0":"Би","sector1":"Ән","sector2":"Жұмбақ","sector3":"Еденнен итерілу","sector4":"Әзіл","sector5":"Жүлде","scene":"Ғарыш","inApp":"Бұл бөлім бағдарламада бар, демода өшірілген","noFiles":"Демода файл жүктеуге болмайды"}; window.UI_TEXT = {"scene":"Сахна: {0}","keys":"Пернелер: {0}"};</script>
-<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/data.js?v=cd4b670a"></script>
 <script defer src="../demo/server.js?v=8a3485f6"></script>
-<script defer src="../app.js?v=11872221"></script>
+<script defer src="../app.js?v=ebc38e0c"></script>
 </body>
 </html>

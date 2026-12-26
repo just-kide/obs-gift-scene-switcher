@@ -42,7 +42,7 @@
   if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="../style.css?v=d2fda062">
+<link rel="stylesheet" href="../style.css?v=28fb360c">
 </head>
 <body>
 <a class="skip" href="#main">Uz saturu</a>
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="Izvēlne">
       <a href="#demo">Izmēģināt</a>
       <a href="#features">Iespējas</a>
+      <a href="#videos">Video</a>
       <a href="#pricing">Cenas</a>
       <a href="#faq">Jautājumi</a>
     </nav>
@@ -63,7 +64,7 @@
     <a class="btn small primary head-cta" href="#download">Lejupielādēt</a>
     <details class="menu nav-menu">
       <summary aria-label="Izvēlne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-      <div class="menu-list"><a href="#demo">Izmēģināt</a><a href="#features">Iespējas</a><a href="#pricing">Cenas</a><a href="#faq">Jautājumi</a><a href="#download">Lejupielādēt</a></div>
+      <div class="menu-list"><a href="#demo">Izmēģināt</a><a href="#features">Iespējas</a><a href="#videos">Video</a><a href="#pricing">Cenas</a><a href="#faq">Jautājumi</a><a href="#download">Lejupielādēt</a></div>
     </details>
   </div>
 </header>
@@ -195,6 +196,25 @@
     </div>
   </section>
 
+  <section id="videos">
+    <div class="wrap">
+      <h2>Skatieties, kā visu iestatīt</h2>
+      <p class="sub">Četri apmēram minūti gari video: no pirmās palaišanas līdz ēteram ar paziņojumiem, pārklājumiem un balsojumu. Angļu valodā, ar subtitriem.</p>
+      <div class="vids">
+        <div class="vid-stage" id="vidStage">
+          <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../video/en-1.webp?v=2ebeaded" src="../video/en-1.mp4?v=6702bd7b"></video>
+          <button type="button" class="vid-play" id="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Skatīties</button>
+        </div>
+        <ol class="vid-list" id="vidList">
+          <li><a href="../video/en-1.mp4?v=6702bd7b" data-poster="../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>Pirmā palaišana</b>Pievienojiet pārklājumu ēteram un ieraugiet pirmo paziņojumu.</span><time>1:14</time></a></li>
+          <li><a href="../video/en-2.mp4?v=00a88b0b" data-poster="../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>Dāvanu trigeri</b>Izvēlieties dāvanu un izlemiet, kas notiks, kad to atsūtīs.</span><time>0:59</time></a></li>
+          <li><a href="../video/en-3.mp4?v=16f24986" data-poster="../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>Pārklājumi ēteram</b>Ar peli izvietojiet translācijas mērķi, tērzēšanu un aktīvāko „patīk” spiedēju sarakstu.</span><time>0:52</time></a></li>
+          <li><a href="../video/en-4.mp4?v=6c2ffb03" data-poster="../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>Tērzēšanas balss un logrīki</b>Ieslēdziet komentāru lasīšanu, balsojumu, subatona taimeri un laimes ratu.</span><time>0:59</time></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>Cenas</h2>
@@ -259,8 +279,8 @@
 </footer>
 
 <script>window.DEMO_LANG = 'lv'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} sūta {gift} ×{count}","thanks":"Paldies, {nick}!","chatText":"{nick}: {message}","likesText":"{count} patīk! Paldies, {nick}!","goal":"Jaunam mikrofonam","wheel":"Laimes rats","poll":"Ko spēlējam tālāk?","timer":"Ēters turpināsies vēl","hello":"sveiki","dance":"!deja","draw":"Patīk izloze","followed":"Jauns sekotājs","newFollower":"Jauns sekotājs","test":"Tests","you":"Skatītājs","chat":["Sveiki! Kā iet?","Lielisks ēters!","🔥🔥🔥","Uzliec manu mīļāko dziesmu","1","❤️❤️","2","!deja","😂😂"],"sector0":"Deja","sector1":"Dziesma","sector2":"Mīkla","sector3":"Atspiešanās","sector4":"Joks","sector5":"Balva","scene":"Kosmoss","inApp":"Šī sadaļa ir programmā, demo tā ir izslēgta","noFiles":"Demo režīmā failus nevar augšupielādēt"}; window.UI_TEXT = {"scene":"Aina: {0}","keys":"Taustiņi: {0}"};</script>
-<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/data.js?v=cd4b670a"></script>
 <script defer src="../demo/server.js?v=8a3485f6"></script>
-<script defer src="../app.js?v=11872221"></script>
+<script defer src="../app.js?v=ebc38e0c"></script>
 </body>
 </html>
