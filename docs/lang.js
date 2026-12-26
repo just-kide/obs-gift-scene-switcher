@@ -1,19 +1,10 @@
-// Language: saved choice, otherwise the browser language (ru/uk/be/kk -> ru),
-// otherwise English. Runs in <head> so the page never flashes the wrong one.
+// Terms, Privacy and Refund exist in English (the binding version), Ukrainian
+// and Russian. The language chosen on the main page decides which one opens.
 (function () {
-  var saved = null;
-  try { saved = localStorage.getItem("lang"); } catch (e) {}
-  var nav = (navigator.language || "en").toLowerCase();
-  var lang = saved || (/^(ru|uk|be|kk)/.test(nav) ? "ru" : "en");
-  document.documentElement.setAttribute("data-lang", lang);
-  document.documentElement.setAttribute("lang", lang);
-  window.setLang = function (l) {
-    document.documentElement.setAttribute("data-lang", l);
-    document.documentElement.setAttribute("lang", l);
-    try { localStorage.setItem("lang", l); } catch (e) {}
-  };
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-set]");
-    if (b) window.setLang(b.getAttribute("data-set"));
-  });
+  var saved = null, has = {en: 1, uk: 1, ru: 1}, near = {kk: 'ru', be: 'ru'};
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var want = (saved || navigator.language || 'en').slice(0, 2).toLowerCase();
+  function show(l) { document.documentElement.setAttribute('data-lang', l); document.documentElement.setAttribute('lang', l); }
+  show(has[want] ? want : near[want] || 'en');
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-set]'); if (b) show(b.getAttribute('data-set')); });
 })();

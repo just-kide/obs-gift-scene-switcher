@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><script src="server.js?v=8a3485f6"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чат</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { --fs: 22px; font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif; color: #fff; }
+  #feed { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end;
+          align-items: flex-start; gap: calc(var(--fs) * 0.3); padding: calc(var(--fs) * 0.45); overflow: hidden; }
+  .msg { max-width: 100%; box-sizing: border-box; font-size: var(--fs); line-height: 1.32; overflow-wrap: anywhere;
+         text-shadow: 0 1px 2px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.7);
+         animation: msg-in .28s ease-out; transition: opacity .5s ease, transform .5s ease; }
+  .msg.out { opacity: 0; transform: translateX(-14px); }
+  .bubbles .msg { background: rgba(12,12,18,0.66); border-radius: calc(var(--fs) * 0.55);
+                  padding: calc(var(--fs) * 0.26) calc(var(--fs) * 0.55); text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+  .pf { display: inline-block; font-size: .6em; font-weight: 800; letter-spacing: .04em; padding: .14em .5em; border-radius: .4em;
+        margin-right: .45em; vertical-align: .16em; color: #fff; text-shadow: none; }
+  .pf-tiktok { background: #fe2c55; } .pf-twitch { background: #9146ff; } .pf-kick { background: #53fc18; color: #0b0e0f; } .pf-youtube { background: #ff0033; }
+  .pf-donatello { background: #ffb020; color: #1a1200; } .pf-donatik { background: #22c3a6; color: #04201b; }
+  .user { font-weight: 700; margin-right: .38em; }
+  .event .text { color: #ffe08a; font-weight: 600; }
+  .bubbles .event { background: linear-gradient(90deg, rgba(255,184,0,0.32), rgba(12,12,18,0.66) 70%); box-shadow: inset .2em 0 0 #ffb800; }
+  .time { opacity: .45; font-size: .7em; margin-right: .5em; font-variant-numeric: tabular-nums; }
+  @keyframes msg-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  body.dock { background: #111318; overflow-y: auto; }
+  body.dock #feed { position: static; min-height: 100%; gap: 2px; padding: 8px; }
+  body.dock .msg { animation: none; text-shadow: none; padding: 2px 4px; }
+  body.dock .event { background: rgba(255,184,0,0.08); box-shadow: inset 3px 0 0 #ffb800; border-radius: 4px; padding-left: 8px; }
+  #lock { position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: 10px; background: rgba(12,12,18,0.78);
+          color: #ffd27a; font-size: 15px; font-weight: 600; text-shadow: none; }
+
+  [data-theme="minimal"] .bubbles .msg { background: none; padding: 0; border-radius: 0; text-shadow: 0 1px 2px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.7); }
+  [data-theme="minimal"] .bubbles .event { background: none; box-shadow: none; }
+  [data-theme="minimal"] .msg .user { color: #fff !important; opacity: 0.75; font-weight: 600; }
+  [data-theme="minimal"] .pf { background: none !important; color: #fff; opacity: 0.6; padding: 0; }
+  [data-theme="neon"] body { font-family: Bahnschrift, "Segoe UI", sans-serif; }
+  [data-theme="neon"] .bubbles .msg { background: rgba(8,4,24,0.74); border-radius: calc(var(--fs) * 0.3); box-shadow: inset calc(var(--fs) * 0.12) 0 0 #22e6ff, 0 0 calc(var(--fs) * 0.7) rgba(34,230,255,0.28); }
+  [data-theme="neon"] .bubbles .event { background: rgba(40,4,40,0.8); box-shadow: inset calc(var(--fs) * 0.12) 0 0 #ff2bd6, 0 0 calc(var(--fs) * 0.9) rgba(255,43,214,0.45); }
+  [data-theme="neon"] .event .text { color: #ffb3f1; }
+  [data-theme="game"] body { font-family: "Arial Black", "Segoe UI", sans-serif; }
+  [data-theme="game"] .msg { font-size: calc(var(--fs) * 0.88); }
+  [data-theme="game"] .bubbles .msg { background: #2b1a4a; border-radius: calc(var(--fs) * 0.2); border: calc(var(--fs) * 0.1) solid #6b45b8; text-shadow: 0.08em 0.08em 0 #000; }
+  [data-theme="game"] .bubbles .event { background: #4a3410; border-color: #ffd23f; box-shadow: none; }
+  [data-theme="game"] .event .text { color: #ffd23f; }
+</style>
+</head>
+<body>
+<div id="feed"></div>
+<script>
+// Added to the alerts overlay («В основной оверлей» on the Overlays page)
+// this page runs there in a frame and shares the overlay's single event
+// stream: a browser keeps at most 6 connections per server, and one stream
+// per widget would use them all up. Opened on its own it connects as usual.
+function overlayEvents(url) {
+  try {
+    const bus = window.parent !== window && window.parent.overlayBus;
+    if (bus) {
+      const events = bus.open(url, window);
+      window.addEventListener('pagehide', () => events.close());
+      return events;
+    }
+  } catch (err) {}
+  return new EventSource(url);
+}
+const APP_VERSION = '1.0.11';
+const DOCK = new URLSearchParams(location.search).get('dock') === '1';
+const LABELS = {tiktok: 'TikTok', twitch: 'Twitch', kick: 'Kick', youtube: 'YouTube', donatello: 'Donatello', donatik: 'Donatik'};
+const feed = document.getElementById('feed');
+const scroller = document.body;
+let settings = {platforms: ['tiktok', 'twitch', 'kick', 'youtube', 'donatello', 'donatik'], show_events: true, hide_commands: true,
+                font_size: 22, max_messages: 12, lifetime_seconds: 0, show_platform: true, bubbles: true};
+let enabled = true;
+let locked = false;  // free plan: the chat overlay is PRO (the ?dock=1 view stays free)
+let session = '';
+let lastId = 0;
+const recent = [];  // last messages as {m, at}: re-drawn when settings change
+const shown = [];   // what is on screen now: {m, el, timer}
+if (DOCK) document.body.classList.add('dock');
+
+function nameColor(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+  return 'hsl(' + h + ', 85%, 72%)';
+}
+
+function wanted(m) {
+  if (!enabled || locked || settings.platforms.indexOf(m.platform) < 0) return false;
+  if (m.kind === 'event') return !!settings.show_events;
+  return !(settings.hide_commands && m.text.charAt(0) === '!');
+}
+
+function lifetimeMs() {
+  return DOCK ? 0 : (settings.lifetime_seconds || 0) * 1000;
+}
+
+function fill(el, m) {
+  el.textContent = '';
+  if (DOCK) {
+    const d = new Date(m.ts * 1000);
+    const t = document.createElement('span');
+    t.className = 'time';
+    t.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    el.appendChild(t);
+  }
+  if (DOCK || settings.show_platform) {
+    const pf = document.createElement('span');
+    pf.className = 'pf pf-' + m.platform;
+    pf.textContent = LABELS[m.platform] || m.platform;
+    el.appendChild(pf);
+  }
+  if (m.user) {
+    const u = document.createElement('span');
+    u.className = 'user';
+    u.style.color = nameColor(m.user);
+    u.textContent = m.user;
+    el.appendChild(u);
+  }
+  const t = document.createElement('span');
+  t.className = 'text';
+  t.textContent = m.text;
+  el.appendChild(t);
+}
+
+function nearBottom() {
+  return scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 60;
+}
+
+function drop(item, fade) {
+  const i = shown.indexOf(item);
+  if (i >= 0) shown.splice(i, 1);
+  clearTimeout(item.timer);
+  if (!fade) { item.el.remove(); return; }
+  item.el.classList.add('out');
+  setTimeout(() => item.el.remove(), 520);
+}
+
+function expireLater(item, ageMs) {
+  clearTimeout(item.timer);
+  const life = lifetimeMs();
+  if (life > 0) item.timer = setTimeout(() => drop(item, true), Math.max(0, life - ageMs));
+}
+
+function show(r, animate) {
+  if (!wanted(r.m)) return;
+  const age = Date.now() - r.at;
+  const life = lifetimeMs();
+  if (life > 0 && age >= life) return;
+  const stick = DOCK && nearBottom();
+  const el = document.createElement('div');
+  el.className = 'msg' + (r.m.kind === 'event' ? ' event' : '');
+  if (!animate) el.style.animation = 'none';
+  fill(el, r.m);
+  feed.appendChild(el);
+  const item = {m: r.m, el: el, timer: null};
+  shown.push(item);
+  expireLater(item, age);
+  const max = DOCK ? 300 : settings.max_messages;
+  while (shown.length > max) drop(shown[0], false);
+  if (stick) scroller.scrollTop = scroller.scrollHeight;
+}
+
+function redraw() {
+  shown.slice().forEach(item => drop(item, false));
+  recent.forEach(r => show(r, false));
+  if (DOCK) scroller.scrollTop = scroller.scrollHeight;
+}
+
+function receive(m, at, animate) {
+  const known = recent.find(r => r.m.id === m.id);
+  if (known) {  // a gift combo that keeps growing: update its line
+    known.m = m;
+    known.at = at;
+    const item = shown.find(s => s.m.id === m.id);
+    if (item) { item.m = m; fill(item.el, m); expireLater(item, 0); }
+    return;
+  }
+  if (m.id <= lastId) return;  // already received before a reconnect
+  lastId = m.id;
+  const r = {m: m, at: at};
+  recent.push(r);
+  if (recent.length > 300) recent.shift();
+  show(r, animate);
+}
+
+function showLock() {
+  let el = document.getElementById('lock');
+  if (locked && !el) {
+    el = document.createElement('div');
+    el.id = 'lock';
+    el.textContent = '🔒 Оверлей чата — функция PRO';
+    document.body.appendChild(el);
+  } else if (!locked && el) {
+    el.remove();
+  }
+}
+
+function applyLook() {
+  document.body.style.setProperty('--fs', (DOCK ? 15 : settings.font_size) + 'px');
+  document.body.classList.toggle('bubbles', !DOCK && !!settings.bubbles);
+}
+
+const events = overlayEvents('/api/chat/events?role=' + (DOCK ? 'dock' : 'overlay'));
+events.onmessage = (e) => {
+  let msg;
+  try { msg = JSON.parse(e.data); } catch (err) { return; }
+  if (msg.type === 'settings') {
+    settings = Object.assign(settings, msg.settings || {});
+    enabled = msg.enabled !== false;
+    locked = !DOCK && !!msg.locked;
+    showLock();
+    applyLook();
+    redraw();
+  } else if (msg.type === 'history') {
+    // After an app update the page reloads itself once to get the new code.
+    if (msg.version && msg.version !== APP_VERSION) {
+      let tried = false;
+      try { tried = sessionStorage.getItem('chatReload') === msg.version; sessionStorage.setItem('chatReload', msg.version); } catch (err) {}
+      if (!tried) { location.reload(); return; }
+    }
+    if (msg.session !== session) {  // the app restarted: its ids start over
+      session = msg.session;
+      lastId = 0;
+      recent.length = 0;
+      redraw();
+    }
+    const skew = Date.now() - msg.now * 1000;
+    (msg.messages || []).forEach(m => receive(m, m.ts * 1000 + skew, false));
+    if (DOCK) scroller.scrollTop = scroller.scrollHeight;
+  } else if (msg.type === 'chat') {
+    receive(msg, Date.now(), true);
+  } else if (msg.type === 'clear') {
+    recent.length = 0;
+    redraw();
+  }
+};
+applyLook();
+</script>
+</body>
+</html>

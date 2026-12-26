@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><script src="server.js?v=8a3485f6"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Голосование</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { --u: min(1vw, 1.6vh); font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif; color: #fff; }
+  #card { position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; margin: calc(var(--u) * 2);
+          padding: calc(var(--u) * 3); border-radius: calc(var(--u) * 2.4); background: rgba(13,14,21,0.86);
+          border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 calc(var(--u) * 1.5) calc(var(--u) * 5) rgba(0,0,0,0.45);
+          opacity: 0; transform: translateY(calc(var(--u) * -2)) scale(0.98); transition: opacity .45s ease, transform .45s ease; }
+  #card.show { opacity: 1; transform: none; }
+  .track { height: calc(var(--u) * 0.8); border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: calc(var(--u) * 2.2); }
+  .track-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #8b5cf6, #ec4899); transition: width .3s linear; }
+  #card.closed .track, #card.notimer .track { display: none; }
+  .head { display: flex; align-items: flex-start; gap: calc(var(--u) * 2); }
+  .question { flex: 1; min-width: 0; font-size: calc(var(--u) * 4.2); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+  .clock { flex: none; font-size: calc(var(--u) * 3); font-weight: 800; font-variant-numeric: tabular-nums; padding: .12em .5em;
+           border-radius: .5em; background: rgba(255,255,255,0.12); transition: background .3s ease; }
+  .clock.hot { background: #ef4444; }
+  .clock.res { background: linear-gradient(90deg, #f59e0b, #eab308); color: #1a1200; }
+  #card.notimer:not(.closed) .clock { display: none; }
+  .media { display: block; max-width: 100%; max-height: 34vh; margin: calc(var(--u) * 2) auto 0; border-radius: calc(var(--u) * 1.4); }
+  .opts { display: flex; flex-direction: column; gap: calc(var(--u) * 1.9); margin-top: calc(var(--u) * 2.8); }
+  .opt { --c: #8b5cf6; transition: opacity .4s ease; }
+  .opt-top { display: flex; align-items: center; gap: calc(var(--u) * 1.2); font-size: calc(var(--u) * 2.8); }
+  .num { flex: none; min-width: 1.5em; text-align: center; font-weight: 800; border-radius: .35em; padding: .05em .3em; background: var(--c); }
+  .label { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hint { flex: none; font-size: .62em; opacity: .75; white-space: nowrap; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
+  .count { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pct { opacity: .65; font-weight: 600; margin-left: .45em; }
+  .bar { height: calc(var(--u) * 3); margin-top: calc(var(--u) * 0.8); border-radius: 99px; background: rgba(255,255,255,0.09); overflow: hidden; }
+  .fill { height: 100%; width: 0; border-radius: 99px; background: var(--c); transition: width .55s cubic-bezier(.2,.8,.2,1); }
+  .opt.win .fill { background: linear-gradient(90deg, #f59e0b, #fde047); box-shadow: 0 0 calc(var(--u) * 2) rgba(253,224,71,0.6); }
+  .opt.win .label::after { content: "  🏆"; }
+  #card.closed .opt:not(.win) { opacity: .5; }
+  .foot { display: flex; justify-content: space-between; gap: 1em; margin-top: calc(var(--u) * 2.4); font-size: calc(var(--u) * 2.1); opacity: .8; }
+  body.preview { background: #0b0c10; }
+  #idle { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; text-align: center;
+          padding: 24px; box-sizing: border-box; color: #8b90a0; font-size: 14px; line-height: 1.5; }
+  body.preview.idle #idle { display: flex; }
+
+  [data-theme="minimal"] #card { background: none; border: 0; box-shadow: none; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+  [data-theme="minimal"] .bar { height: calc(var(--u) * 1); background: rgba(255,255,255,0.3); }
+  [data-theme="minimal"] .fill, [data-theme="minimal"] .track-fill { background: #fff; }
+  [data-theme="minimal"] .num { background: rgba(0,0,0,0.45); }
+  [data-theme="neon"] body, [data-theme="neon"] #card { font-family: Bahnschrift, "Segoe UI", sans-serif; }
+  [data-theme="neon"] #card { background: rgba(8,4,24,0.84); border: calc(var(--u) * 0.35) solid #22e6ff; box-shadow: 0 0 calc(var(--u) * 5) rgba(34,230,255,0.55), inset 0 0 calc(var(--u) * 6) rgba(255,43,214,0.18); }
+  [data-theme="neon"] .question { text-shadow: 0 0 calc(var(--u) * 1.6) rgba(34,230,255,0.9); }
+  [data-theme="neon"] .track-fill { background: linear-gradient(90deg, #22e6ff, #ff2bd6); }
+  [data-theme="neon"] .fill { box-shadow: 0 0 calc(var(--u) * 1.6) var(--c); }
+  [data-theme="game"] #card { font-family: "Arial Black", Impact, sans-serif; background: #2b1a4a; border: calc(var(--u) * 0.7) solid #ffd23f; border-radius: calc(var(--u) * 1); box-shadow: 0 calc(var(--u) * 1.2) 0 rgba(0,0,0,0.55); }
+  [data-theme="game"] .question { font-size: calc(var(--u) * 3.7); text-shadow: 0.07em 0.07em 0 #000; }
+  [data-theme="game"] .bar, [data-theme="game"] .fill, [data-theme="game"] .track, [data-theme="game"] .track-fill { border-radius: calc(var(--u) * 0.4); }
+  [data-theme="game"] .track-fill { background: #5ee03a; }
+</style>
+</head>
+<body class="idle">
+<div id="card">
+  <div class="track"><div class="track-fill" id="trackFill"></div></div>
+  <div class="head"><div class="question" id="question"></div><div class="clock" id="clock"></div></div>
+  <div id="mediaBox"></div>
+  <div class="opts" id="opts"></div>
+  <div class="foot"><span id="total"></span><span id="how"></span></div>
+</div>
+<div id="idle">Голосование не идёт. Запустите его кнопкой «▶ Начать», «Пример» или горячей клавишей.</div>
+<script>
+// Added to the alerts overlay («В основной оверлей» on the Overlays page)
+// this page runs there in a frame and shares the overlay's single event
+// stream: a browser keeps at most 6 connections per server, and one stream
+// per widget would use them all up. Opened on its own it connects as usual.
+function overlayEvents(url) {
+  try {
+    const bus = window.parent !== window && window.parent.overlayBus;
+    if (bus) {
+      const events = bus.open(url, window);
+      window.addEventListener('pagehide', () => events.close());
+      return events;
+    }
+  } catch (err) {}
+  return new EventSource(url);
+}
+const APP_VERSION = "1.0.11";
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+const T = window.T || function (s) { let v = String(s); for (let i = 1; i < arguments.length; i++) v = v.split('{' + (i - 1) + '}').join(arguments[i]); return v; };
+const COLORS = ['#8b5cf6', '#ec4899', '#06b6d4', '#f59e0b', '#22c55e', '#3b82f6'];
+document.body.classList.toggle('preview', PREVIEW);
+const card = document.getElementById('card');
+let st = {phase: 'idle'}, recvAt = 0, builtFor = '', mediaFor = null, lastPhase = 'idle';
+
+function fmt(sec) {
+  sec = Math.max(0, Math.ceil(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function build() {
+  const box = document.getElementById('opts');
+  box.innerHTML = '';
+  (st.options || []).forEach((o, i) => {
+    const row = document.createElement('div');
+    row.className = 'opt';
+    row.style.setProperty('--c', COLORS[i % COLORS.length]);
+    const top = document.createElement('div');
+    top.className = 'opt-top';
+    if (o.number) {
+      const n = document.createElement('span');
+      n.className = 'num';
+      n.textContent = o.number;
+      top.appendChild(n);
+    }
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = o.label;
+    top.appendChild(label);
+    const hints = (o.words || []).slice();
+    if (o.gift) hints.push('🎁 ' + o.gift + ' +' + o.gift_votes);
+    if (hints.length) {
+      const h = document.createElement('span');
+      h.className = 'hint';
+      h.textContent = hints.join(' · ');
+      top.appendChild(h);
+    }
+    const count = document.createElement('span');
+    count.className = 'count';
+    const votes = document.createElement('span');
+    votes.className = 'votes';
+    const pct = document.createElement('span');
+    pct.className = 'pct';
+    count.append(votes, pct);
+    top.appendChild(count);
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    const fill = document.createElement('div');
+    fill.className = 'fill';
+    bar.appendChild(fill);
+    row.append(top, bar);
+    box.appendChild(row);
+  });
+}
+
+function render() {
+  const active = st.phase === 'open' || st.phase === 'closed';
+  // A new run (start after idle/results) gets fresh rows: bars grow from zero
+  // instead of shrinking from the previous run's numbers.
+  const fresh = st.phase === 'open' && lastPhase !== 'open';
+  lastPhase = st.phase;
+  document.body.classList.toggle('idle', !active);
+  card.classList.toggle('show', active);
+  if (!active) return;
+  card.classList.toggle('closed', st.phase === 'closed');
+  card.classList.toggle('notimer', st.phase === 'open' && st.remaining == null);
+  const key = st.id + '|' + (st.demo ? 'demo' : '') + '|' + (st.options || []).map(o => [o.label, o.number, o.gift, (o.words || []).join(',')].join('/')).join('|');
+  if (key !== builtFor || fresh) { builtFor = key; build(); }
+  document.getElementById('question').textContent = st.question || '';
+  if ((st.image || '') !== mediaFor) {
+    mediaFor = st.image || '';
+    const box = document.getElementById('mediaBox');
+    box.innerHTML = '';
+    if (st.image) {
+      const video = st.image_kind === 'video';
+      const el = document.createElement(video ? 'video' : 'img');
+      el.className = 'media';
+      if (video) { el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true; }
+      el.src = st.image;
+      box.appendChild(el);
+    }
+  }
+  const total = st.total || 0;
+  const rows = document.querySelectorAll('#opts .opt');
+  (st.options || []).forEach((o, i) => {
+    const row = rows[i];
+    if (!row) return;
+    row.querySelector('.votes').textContent = o.votes;
+    row.querySelector('.pct').textContent = o.percent + '%';
+    row.querySelector('.fill').style.width = (total ? o.votes * 100 / total : 0) + '%';
+    row.classList.toggle('win', st.phase === 'closed' && (st.winners || []).indexOf(i) >= 0);
+  });
+  document.getElementById('total').textContent = T('Голосов: {0}', total);
+  let how;
+  if (st.phase === 'closed') how = (st.winners || []).length > 1 ? T('Ничья') : ((st.winners || []).length ? T('Победитель') : T('Голосов нет'));
+  else if (st.demo) how = T('Пример');
+  else how = (st.options || []).some(o => o.number) ? T('Пишите в чат номер варианта') : T('Пишите в чат вариант');
+  document.getElementById('how').textContent = how;
+  tick();
+}
+
+function tick() {
+  const clock = document.getElementById('clock');
+  if (st.phase === 'closed') {
+    clock.textContent = T('Итоги');
+    clock.className = 'clock res';
+    return;
+  }
+  if (st.phase !== 'open' || st.remaining == null) return;
+  const left = Math.max(0, st.remaining - (Date.now() - recvAt) / 1000);
+  clock.textContent = fmt(left);
+  clock.className = 'clock' + (left <= 5 ? ' hot' : '');
+  document.getElementById('trackFill').style.width = (st.duration ? Math.max(0, left * 100 / st.duration) : 100) + '%';
+}
+setInterval(tick, 250);
+
+const events = overlayEvents('/api/poll/events?role=' + (PREVIEW ? 'preview' : 'overlay'));
+events.onmessage = (e) => {
+  let msg;
+  try { msg = JSON.parse(e.data); } catch (err) { return; }
+  if (msg.type !== 'state') return;
+  // After an app update the page reloads itself once to get the new code.
+  if (msg.version && msg.version !== APP_VERSION) {
+    let tried = false;
+    try { tried = sessionStorage.getItem('pollReload') === msg.version; sessionStorage.setItem('pollReload', msg.version); } catch (err) {}
+    if (!tried) { location.reload(); return; }
+  }
+  st = msg;
+  recvAt = Date.now();
+  render();
+};
+render();
+</script>
+</body>
+</html>

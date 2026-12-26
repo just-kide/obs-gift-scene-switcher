@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triggera：TikTok LIVE 直播的提醒与触发器</title>
+<meta name="description" content="Windows 程序：礼物、聊天词语、点赞和打赏会在直播中触发提醒、声音和场景。支持 TikTok LIVE Studio 和 OBS，可连接 TikTok、Twitch、Kick 和 YouTube。">
+<link rel="canonical" href="https://triggera.stream/zh/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Triggera：TikTok LIVE 直播的提醒与触发器">
+<meta property="og:description" content="Windows 程序：礼物、聊天词语、点赞和打赏会在直播中触发提醒、声音和场景。支持 TikTok LIVE Studio 和 OBS，可连接 TikTok、Twitch、Kick 和 YouTube。">
+<meta property="og:url" content="https://triggera.stream/zh/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0a0b0f">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<script>
+// The first visit opens the browser's language; a choice in the menu is remembered.
+(function () {
+  var here = 'zh', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (here !== 'en' || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+  var want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
+})();
+</script>
+<link rel="stylesheet" href="../style.css?v=d2fda062">
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Triggera"><img src="../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="菜单">
+      <a href="#demo">试用</a>
+      <a href="#features">功能</a>
+      <a href="#pricing">价格</a>
+      <a href="#faq">问题</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span>中文</span></summary>
+      <div class="menu-list"><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh" aria-current=true>中文</a><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="#download">下载</a>
+    <details class="menu nav-menu">
+      <summary aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="menu-list"><a href="#demo">试用</a><a href="#features">功能</a><a href="#pricing">价格</a><a href="#faq">问题</a><a href="#download">下载</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <h1>回应每一份礼物的直播</h1>
+    <div class="hero-row">
+    <p class="lead">观众送礼物、在聊天中发言或点赞，直播中立刻出现提醒、声音或切换场景。适用于 TikTok LIVE Studio 和 OBS。</p>
+    <div class="hero-act"><div class="cta">
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">免费下载</a>
+      <a class="btn" href="#demo">在这里试用</a>
+    </div>
+    <p class="meta">Windows 10 和 11。无需注册。界面支持 15 种语言。</p></div>
+    </div>
+  </div>
+
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <div class="demo-head"><h2>这就是程序本身</h2><p>修改触发器、发送礼物、用鼠标拖动提醒。一切都在本页运行，不会发送到任何地方。</p></div>
+      <div class="stage">
+        <div class="app" id="app">
+          <div class="app-bar"><i></i><i></i><i></i><span>Triggera</span><button type="button" class="app-close" id="appClose">关闭</button></div>
+          <iframe id="panelFrame" title="Triggera 程序演示" data-src="../demo/panel.html#triggers"></iframe>
+          <div class="app-wait" id="appWait">正在加载程序…</div>
+        </div>
+        <div class="viewer">
+          <div class="phone" id="phone">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMax slice"><path class="s-lamp" d="M0 0h270v480H0z"/><path class="s-chair" d="M58 480V330c0-46 34-76 77-76s77 30 77 76v150z"/><path class="s-body" d="M36 480c4-70 40-104 99-104s95 34 99 104z"/><path class="s-neck" d="M116 330h38v44c-10 12-28 12-38 0z"/><path class="s-head" d="M92 282c0-34 18-56 43-56s43 22 43 56-18 62-43 62-43-28-43-62z"/><path class="s-hair" d="M88 284c-6-44 18-70 47-70s53 26 47 70c-6-20-16-32-24-38-18 10-42 10-56 2-6 8-12 20-14 36z"/><path class="s-phones" d="M86 292c-4-54 18-88 49-88s53 34 49 88" /><rect class="s-cup" x="78" y="280" width="17" height="38" rx="8"/><rect class="s-cup" x="175" y="280" width="17" height="38" rx="8"/></svg></div>
+            <iframe id="alertsFrame" title="观众看到的直播" data-src="../demo/alerts.html" scrolling="no" tabindex="-1"></iframe>
+            <div class="phone-note" id="phoneNote" role="status"></div>
+          </div>
+          <div class="acts">
+            <p>扮演观众：</p>
+            <div class="acts-row">
+              <button type="button" data-gift="Rose"><b>🌹</b>Rose</button>
+              <button type="button" data-gift="Doughnut"><b>🍩</b>Doughnut</button>
+              <button type="button" data-gift="Galaxy"><b>🌌</b>Galaxy</button>
+              <button type="button" data-act="chat"><b>💬</b><span id="danceWord"></span></button>
+              <button type="button" data-act="like"><b>❤️</b>点赞</button>
+              <button type="button" data-act="follow"><b>➕</b>关注</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn open-app" id="appOpen">全屏打开程序</button>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>什么触发什么，由你决定</h2>
+      <p class="sub">一个触发器可以同时做几件事，例如显示提醒、播放声音并切换场景。</p>
+      <div class="chain">
+        <div>
+          <h3>当</h3>
+          <ul class="when">
+            <li><b>🎁</b><span>收到礼物，单个或连击</span></li>
+            <li><b>💬</b><span>观众写出指定词语</span></li>
+            <li><b>❤️</b><span>点赞达到指定数量</span></li>
+            <li><b>➕</b><span>有人关注或分享直播</span></li>
+            <li><b>💸</b><span>收到 Donatello 或 Donatik 的打赏</span></li>
+            <li><b>📡</b><span>Twitch、Kick 和 YouTube 上的 Bits、Kicks、订阅、突袭或 Super Chat</span></li>
+          </ul>
+        </div>
+        <div class="chain-line" aria-hidden="true"></div>
+        <div>
+          <h3>就会</h3>
+          <ul class="then">
+            <li><b>🖼️</b><span>显示带礼物图片、昵称、头像、自定义图片或视频的提醒</span></li>
+            <li><b>🔊</b><span>在电脑上或直接在直播中播放声音</span></li>
+            <li><b>🎬</b><span>切换 OBS 场景或来源，之后自动恢复</span></li>
+            <li><b>⌨️</b><span>为游戏或其他程序按下任意组合键</span></li>
+          </ul>
+        </div>
+      </div>
+      <dl class="more">
+        <div><dt>有序的队列</dt><dd>提醒逐个显示。×68 连击只显示一次，数字不断增加。</dd></div>
+        <div><dt>朗读聊天</dt><dd>免费语音朗读评论。可以只读粉丝的评论，并跳过命令。</dd></div>
+        <div><dt>直播控制台</dt><dd>直播时，聊天、提醒队列、投票和转盘都在一个屏幕上。</dd></div>
+        <div><dt>手机遥控</dt><dd>给管理员一个链接即可，能用哪些按钮由你决定。</dd></div>
+        <div><dt>护盾</dt><dd>需要安静时，一个礼物就能暂停所有其他触发器。</dd></div>
+        <div><dt>没有保存按钮</dt><dd>更改会自动保存，最后一步随时可以撤销。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="live" id="overlays">
+    <div class="wrap">
+      <h2>这些都会显示在直播画面上</h2>
+      <p class="sub">OBS 或 LIVE Studio 中只需添加一个链接。在程序里用鼠标调整每个元素的位置和大小。点击按钮试试，这些是真正的叠加层。</p>
+      <div class="styles" role="group" aria-label="叠加层风格">
+        <button type="button" data-theme="" aria-pressed="true">玻璃</button><button type="button" data-theme="minimal" aria-pressed="false">极简</button><button type="button" data-theme="neon" aria-pressed="false">霓虹</button><button type="button" data-theme="game" aria-pressed="false">游戏</button>
+      </div>
+      <div class="ov-grid">
+        <div class="ov ov-poll">
+          <div class="ov-box" data-w="800" data-h="410"><iframe title="投票" data-src="../demo/poll.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>投票</h3><p>观众在聊天中写选项编号，或用礼物投票。</p><div class="ov-acts" id="votes"><button type="button" data-vote="0">Minecraft</button><button type="button" data-vote="1">Roblox</button><button type="button" data-vote="2">GTA</button></div></div>
+        </div>
+        <div class="ov ov-wheel">
+          <div class="ov-box" data-w="600" data-h="700"><iframe title="幸运转盘" data-src="../demo/wheel.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>幸运转盘</h3><p>由礼物、聊天词语或你的按钮转动。每个扇区可以触发自己的触发器。</p><div class="ov-acts"><button type="button" data-act="spin">转动</button></div></div>
+        </div>
+        <div class="ov ov-goal">
+          <div class="ov-box" data-w="700" data-h="200"><iframe title="直播目标" data-src="../demo/goal.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>直播目标</h3><p>金币、点赞、关注或打赏。进度条自动增长。</p><div class="ov-acts"><button type="button" data-act="coins">+500 金币</button></div></div>
+        </div>
+        <div class="ov ov-timer">
+          <div class="ov-box" data-w="600" data-h="260"><iframe title="续时倒计时" data-src="../demo/timer.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>续时倒计时 <span class="tag">PRO</span></h3><p>礼物和订阅会延长直播时间。</p><div class="ov-acts"><button type="button" data-act="time">+5 分钟</button></div></div>
+        </div>
+        <div class="ov ov-chat">
+          <div class="ov-box" data-w="640" data-h="330"><iframe title="统一聊天" data-src="../demo/chat.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>统一聊天 <span class="tag">PRO</span></h3><p>TikTok、Twitch、Kick 和 YouTube 汇于一处：程序内和直播中都能看到。</p><form class="ov-acts" id="sayForm"><input type="text" id="sayText" maxlength="80" placeholder="在聊天中发言" aria-label="在聊天中发言"><button type="submit">发送</button></form></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>几分钟即可开始</h2>
+      <p class="sub">首次启动时，程序会带你完成这些步骤。不需要 TikTok 密码。</p>
+      <ol class="steps">
+        <li><h3>安装并输入 TikTok 用户名</h3><p>程序用它找到你的直播。</p></li>
+        <li><h3>将叠加层链接粘贴到 LIVE Studio 或 OBS</h3><p>只需一次。之后所有提醒都会显示在这个图层上。</p></li>
+        <li><h3>选择礼物，开始直播</h3><p>第一个提醒马上就绪：礼物图片和观众名字。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>价格</h2>
+      <p class="sub">免费版没有时间限制。PRO 取消数量上限并增加平台。</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>免费</h3>
+          <div class="price">$0</div>
+          <p class="note">永久</p>
+          <ul><li>5 个礼物触发器、2 个聊天词语触发器、点赞、关注和护盾</li><li>3 个触发器可用提醒和声音</li><li>用免费语音朗读聊天</li><li>1 个投票、1 个目标、1 个转盘、Wi-Fi 手机遥控</li><li>1 个 OBS 连接</li></ul>
+          <a class="btn" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">下载</a>
+        </div>
+        <div class="plan pro">
+          <h3>PRO</h3>
+          <div class="price">$5 <small>/ 月</small></div>
+          <p class="note">随时取消。一个密钥可用于 2 台电脑。</p>
+          <ul><li>触发器、提醒、投票、目标和转盘不限数量</li><li>Twitch、Kick、YouTube，以及 Donatello 和 Donatik 打赏</li><li>续时倒计时和统一聊天叠加层</li><li>Google 和 ElevenLabs 语音（使用自己的密钥）</li><li>多个 OBS、配置文件和互联网遥控</li></ul>
+          <a class="btn primary" href="https://www.creem.io/payment/prod_2PV4Jxq6jdBySrcQB2GQqz">以每月 5 美元购买 PRO</a>
+        </div>
+      </div>
+      <p class="fine">价格以美元计。付款时可能加收你所在国家的税费。付款由我们的销售商 Creem（Merchant of Record）处理。首次付款可在 14 天内退款：<a href="../refund.html">退款规则</a>。</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap narrow">
+      <h2>问题</h2>
+      <p class="sub">没有找到答案？请写信给我们： <a href="mailto:support@triggera.stream">support@triggera.stream</a></p>
+      <div class="faq">
+        <details><summary>需要 TikTok 密码吗？</summary><p>不需要。程序只需要你的公开用户名来接收直播事件。登录 Twitch 是可选的，并通过 Twitch 官方页面进行。</p></details>
+        <details><summary>需要 OBS 吗？</summary><p>不需要。TikTok LIVE Studio 只要一个叠加层链接即可。只有想切换场景和来源时才需要 OBS。</p></details>
+        <details><summary>Windows 或杀毒软件对安装程序发出警告，为什么？</summary><p>安装程序还没有证书签名，程序也比较新，所以 SmartScreen 和部分杀毒软件会比较谨慎。在 SmartScreen 窗口中点击“更多信息”，再点击“仍要运行”。请只从本网站下载程序。</p></details>
+        <details><summary>付款后如何获得 PRO？</summary><p>付款后密钥会立即发送到你的邮箱。在程序中粘贴：“设置”，然后“PRO 订阅”。</p></details>
+        <details><summary>PRO 可以在几台电脑上使用？</summary><p>同时 2 台。要转移到另一台电脑，请在程序中点击“在此电脑上停用”。</p></details>
+        <details><summary>如何取消订阅？</summary><p>随时可通过收据邮件中的客户页面链接取消，或写信给我们。PRO 在已付费期限结束前有效，之后不再扣款。</p></details>
+        <details><summary>PRO 到期后会怎样？</summary><p>程序继续以免费版运行。PRO 设置会保留，续订后重新生效。PRO 不会在直播途中关闭。</p></details>
+        <details><summary>由谁收款？</summary><p>我们的销售商 Creem（creem.io，Merchant of Record）。它负责付款、税费和收据。我们看不到你的银行卡信息。</p></details>
+        <details><summary>这是 TikTok 或 OBS 的官方产品吗？</summary><p>不是，这是与这些服务配合使用的独立程序。如果平台有变动，某项功能可能暂时不可用，直到我们更新程序。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="download">
+    <div class="wrap narrow">
+      <h2>让你的直播活起来</h2>
+      <p class="sub">适用于 Windows 10 和 11（64 位）的安装程序。程序会自动更新。</p>
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">下载安装程序</a>
+      <p class="fine">下载会立即开始。文件存放在 GitHub：<a href="https://github.com/just-kide/obs-gift-scene-switcher/releases">所有版本和更新内容</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 Triggera · <a href="mailto:support@triggera.stream">support@triggera.stream</a></div>
+      <nav aria-label="文件"><a href="../terms.html">使用条款</a><a href="../privacy.html">隐私</a><a href="../refund.html">退款</a></nav>
+    </div>
+    <nav class="langs" aria-label="语言"><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh" aria-current=true>中文</a><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok、TikTok LIVE Studio、OBS Studio、Twitch、Kick、YouTube、Google 和 ElevenLabs 是其各自所有者的商标。本程序与它们没有关联，也未获其认可。</p>
+  </div>
+</footer>
+
+<script>window.DEMO_LANG = 'zh'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} 送出 {gift} ×{count}","thanks":"谢谢你，{nick}！","chatText":"{nick}: {message}","likesText":"{count} 个赞！谢谢你，{nick}！","goal":"为了新麦克风","wheel":"幸运转盘","poll":"接下来玩什么？","timer":"直播还将持续","hello":"你好","dance":"!跳舞","draw":"点赞抽奖","followed":"新关注者","newFollower":"新关注者","test":"测试","you":"观众","chat":["你好！最近怎么样？","直播真棒！","🔥🔥🔥","放我最喜欢的歌","1","❤️❤️","2","!跳舞","😂😂"],"sector0":"跳舞","sector1":"唱歌","sector2":"猜谜","sector3":"俯卧撑","sector4":"笑话","sector5":"奖品","scene":"太空","inApp":"此部分在程序中可用，演示中已关闭","noFiles":"演示中无法上传文件","font":"\"Segoe UI\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif"}; window.UI_TEXT = {"scene":"场景：{0}","keys":"按键：{0}"};</script>
+<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/server.js?v=8a3485f6"></script>
+<script defer src="../app.js?v=11872221"></script>
+</body>
+</html>

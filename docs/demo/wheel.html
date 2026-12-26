@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><script src="server.js?v=8a3485f6"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колесо удачи</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif; color: #fff; }
+  body.preview { background: #0b0c10; }
+  #idle { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 16px;
+          box-sizing: border-box; text-align: center; color: #9aa0aa; font-size: 14px; }
+  #stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           gap: 1.6vmin; opacity: 0; transform: scale(0.94); transition: opacity .4s ease, transform .4s ease; }
+  #stage.show { opacity: 1; transform: none; }
+  #title { font-size: 4.6vmin; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,0.6); max-width: 92vw; text-align: center;
+           margin-bottom: 2.4vmin; }
+  #title:empty { display: none; }
+  #wrap { position: relative; width: 68vmin; height: 68vmin; }
+  canvas { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1.2vmin 3vmin rgba(0,0,0,0.45)); }
+  #pointer { position: absolute; left: 50%; top: -2.4vmin; transform: translateX(-50%); width: 0; height: 0;
+             border-left: 3.2vmin solid transparent; border-right: 3.2vmin solid transparent; border-top: 6vmin solid #fff;
+             filter: drop-shadow(0 0.4vmin 0.8vmin rgba(0,0,0,0.6)); }
+  #hub { position: absolute; left: 50%; top: 50%; width: 11vmin; height: 11vmin; margin: -5.5vmin 0 0 -5.5vmin; border-radius: 50%;
+         background: #15161f; border: 0.8vmin solid #fff; box-sizing: border-box; box-shadow: 0 0 2vmin rgba(0,0,0,0.5); }
+  #result { min-height: 8vmin; font-size: 6vmin; font-weight: 900; text-align: center; padding: 1vmin 4vmin; border-radius: 3vmin;
+            background: rgba(13,14,21,0.88); max-width: 92vw; box-sizing: border-box; opacity: 0; transform: translateY(1vmin);
+            transition: opacity .35s ease, transform .35s ease; }
+  #result.show { opacity: 1; transform: none; }
+  #result small { display: block; font-size: 2.6vmin; font-weight: 600; color: rgba(255,255,255,0.7); }
+  body.preview.idle #idle { display: flex; }
+
+  [data-theme="minimal"] #result { background: none; text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
+  [data-theme="minimal"] #hub { background: #fff; }
+  [data-theme="neon"] body { font-family: Bahnschrift, "Segoe UI", sans-serif; }
+  [data-theme="neon"] canvas { filter: drop-shadow(0 0 2.4vmin #22e6ff); }
+  [data-theme="neon"] #title { text-shadow: 0 0 2vmin #22e6ff; }
+  [data-theme="neon"] #hub { border-color: #22e6ff; box-shadow: 0 0 3vmin #ff2bd6; }
+  [data-theme="neon"] #result { background: rgba(8,4,24,0.86); box-shadow: 0 0 3vmin rgba(255,43,214,0.7); }
+  [data-theme="game"] body { font-family: "Arial Black", Impact, sans-serif; }
+  [data-theme="game"] #title, [data-theme="game"] #result { text-shadow: 0.07em 0.07em 0 #000; }
+  [data-theme="game"] #pointer { border-top-color: #ffd23f; }
+  [data-theme="game"] #hub { border-color: #ffd23f; background: #2b1a4a; }
+  [data-theme="game"] #result { background: #2b1a4a; border: 0.8vmin solid #ffd23f; border-radius: 1.4vmin; font-size: 5vmin; }
+</style>
+</head>
+<body class="idle">
+<div id="stage"><div id="title"></div><div id="wrap"><canvas id="wheel"></canvas><div id="pointer"></div><div id="hub"></div></div><div id="result"></div></div>
+<div id="idle">Колесо не крутится. Нажмите «▶ Крутить» у колеса.</div>
+<script>
+// Added to the alerts overlay («В основной оверлей» on the Overlays page)
+// this page runs there in a frame and shares the overlay's single event
+// stream: a browser keeps at most 6 connections per server, and one stream
+// per widget would use them all up. Opened on its own it connects as usual.
+function overlayEvents(url) {
+  try {
+    const bus = window.parent !== window && window.parent.overlayBus;
+    if (bus) {
+      const events = bus.open(url, window);
+      window.addEventListener('pagehide', () => events.close());
+      return events;
+    }
+  } catch (err) {}
+  return new EventSource(url);
+}
+const APP_VERSION = '1.0.11';
+const PARAMS = new URLSearchParams(location.search);
+const PREVIEW = PARAMS.has('preview');
+const T = window.T || function (s) { let v = String(s); for (let i = 1; i < arguments.length; i++) v = v.split('{' + (i - 1) + '}').join(arguments[i]); return v; };
+document.body.classList.toggle('preview', PREVIEW);
+function listen(widget, onMessage) {
+  const events = overlayEvents('/api/widgets/events?w=' + widget + '&role=' + (PREVIEW ? 'preview' : 'overlay'));
+  events.onmessage = (e) => {
+    let msg;
+    try { msg = JSON.parse(e.data); } catch (err) { return; }
+    // After an app update the page reloads itself once to get the new code.
+    if (msg.version && msg.version !== APP_VERSION) {
+      let tried = false;
+      try { tried = sessionStorage.getItem(widget + 'Reload') === msg.version; sessionStorage.setItem(widget + 'Reload', msg.version); } catch (err) {}
+      if (!tried) { location.reload(); return; }
+    }
+    onMessage(msg);
+  };
+}
+const canvas = document.getElementById('wheel');
+const ctx = canvas.getContext('2d');
+let st = {phase: 'idle'}, recvAt = 0, spinKey = '', fromAngle = 0, toAngle = 0, lastAngle = 0, raf = 0;
+
+function spans(sectors) {
+  const total = sectors.reduce((a, s) => a + (s.weight || 1), 0) || 1;
+  let acc = 0;
+  return sectors.map(s => { const a0 = acc / total * 360; acc += (s.weight || 1); return [a0, acc / total * 360]; });
+}
+
+function draw(angle) {
+  const dpr = window.devicePixelRatio || 1;
+  const size = Math.max(10, Math.round(canvas.clientWidth * dpr));
+  if (canvas.width !== size) { canvas.width = size; canvas.height = size; }
+  const r = size / 2;
+  ctx.clearRect(0, 0, size, size);
+  const sectors = st.sectors || [];
+  if (!sectors.length) return;
+  const sp = spans(sectors);
+  ctx.save();
+  ctx.translate(r, r);
+  ctx.rotate(angle * Math.PI / 180);
+  sectors.forEach((s, i) => {
+    const a0 = (sp[i][0] - 90) * Math.PI / 180, a1 = (sp[i][1] - 90) * Math.PI / 180;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, r * 0.97, a0, a1);
+    ctx.closePath();
+    ctx.fillStyle = s.color || '#8b5cf6';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1, size * 0.004);
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.stroke();
+    ctx.save();
+    ctx.rotate((a0 + a1) / 2);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    const fontPx = Math.max(9, Math.min(size * 0.055, r * (a1 - a0) * 0.42));
+    ctx.font = '800 ' + fontPx + 'px "Segoe UI", Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#fff';
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowBlur = size * 0.01;
+    let label = s.label || '';
+    const maxW = r * 0.68;
+    if (ctx.measureText(label).width > maxW) {
+      while (label.length > 1 && ctx.measureText(label + '…').width > maxW) label = label.slice(0, -1);
+      label += '…';
+    }
+    ctx.fillText(label, r * 0.88, 0);
+    ctx.restore();
+  });
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(r, r, r * 0.97, 0, Math.PI * 2);
+  ctx.lineWidth = size * 0.014;
+  ctx.strokeStyle = '#fff';
+  ctx.stroke();
+}
+
+function frame() {
+  raf = 0;
+  if (st.phase === 'idle' || !st.sectors) return;
+  const dur = st.spin_seconds || 6;
+  const elapsed = (st.elapsed || 0) + (Date.now() - recvAt) / 1000;
+  const p = st.phase === 'spinning' ? Math.min(1, elapsed / dur) : 1;
+  const ease = 1 - Math.pow(1 - p, 4);
+  lastAngle = fromAngle + (toAngle - fromAngle) * ease;
+  draw(lastAngle);
+  if (p < 1) raf = requestAnimationFrame(frame);
+}
+
+function render() {
+  const stage = document.getElementById('stage');
+  const active = st.phase === 'spinning' || st.phase === 'result';
+  document.body.classList.toggle('idle', !active);
+  stage.classList.toggle('show', active);
+  const result = document.getElementById('result');
+  if (!active) { result.classList.remove('show'); return; }
+  document.getElementById('title').textContent = st.title || '';
+  const key = [st.id, st.result, st.offset, st.turns].join('|');
+  if (key !== spinKey) {
+    spinKey = key;
+    fromAngle = ((lastAngle % 360) + 360) % 360;
+    const sp = spans(st.sectors)[st.result] || [0, 0];
+    const target = sp[0] + st.offset * (sp[1] - sp[0]);
+    toAngle = fromAngle + st.turns * 360 + (((360 - target - fromAngle) % 360) + 360) % 360;
+  }
+  if (st.phase === 'result') {
+    const sector = st.sectors[st.result] || {};
+    result.textContent = '🎉 ' + (sector.label || '');
+    if (st.by) {
+      const by = document.createElement('small');
+      by.textContent = T(st.by);
+      result.appendChild(by);
+    }
+    result.classList.add('show');
+  } else {
+    result.classList.remove('show');
+  }
+  if (!raf) raf = requestAnimationFrame(frame);
+}
+
+window.addEventListener('resize', () => draw(lastAngle));
+listen('wheel', msg => {
+  if (msg.type !== 'state') return;
+  st = msg;
+  recvAt = Date.now();
+  render();
+});
+render();
+</script>
+</body>
+</html>

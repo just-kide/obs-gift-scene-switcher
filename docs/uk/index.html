@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triggera: алерти й тригери для ефіру в TikTok LIVE</title>
+<meta name="description" content="Програма для Windows: подарунки, слова в чаті, лайки й донати запускають алерти, звуки та сцени на ефірі. Працює з TikTok LIVE Studio і OBS, розуміє TikTok, Twitch, Kick і YouTube.">
+<link rel="canonical" href="https://triggera.stream/uk/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Triggera: алерти й тригери для ефіру в TikTok LIVE">
+<meta property="og:description" content="Програма для Windows: подарунки, слова в чаті, лайки й донати запускають алерти, звуки та сцени на ефірі. Працює з TikTok LIVE Studio і OBS, розуміє TikTok, Twitch, Kick і YouTube.">
+<meta property="og:url" content="https://triggera.stream/uk/">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0a0b0f">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<script>
+// The first visit opens the browser's language; a choice in the menu is remembered.
+(function () {
+  var here = 'uk', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (here !== 'en' || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+  var want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
+})();
+</script>
+<link rel="stylesheet" href="../style.css?v=d2fda062">
+</head>
+<body>
+<a class="skip" href="#main">До вмісту</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Triggera"><img src="../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="Меню">
+      <a href="#demo">Спробувати</a>
+      <a href="#features">Можливості</a>
+      <a href="#pricing">Ціни</a>
+      <a href="#faq">Питання</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="Мова"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span>Українська</span></summary>
+      <div class="menu-list"><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk" aria-current=true>Українська</a><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="#download">Завантажити</a>
+    <details class="menu nav-menu">
+      <summary aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="menu-list"><a href="#demo">Спробувати</a><a href="#features">Можливості</a><a href="#pricing">Ціни</a><a href="#faq">Питання</a><a href="#download">Завантажити</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <h1>Ефір, який відповідає на кожен подарунок</h1>
+    <div class="hero-row">
+    <p class="lead">Глядач дарує подарунок, пише в чат або ставить лайк, і на ефірі одразу з&#x27;являється алерт, звук чи інша сцена. Для TikTok LIVE Studio та OBS.</p>
+    <div class="hero-act"><div class="cta">
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">Завантажити безкоштовно</a>
+      <a class="btn" href="#demo">Спробувати тут</a>
+    </div>
+    <p class="meta">Windows 10 і 11. Без реєстрації. Інтерфейс 15 мовами.</p></div>
+    </div>
+  </div>
+
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <div class="demo-head"><h2>Це сама програма</h2><p>Змінюйте тригери, надсилайте подарунки, рухайте алерт мишею. Усе працює просто на сторінці й нікуди не надсилається.</p></div>
+      <div class="stage">
+        <div class="app" id="app">
+          <div class="app-bar"><i></i><i></i><i></i><span>Triggera</span><button type="button" class="app-close" id="appClose">Закрити</button></div>
+          <iframe id="panelFrame" title="Демо програми Triggera" data-src="../demo/panel.html#triggers"></iframe>
+          <div class="app-wait" id="appWait">Завантажую програму…</div>
+        </div>
+        <div class="viewer">
+          <div class="phone" id="phone">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMax slice"><path class="s-lamp" d="M0 0h270v480H0z"/><path class="s-chair" d="M58 480V330c0-46 34-76 77-76s77 30 77 76v150z"/><path class="s-body" d="M36 480c4-70 40-104 99-104s95 34 99 104z"/><path class="s-neck" d="M116 330h38v44c-10 12-28 12-38 0z"/><path class="s-head" d="M92 282c0-34 18-56 43-56s43 22 43 56-18 62-43 62-43-28-43-62z"/><path class="s-hair" d="M88 284c-6-44 18-70 47-70s53 26 47 70c-6-20-16-32-24-38-18 10-42 10-56 2-6 8-12 20-14 36z"/><path class="s-phones" d="M86 292c-4-54 18-88 49-88s53 34 49 88" /><rect class="s-cup" x="78" y="280" width="17" height="38" rx="8"/><rect class="s-cup" x="175" y="280" width="17" height="38" rx="8"/></svg></div>
+            <iframe id="alertsFrame" title="Ефір очима глядача" data-src="../demo/alerts.html" scrolling="no" tabindex="-1"></iframe>
+            <div class="phone-note" id="phoneNote" role="status"></div>
+          </div>
+          <div class="acts">
+            <p>Побудьте глядачем:</p>
+            <div class="acts-row">
+              <button type="button" data-gift="Rose"><b>🌹</b>Rose</button>
+              <button type="button" data-gift="Doughnut"><b>🍩</b>Doughnut</button>
+              <button type="button" data-gift="Galaxy"><b>🌌</b>Galaxy</button>
+              <button type="button" data-act="chat"><b>💬</b><span id="danceWord"></span></button>
+              <button type="button" data-act="like"><b>❤️</b>Лайки</button>
+              <button type="button" data-act="follow"><b>➕</b>Підписка</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn open-app" id="appOpen">Відкрити програму на весь екран</button>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Ви вирішуєте, що на що відповідає</h2>
+      <p class="sub">Один тригер може робити одразу кілька речей. Наприклад, показати алерт, увімкнути звук і перемкнути сцену.</p>
+      <div class="chain">
+        <div>
+          <h3>Коли</h3>
+          <ul class="when">
+            <li><b>🎁</b><span>Прийшов подарунок, один або комбо</span></li>
+            <li><b>💬</b><span>Глядач написав потрібне слово</span></li>
+            <li><b>❤️</b><span>Набралася потрібна кількість лайків</span></li>
+            <li><b>➕</b><span>Хтось підписався або поділився ефіром</span></li>
+            <li><b>💸</b><span>Прийшов донат із Donatello або Donatik</span></li>
+            <li><b>📡</b><span>Bits, Kicks, підписка, рейд або Super Chat на Twitch, Kick і YouTube</span></li>
+          </ul>
+        </div>
+        <div class="chain-line" aria-hidden="true"></div>
+        <div>
+          <h3>Тоді</h3>
+          <ul class="then">
+            <li><b>🖼️</b><span>Алерт із картинкою подарунка, ніком, аватаркою, своєю картинкою чи відео</span></li>
+            <li><b>🔊</b><span>Звук на комп&#x27;ютері або одразу в ефір</span></li>
+            <li><b>🎬</b><span>Інша сцена чи джерело в OBS, потім усе повертається</span></li>
+            <li><b>⌨️</b><span>Будь-яке сполучення клавіш для гри чи іншої програми</span></li>
+          </ul>
+        </div>
+      </div>
+      <dl class="more">
+        <div><dt>Черга без хаосу</dt><dd>Алерти йдуть по одному. Комбо ×68 показується один раз, із числом, що росте.</dd></div>
+        <div><dt>Чат уголос</dt><dd>Безкоштовні голоси читають коментарі. Можна озвучувати лише підписників і пропускати команди.</dd></div>
+        <div><dt>Пульт ефіру</dt><dd>Чат, черга алертів, голосування й колесо на одному екрані, поки ви в ефірі.</dd></div>
+        <div><dt>Пульт із телефона</dt><dd>Модератору досить посилання. Ви самі обираєте, які кнопки йому доступні.</dd></div>
+        <div><dt>Захист</dt><dd>Один подарунок може поставити всі інші тригери на паузу, якщо потрібна тиша.</dd></div>
+        <div><dt>Без кнопки «Зберегти»</dt><dd>Зміни зберігаються самі, останню завжди можна скасувати.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="live" id="overlays">
+    <div class="wrap">
+      <h2>Усе це з&#x27;являється поверх ефіру</h2>
+      <p class="sub">В OBS або LIVE Studio додається одне посилання. Місце й розмір кожного елемента ви змінюєте мишею в програмі. Натискайте кнопки, це справжні оверлеї.</p>
+      <div class="styles" role="group" aria-label="Стиль оверлея">
+        <button type="button" data-theme="" aria-pressed="true">Скло</button><button type="button" data-theme="minimal" aria-pressed="false">Мінімалізм</button><button type="button" data-theme="neon" aria-pressed="false">Неон</button><button type="button" data-theme="game" aria-pressed="false">Ігровий</button>
+      </div>
+      <div class="ov-grid">
+        <div class="ov ov-poll">
+          <div class="ov-box" data-w="800" data-h="410"><iframe title="Голосування" data-src="../demo/poll.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Голосування</h3><p>Глядачі пишуть у чат номер варіанта або голосують подарунком.</p><div class="ov-acts" id="votes"><button type="button" data-vote="0">Minecraft</button><button type="button" data-vote="1">Roblox</button><button type="button" data-vote="2">GTA</button></div></div>
+        </div>
+        <div class="ov ov-wheel">
+          <div class="ov-box" data-w="600" data-h="700"><iframe title="Колесо фортуни" data-src="../demo/wheel.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Колесо фортуни</h3><p>Крутиться від подарунка, слова в чаті або вашої кнопки. Сектор може запустити свій тригер.</p><div class="ov-acts"><button type="button" data-act="spin">Крутити</button></div></div>
+        </div>
+        <div class="ov ov-goal">
+          <div class="ov-box" data-w="700" data-h="200"><iframe title="Ціль ефіру" data-src="../demo/goal.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Ціль ефіру</h3><p>Монети, лайки, підписки або донати. Смуга росте сама.</p><div class="ov-acts"><button type="button" data-act="coins">+500 монет</button></div></div>
+        </div>
+        <div class="ov ov-timer">
+          <div class="ov-box" data-w="600" data-h="260"><iframe title="Сабатон-таймер" data-src="../demo/timer.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Сабатон-таймер <span class="tag">PRO</span></h3><p>Подарунки й підписки додають час до ефіру.</p><div class="ov-acts"><button type="button" data-act="time">+5 хвилин</button></div></div>
+        </div>
+        <div class="ov ov-chat">
+          <div class="ov-box" data-w="640" data-h="330"><iframe title="Спільний чат" data-src="../demo/chat.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Спільний чат <span class="tag">PRO</span></h3><p>TikTok, Twitch, Kick і YouTube в одній стрічці: у програмі й на ефірі.</p><form class="ov-acts" id="sayForm"><input type="text" id="sayText" maxlength="80" placeholder="Напишіть у чат" aria-label="Напишіть у чат"><button type="submit">Надіслати</button></form></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Запуск за кілька хвилин</h2>
+      <p class="sub">Під час першого запуску програма проведе вас цими кроками. Пароль від TikTok не потрібен.</p>
+      <ol class="steps">
+        <li><h3>Встановіть і введіть своє ім&#x27;я в TikTok</h3><p>За ним програма знаходить ваш ефір.</p></li>
+        <li><h3>Вставте посилання оверлея в LIVE Studio або OBS</h3><p>Один раз. Далі всі алерти з&#x27;являються на цьому шарі.</p></li>
+        <li><h3>Оберіть подарунок і виходьте в ефір</h3><p>Перший алерт готовий одразу: картинка подарунка й ім&#x27;я глядача.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Ціни</h2>
+      <p class="sub">Безкоштовна версія не обмежена в часі. PRO знімає ліміти й додає платформи.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Безкоштовно</h3>
+          <div class="price">$0</div>
+          <p class="note">Назавжди</p>
+          <ul><li>5 тригерів подарунків, 2 за словами з чату, лайки, підписки й «Захист»</li><li>Алерти та звуки на 3 тригери</li><li>Озвучка чату безкоштовними голосами</li><li>1 голосування, 1 ціль, 1 колесо, пульт із телефона по Wi-Fi</li><li>1 підключення OBS</li></ul>
+          <a class="btn" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">Завантажити</a>
+        </div>
+        <div class="plan pro">
+          <h3>PRO</h3>
+          <div class="price">$5 <small>на місяць</small></div>
+          <p class="note">Скасування будь-коли. Один ключ на 2 комп&#x27;ютери.</p>
+          <ul><li>Тригери, алерти, голосування, цілі та колеса без ліміту</li><li>Twitch, Kick, YouTube, донати Donatello і Donatik</li><li>Сабатон-таймер і оверлей спільного чату</li><li>Голоси Google та ElevenLabs зі своїм ключем</li><li>Кілька OBS, профілі та пульт через інтернет</li></ul>
+          <a class="btn primary" href="https://www.creem.io/payment/prod_2PV4Jxq6jdBySrcQB2GQqz">Купити PRO за $5 на місяць</a>
+        </div>
+      </div>
+      <p class="fine">Ціни в доларах США. Під час оплати може додатися податок вашої країни. Платежі приймає Creem, наш продавець (Merchant of Record). Перший платіж можна повернути протягом 14 днів: <a href="../refund.html">правила повернення</a>.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap narrow">
+      <h2>Питання</h2>
+      <p class="sub">Не знайшли відповіді? Напишіть нам: <a href="mailto:support@triggera.stream">support@triggera.stream</a></p>
+      <div class="faq">
+        <details><summary>Чи потрібен пароль від TikTok?</summary><p>Ні. Програмі потрібне лише ваше публічне ім&#x27;я, щоб отримувати події ефіру. Вхід у Twitch необов&#x27;язковий і йде через офіційну сторінку Twitch.</p></details>
+        <details><summary>Чи потрібен OBS?</summary><p>Ні. Для TikTok LIVE Studio вистачає одного посилання на оверлей. OBS знадобиться, якщо ви хочете перемикати сцени й джерела.</p></details>
+        <details><summary>Windows або антивірус попереджає про інсталятор. Чому?</summary><p>Інсталятор поки не підписаний сертифікатом, а програма нова, тому SmartScreen і деякі антивіруси обережні. У вікні SmartScreen натисніть «Докладніше» і «Виконати в будь-якому разі». Завантажуйте програму лише з цього сайту.</p></details>
+        <details><summary>Як отримати PRO після оплати?</summary><p>Ключ прийде на пошту одразу після оплати. Вставте його в програмі: «Налаштування», потім «Підписка PRO».</p></details>
+        <details><summary>На скількох комп&#x27;ютерах працює PRO?</summary><p>На двох одночасно. Щоб перенести PRO на інший комп&#x27;ютер, натисніть у програмі «Вимкнути на цьому ПК».</p></details>
+        <details><summary>Як скасувати підписку?</summary><p>Будь-коли за посиланням на кабінет покупця в листі з чеком або напишіть нам. PRO працює до кінця оплаченого терміну, нових списань не буде.</p></details>
+        <details><summary>Що буде, коли PRO закінчиться?</summary><p>Програма працюватиме далі як безкоштовна. Налаштування PRO збережуться і знову запрацюють після продовження. Посеред ефіру PRO не вимикається.</p></details>
+        <details><summary>Хто приймає оплату?</summary><p>Creem (creem.io), наш продавець (Merchant of Record). Він проводить платіж, сплачує податки й надсилає чеки. Даних вашої картки ми не бачимо.</p></details>
+        <details><summary>Це офіційний продукт TikTok або OBS?</summary><p>Ні, це незалежна програма, яка працює з цими сервісами. Якщо платформа щось змінить у себе, функція може тимчасово не працювати до оновлення програми.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="download">
+    <div class="wrap narrow">
+      <h2>Зробіть свій ефір живим</h2>
+      <p class="sub">Інсталятор для Windows 10 і 11 (64-bit). Програма оновлюється сама.</p>
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">Завантажити інсталятор</a>
+      <p class="fine">Завантаження почнеться одразу. Файли лежать на GitHub: <a href="https://github.com/just-kide/obs-gift-scene-switcher/releases">усі версії та зміни</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 Triggera · <a href="mailto:support@triggera.stream">support@triggera.stream</a></div>
+      <nav aria-label="Документи"><a href="../terms.html">Умови використання</a><a href="../privacy.html">Конфіденційність</a><a href="../refund.html">Повернення коштів</a></nav>
+    </div>
+    <nav class="langs" aria-label="Мова"><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk" aria-current=true>Українська</a><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google та ElevenLabs є торговельними марками їхніх власників. Програма не пов&#x27;язана з ними й не схвалена ними.</p>
+  </div>
+</footer>
+
+<script>window.DEMO_LANG = 'uk'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} надсилає {gift} ×{count}","thanks":"Дякую, {nick}!","chatText":"{nick}: {message}","likesText":"{count} лайків! Дякую, {nick}!","goal":"На новий мікрофон","wheel":"Колесо фортуни","poll":"У що граємо далі?","timer":"Стрім триватиме ще","hello":"привіт","dance":"!танець","draw":"Розіграш за лайками","followed":"Новий підписник","newFollower":"Новий підписник","test":"Тест","you":"Глядач","chat":["Привіт! Як справи?","Чудовий стрім!","🔥🔥🔥","Увімкни улюблену пісню","1","❤️❤️","2","!танець","😂😂"],"sector0":"Танець","sector1":"Пісня","sector2":"Загадка","sector3":"Віджимання","sector4":"Жарт","sector5":"Приз","scene":"Космос","inApp":"Цей розділ є в програмі, у демо його вимкнено","noFiles":"У демо файли не завантажуються"}; window.UI_TEXT = {"scene":"Сцена: {0}","keys":"Клавіші: {0}"};</script>
+<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/server.js?v=8a3485f6"></script>
+<script defer src="../app.js?v=11872221"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><script src="server.js?v=8a3485f6"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цель эфира</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif; color: #fff; }
+  body.preview { background: #0b0c10; }
+  #idle { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 16px;
+          box-sizing: border-box; text-align: center; color: #9aa0aa; font-size: 14px; }
+  body { --u: min(1vw, 4.5vh); }
+  #list { display: flex; flex-direction: column; gap: calc(var(--u) * 2); padding: calc(var(--u) * 2); }
+  .goal { padding: calc(var(--u) * 2.2) calc(var(--u) * 3); border-radius: calc(var(--u) * 2.4); background: rgba(13,14,21,0.86);
+          border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0,0,0,0.4); }
+  .top { display: flex; align-items: baseline; gap: calc(var(--u) * 2); font-weight: 800; }
+  .title { flex: 1; min-width: 0; font-size: calc(var(--u) * 4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nums { font-size: calc(var(--u) * 3.6); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .icon { margin-right: calc(var(--u) * 0.8); }
+  .track { position: relative; margin-top: calc(var(--u) * 1.6); height: calc(var(--u) * 4.6); border-radius: 99px;
+           background: rgba(255,255,255,0.12); overflow: hidden; }
+  .fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #8b5cf6, #ec4899);
+          transition: width .9s cubic-bezier(.2,.8,.2,1); }
+  .pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+         font-size: calc(var(--u) * 2.8); font-weight: 800; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+  .goal.done .fill { background: linear-gradient(90deg, #f59e0b, #fde047); }
+  .goal.party { animation: party 1s ease 4; }
+  @keyframes party { 50% { transform: scale(1.035); box-shadow: 0 0 calc(var(--u) * 6) rgba(253,224,71,0.85); } }
+  body.preview.empty #idle { display: flex; }
+
+  [data-theme="minimal"] .goal { background: none; border: 0; box-shadow: none; text-shadow: 0 1px 4px rgba(0,0,0,0.8); padding-top: 0; padding-bottom: 0; }
+  [data-theme="minimal"] .track { height: calc(var(--u) * 1.4); background: rgba(255,255,255,0.3); }
+  [data-theme="minimal"] .fill, [data-theme="minimal"] .goal.done .fill { background: #fff; }
+  [data-theme="minimal"] .pct { display: none; }
+  [data-theme="neon"] .goal { font-family: Bahnschrift, "Segoe UI", sans-serif; background: rgba(8,4,24,0.84); border: calc(var(--u) * 0.3) solid #22e6ff; box-shadow: 0 0 calc(var(--u) * 3) rgba(34,230,255,0.55); }
+  [data-theme="neon"] .title { text-shadow: 0 0 calc(var(--u) * 1.4) rgba(34,230,255,0.9); }
+  [data-theme="neon"] .fill { background: linear-gradient(90deg, #22e6ff, #ff2bd6); box-shadow: 0 0 calc(var(--u) * 2) #ff2bd6; }
+  [data-theme="game"] .goal { font-family: "Arial Black", Impact, sans-serif; background: #2b1a4a; border: calc(var(--u) * 0.6) solid #ffd23f; border-radius: calc(var(--u) * 0.9); box-shadow: 0 calc(var(--u) * 0.9) 0 rgba(0,0,0,0.55); }
+  [data-theme="game"] .title, [data-theme="game"] .nums { font-size: calc(var(--u) * 3.3); text-shadow: 0.07em 0.07em 0 #000; }
+  [data-theme="game"] .track, [data-theme="game"] .fill { border-radius: calc(var(--u) * 0.4); }
+  [data-theme="game"] .fill { background: repeating-linear-gradient(90deg, #5ee03a 0 calc(var(--u) * 3), #48c228 calc(var(--u) * 3) calc(var(--u) * 6)); }
+</style>
+</head>
+<body>
+<div id="list"></div>
+<div id="idle">Целей пока нет. Добавьте первую.</div>
+<script>
+// Added to the alerts overlay («В основной оверлей» on the Overlays page)
+// this page runs there in a frame and shares the overlay's single event
+// stream: a browser keeps at most 6 connections per server, and one stream
+// per widget would use them all up. Opened on its own it connects as usual.
+function overlayEvents(url) {
+  try {
+    const bus = window.parent !== window && window.parent.overlayBus;
+    if (bus) {
+      const events = bus.open(url, window);
+      window.addEventListener('pagehide', () => events.close());
+      return events;
+    }
+  } catch (err) {}
+  return new EventSource(url);
+}
+const APP_VERSION = '1.0.11';
+const PARAMS = new URLSearchParams(location.search);
+const PREVIEW = PARAMS.has('preview');
+const T = window.T || function (s) { let v = String(s); for (let i = 1; i < arguments.length; i++) v = v.split('{' + (i - 1) + '}').join(arguments[i]); return v; };
+document.body.classList.toggle('preview', PREVIEW);
+function listen(widget, onMessage) {
+  const events = overlayEvents('/api/widgets/events?w=' + widget + '&role=' + (PREVIEW ? 'preview' : 'overlay'));
+  events.onmessage = (e) => {
+    let msg;
+    try { msg = JSON.parse(e.data); } catch (err) { return; }
+    // After an app update the page reloads itself once to get the new code.
+    if (msg.version && msg.version !== APP_VERSION) {
+      let tried = false;
+      try { tried = sessionStorage.getItem(widget + 'Reload') === msg.version; sessionStorage.setItem(widget + 'Reload', msg.version); } catch (err) {}
+      if (!tried) { location.reload(); return; }
+    }
+    onMessage(msg);
+  };
+}
+const ONLY = PARAMS.get('id') || '';
+const ICONS = {coins: '🪙', likes: '❤️', follows: '➕', subs: '⭐', gift: '🎁', donations: '₴'};
+const KIND_LABELS = {coins: 'Монеты TikTok', likes: 'Лайки', follows: 'Фоллоу', subs: 'Подписки', gift: 'Подарок', donations: 'Донаты, ₴'};
+let goals = [];
+
+function fmt(v, kind) {
+  return Number(v || 0).toLocaleString(document.documentElement.lang || 'ru', {maximumFractionDigits: kind === 'donations' ? 2 : 0});
+}
+
+function render() {
+  const list = document.getElementById('list');
+  const shown = goals.filter(g => !ONLY || g.id === ONLY);
+  document.body.classList.toggle('empty', !shown.length);
+  const keep = new Set(shown.map(g => g.id));
+  Array.from(list.children).forEach(el => { if (!keep.has(el.dataset.id)) el.remove(); });
+  shown.forEach((g, i) => {
+    let el = Array.from(list.children).find(x => x.dataset.id === g.id);
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'goal';
+      el.dataset.id = g.id;
+      el.innerHTML = '<div class="top"><span class="title"></span><span class="nums"><span class="icon"></span><span class="val"></span></span></div>'
+        + '<div class="track"><div class="fill"></div><div class="pct"></div></div>';
+      list.appendChild(el);
+    }
+    if (list.children[i] !== el) list.insertBefore(el, list.children[i]);
+    el.querySelector('.title').textContent = g.title || (g.kind === 'gift' && g.gift ? g.gift : T(KIND_LABELS[g.kind] || ''));
+    el.querySelector('.icon').textContent = ICONS[g.kind] || '';
+    el.querySelector('.val').textContent = fmt(g.value, g.kind) + ' / ' + fmt(g.target, g.kind);
+    el.querySelector('.fill').style.width = Math.min(100, g.percent || 0) + '%';
+    el.querySelector('.pct').textContent = g.reached ? T('Цель достигнута! 🎉') : (g.percent || 0) + '%';
+    el.classList.toggle('done', !!g.reached);
+  });
+}
+
+function party(id) {
+  const el = Array.from(document.getElementById('list').children).find(x => x.dataset.id === id);
+  if (!el) return;
+  el.classList.remove('party');
+  void el.offsetWidth;
+  el.classList.add('party');
+}
+
+listen('goals', msg => {
+  if (msg.type === 'reached') { party(msg.id); return; }
+  if (msg.type !== 'state') return;
+  goals = msg.goals || [];
+  render();
+});
+render();
+</script>
+</body>
+</html>

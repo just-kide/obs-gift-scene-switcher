@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><script src="server.js?v=8a3485f6"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сабатон-таймер</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif; color: #fff; }
+  body.preview { background: #0b0c10; }
+  #idle { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 16px;
+          box-sizing: border-box; text-align: center; color: #9aa0aa; font-size: 14px; }
+  body { --u: min(1vw, 2.6vh); display: flex; align-items: center; justify-content: center; }
+  #card { position: relative; text-align: center; padding: calc(var(--u) * 2.5) calc(var(--u) * 5); border-radius: calc(var(--u) * 3);
+          background: rgba(13,14,21,0.86); border: 1px solid rgba(255,255,255,0.09);
+          box-shadow: 0 calc(var(--u) * 1.5) calc(var(--u) * 5) rgba(0,0,0,0.45);
+          opacity: 0; transform: scale(0.96); transition: opacity .4s ease, transform .4s ease; }
+  #card.show { opacity: 1; transform: none; }
+  #title { font-size: calc(var(--u) * 3.6); font-weight: 700; color: rgba(255,255,255,0.85); }
+  #title:empty { display: none; }
+  #clock { font-size: calc(var(--u) * 13); font-weight: 900; line-height: 1.08; font-variant-numeric: tabular-nums;
+           background: linear-gradient(90deg, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #card.paused #clock { opacity: 0.5; }
+  #card.ended #clock { background: linear-gradient(90deg, #f59e0b, #fde047); -webkit-background-clip: text; background-clip: text; }
+  #state { font-size: calc(var(--u) * 3); font-weight: 800; color: #fde047; }
+  #state:empty { display: none; }
+  #add { position: absolute; left: 50%; bottom: 100%; margin-bottom: calc(var(--u) * 0.6); white-space: nowrap; font-size: calc(var(--u) * 3.4); font-weight: 800;
+         color: #4ade80; text-shadow: 0 2px 6px rgba(0,0,0,0.7); opacity: 0; transform: translate(-50%, 0); pointer-events: none; }
+  #add.minus { color: #f87171; }
+  #add.pop { animation: pop 3.6s ease forwards; }
+  @keyframes pop { 0% { opacity: 0; transform: translate(-50%, 60%); } 12% { opacity: 1; transform: translate(-50%, 0); }
+                   75% { opacity: 1; transform: translate(-50%, -20%); } 100% { opacity: 0; transform: translate(-50%, -70%); } }
+  body.preview.idle #idle { display: flex; }
+
+  [data-theme="minimal"] #card { background: none; border: 0; box-shadow: none; }
+  [data-theme="minimal"] #title { text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+  [data-theme="minimal"] #clock, [data-theme="minimal"] #card.ended #clock { background: none; color: #fff; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+  [data-theme="neon"] #card { font-family: Bahnschrift, "Segoe UI", sans-serif; background: rgba(8,4,24,0.84); border: calc(var(--u) * 0.4) solid #22e6ff; box-shadow: 0 0 calc(var(--u) * 5) rgba(34,230,255,0.55); }
+  [data-theme="neon"] #clock { background: none; color: #eafcff; text-shadow: 0 0 calc(var(--u) * 1.4) #22e6ff, 0 0 calc(var(--u) * 4) #ff2bd6; }
+  [data-theme="game"] #card { font-family: "Arial Black", Impact, sans-serif; background: #2b1a4a; border: calc(var(--u) * 0.8) solid #ffd23f; border-radius: calc(var(--u) * 1.2); box-shadow: 0 calc(var(--u) * 1.4) 0 rgba(0,0,0,0.55); }
+  [data-theme="game"] #clock { background: none; color: #5ee03a; font-size: calc(var(--u) * 11); text-shadow: 0.05em 0.05em 0 #000; }
+</style>
+</head>
+<body class="idle">
+<div id="card"><div id="add"></div><div id="title"></div><div id="clock">0:00:00</div><div id="state"></div></div>
+<div id="idle">Сабатон-таймер не запущен.</div>
+<script>
+// Added to the alerts overlay («В основной оверлей» on the Overlays page)
+// this page runs there in a frame and shares the overlay's single event
+// stream: a browser keeps at most 6 connections per server, and one stream
+// per widget would use them all up. Opened on its own it connects as usual.
+function overlayEvents(url) {
+  try {
+    const bus = window.parent !== window && window.parent.overlayBus;
+    if (bus) {
+      const events = bus.open(url, window);
+      window.addEventListener('pagehide', () => events.close());
+      return events;
+    }
+  } catch (err) {}
+  return new EventSource(url);
+}
+const APP_VERSION = '1.0.11';
+const PARAMS = new URLSearchParams(location.search);
+const PREVIEW = PARAMS.has('preview');
+const T = window.T || function (s) { let v = String(s); for (let i = 1; i < arguments.length; i++) v = v.split('{' + (i - 1) + '}').join(arguments[i]); return v; };
+document.body.classList.toggle('preview', PREVIEW);
+function listen(widget, onMessage) {
+  const events = overlayEvents('/api/widgets/events?w=' + widget + '&role=' + (PREVIEW ? 'preview' : 'overlay'));
+  events.onmessage = (e) => {
+    let msg;
+    try { msg = JSON.parse(e.data); } catch (err) { return; }
+    // After an app update the page reloads itself once to get the new code.
+    if (msg.version && msg.version !== APP_VERSION) {
+      let tried = false;
+      try { tried = sessionStorage.getItem(widget + 'Reload') === msg.version; sessionStorage.setItem(widget + 'Reload', msg.version); } catch (err) {}
+      if (!tried) { location.reload(); return; }
+    }
+    onMessage(msg);
+  };
+}
+let st = {phase: 'idle'}, recvAt = 0, lastAddSeq = null;
+
+function fmt(sec) {
+  sec = Math.max(0, Math.ceil(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function fmtAdd(sec) {
+  const a = Math.abs(sec);
+  return (sec < 0 ? '-' : '+') + (a < 60 ? T('{0} сек', a) : fmt(a));
+}
+
+function left() {
+  if (st.phase !== 'running') return st.remaining || 0;
+  return Math.max(0, (st.remaining || 0) - (Date.now() - recvAt) / 1000);
+}
+
+function tick() {
+  document.getElementById('clock').textContent = fmt(left());
+}
+
+function render() {
+  const card = document.getElementById('card');
+  const active = st.phase !== 'idle';
+  document.body.classList.toggle('idle', !active);
+  card.classList.toggle('show', active);
+  card.classList.toggle('paused', st.phase === 'paused');
+  card.classList.toggle('ended', st.phase === 'ended');
+  document.getElementById('title').textContent = st.title || '';
+  document.getElementById('state').textContent = st.phase === 'paused' ? T('⏸ пауза') : st.phase === 'ended' ? T('Время вышло!') : '';
+  const add = st.last_add;
+  if (add && lastAddSeq !== null && add.seq !== lastAddSeq) {
+    const el = document.getElementById('add');
+    el.textContent = fmtAdd(add.seconds) + (add.reason ? ' · ' + T(add.reason) : '');
+    el.classList.toggle('minus', add.seconds < 0);
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  }
+  lastAddSeq = add ? add.seq : 0;
+  tick();
+}
+setInterval(tick, 250);
+
+listen('timer', msg => {
+  if (msg.type !== 'state') return;
+  st = msg;
+  recvAt = Date.now();
+  render();
+});
+render();
+</script>
+</body>
+</html>

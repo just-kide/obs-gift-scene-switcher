@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><script src="server.js?v=8a3485f6"></script>
+<meta charset="utf-8">
+<title>Алерты</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  /* One alert = a layer over the whole page (media + alert builder elements) that fades as a whole. */
+  .alert-group { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease; pointer-events: none; container-type: inline-size; }
+  .alert-group.show { opacity: 1; }
+  .alert { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+  .alert img, .alert video, .alert canvas { display: block; width: 100%; height: auto; }
+  .widget { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+  .ab.bump { animation: ab-bump .3s ease; }
+  @keyframes ab-bump { 40% { scale: 1.14; } }
+  .embed { overflow: hidden; }
+  .embed iframe { display: block; border: 0; background: transparent; transform-origin: 0 0; pointer-events: none; }
+
+  /* Overlay widgets (likes gauge, top likers): sized by the widget width via
+     container units, so they scale with the layer the same way everywhere. */
+  .w-wrap { container-type: inline-size; }
+  .w-gauge { position: relative; width: 100%; aspect-ratio: 8 / 1; border-radius: 999px; background: #dc2626; overflow: hidden;
+       box-shadow: 0 4px 14px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(0,0,0,0.15); }
+  .w-gauge.vertical { aspect-ratio: 1 / 5; }
+  .w-gauge-fill { position: absolute; left: 0; bottom: 0; height: 100%; width: 0; background: #2563eb; transition: width .4s ease, height .4s ease; }
+  .w-gauge.vertical .w-gauge-fill { width: 100%; height: 0; }
+  .w-gauge-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 5.5cqw 'Segoe UI', Arial, sans-serif;
+       color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.55); white-space: nowrap; }
+  .w-gauge.vertical .w-gauge-label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 38cqw; }
+  .w-top { display: flex; flex-direction: column; gap: 4cqw; font-family: 'Segoe UI', Arial, sans-serif; }
+  .w-top-row { display: flex; align-items: center; gap: 4cqw; }
+  .w-top-crown { width: 13cqw; height: 13cqw; flex-shrink: 0; }
+  .w-top-crown svg { display: block; width: 100%; height: 100%; }
+  .w-top-avatar { width: 20cqw; height: 20cqw; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,0.25);
+       border: 1cqw solid rgba(255,255,255,0.7); flex-shrink: 0; box-sizing: border-box; }
+  .w-top-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+  .w-top-name { color: #fff; font-size: 8cqw; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .w-top-likes { color: #fff; font-size: 10cqw; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.6); white-space: nowrap; }
+  .w-top-likes b { color: #ff2b3d; font-weight: 400; margin-right: 1.5cqw; }
+  /* Alert builder elements (ALERT_BLOCKS_JS) */
+  .ab { position: absolute; transform: translate(-50%, -50%); pointer-events: none; box-sizing: border-box; }
+  .ab-text { white-space: nowrap; line-height: 1.15; text-align: center; }
+  .ab-emoji { line-height: 1; text-align: center; }
+  .ab-image img { display: block; width: 100%; height: auto; }
+  .ab-round img { aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; }
+
+  [data-theme="minimal"] .w-gauge { background: rgba(255,255,255,0.28); box-shadow: 0 1px 6px rgba(0,0,0,0.35); aspect-ratio: 13 / 1; }
+  [data-theme="minimal"] .w-gauge.vertical { aspect-ratio: 1 / 7; }
+  [data-theme="minimal"] .w-gauge-fill { background: #fff; }
+  [data-theme="minimal"] .w-gauge-label { font-size: 4.2cqw; font-weight: 600; color: #fff; mix-blend-mode: difference; text-shadow: none; }
+  [data-theme="minimal"] .w-top-crown { display: none; }
+  [data-theme="minimal"] .w-top-avatar { border-color: transparent; }
+  [data-theme="minimal"] .w-top-likes b { color: #fff; }
+  [data-theme="neon"] .w-gauge { background: rgba(8,4,24,0.72); box-shadow: 0 0 0 1cqw #22e6ff, 0 0 6cqw rgba(34,230,255,0.65); }
+  [data-theme="neon"] .w-gauge-fill { background: linear-gradient(90deg, #22e6ff, #ff2bd6); }
+  [data-theme="neon"] .w-gauge-label { font-family: Bahnschrift, 'Segoe UI', sans-serif; text-shadow: 0 0 2cqw #000, 0 0 3cqw #22e6ff; }
+  [data-theme="neon"] .w-top-avatar { border-color: #22e6ff; box-shadow: 0 0 5cqw rgba(34,230,255,0.8); }
+  [data-theme="neon"] .w-top-name { color: #9df4ff; font-family: Bahnschrift, 'Segoe UI', sans-serif; }
+  [data-theme="neon"] .w-top-likes { font-family: Bahnschrift, 'Segoe UI', sans-serif; text-shadow: 0 0 3cqw #ff2bd6, 0 1px 3px #000; }
+  [data-theme="neon"] .w-top-likes b { color: #ff2bd6; }
+  [data-theme="game"] .w-gauge { border-radius: 2cqw; background: #2b1a4a; box-shadow: 0 0 0 1.1cqw #ffd23f, 0 2.2cqw 0 1.1cqw rgba(0,0,0,0.55); }
+  [data-theme="game"] .w-gauge-fill { background: repeating-linear-gradient(90deg, #5ee03a 0 4cqw, #48c228 4cqw 8cqw); }
+  [data-theme="game"] .w-gauge-label { font-family: 'Arial Black', Impact, sans-serif; text-shadow: 0.5cqw 0.5cqw 0 #000; }
+  [data-theme="game"] .w-top-avatar { border-radius: 3cqw; border-color: #ffd23f; }
+  [data-theme="game"] .w-top-name, [data-theme="game"] .w-top-likes { font-family: 'Arial Black', Impact, sans-serif; text-shadow: 0.8cqw 0.8cqw 0 #000; }
+  [data-theme="game"] .w-top-name { font-size: 7cqw; color: #ffd23f; }
+  [data-theme="game"] .w-top-likes { font-size: 9cqw; }
+
+</style>
+</head>
+<body>
+<script>
+// Chroma key on the GPU (WebGL) -- the same maths as OBS's chroma key filter
+// (key distance in UV colour space, smoothness, spill reduction). "black"
+// keys by brightness instead, for effects filmed on black (fire, sparks).
+function chromaKeyParams(o) {
+  const c = String(o.chroma || '').toLowerCase();
+  let mode = 0, rgb = [0, 1, 0];
+  if (c === 'blue') rgb = [0, 0, 1];
+  else if (c === 'black') mode = 1;
+  else if (c.charAt(0) === '#' && c.length === 7) rgb = [parseInt(c.slice(1, 3), 16) / 255, parseInt(c.slice(3, 5), 16) / 255, parseInt(c.slice(5, 7), 16) / 255];
+  const sim = (o.similarity != null ? o.similarity : 40) / 100;
+  const smooth = Math.max((o.smoothness != null ? o.smoothness : 8) / 100, 0.002);
+  return {mode, rgb, sim, smooth};
+}
+
+function createChromaLayer(src, opts) {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', {premultipliedAlpha: false, alpha: true});
+  const fallback = {el: src, stop() {}, update() {}};
+  if (!gl) return fallback;
+  const vs = `attribute vec2 p; varying vec2 uv;
+void main() { uv = vec2((p.x + 1.0) * 0.5, (1.0 - p.y) * 0.5); gl_Position = vec4(p, 0.0, 1.0); }`;
+  const fs = `precision mediump float;
+uniform sampler2D tex; uniform vec3 keyColor; uniform float similarity; uniform float smoothness; uniform int mode;
+varying vec2 uv;
+vec2 toUV(vec3 c) { return vec2(c.r * -0.169 + c.g * -0.331 + c.b * 0.5 + 0.5, c.r * 0.5 + c.g * -0.419 + c.b * -0.081 + 0.5); }
+void main() {
+  vec4 c = texture2D(tex, uv);
+  if (mode == 1) {
+    float l = max(c.r, max(c.g, c.b));
+    float t = similarity * 0.4;
+    gl_FragColor = vec4(c.rgb, c.a * smoothstep(t, t + smoothness, l));
+    return;
+  }
+  float d = distance(toUV(c.rgb), toUV(keyColor)) - similarity;
+  float a = pow(clamp(d / smoothness, 0.0, 1.0), 1.5);
+  float spill = pow(clamp(d / 0.1, 0.0, 1.0), 1.5);
+  float grey = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+  gl_FragColor = vec4(mix(vec3(grey), c.rgb, spill), c.a * a);
+}`;
+  const prog = gl.createProgram();
+  [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([type, code]) => {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, code);
+    gl.compileShader(sh);
+    gl.attachShader(prog, sh);
+  });
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return fallback;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  const u = name => gl.getUniformLocation(prog, name);
+  let params = chromaKeyParams(opts);
+  const apply = () => {
+    gl.uniform3fv(u('keyColor'), params.rgb);
+    gl.uniform1f(u('similarity'), params.sim);
+    gl.uniform1f(u('smoothness'), params.smooth);
+    gl.uniform1i(u('mode'), params.mode);
+  };
+  apply();
+  let raf = 0, stopped = false;
+  const draw = () => {
+    if (stopped) return;
+    const w = src.videoWidth || src.naturalWidth || 0;
+    const h = src.videoHeight || src.naturalHeight || 0;
+    const ready = src.tagName === 'VIDEO' ? src.readyState >= 2 : src.complete;
+    if (w && h && ready) {
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    raf = requestAnimationFrame(draw);
+  };
+  draw();
+  return {el: canvas, stop() { stopped = true; cancelAnimationFrame(raf); }, update(o) { params = chromaKeyParams(o); apply(); }};
+}
+
+// Overlay widgets: the likes gauge (progress of the random gift by likes)
+// and top likers, shared by the alerts overlay and the panel's placement
+// preview so both look exactly the same.
+const WIDGET_DEFAULTS = {
+  likes_gauge: {enabled: false, x: 50, y: 8, width: 70, vertical: false},
+  top_likers: {enabled: false, x: 84, y: 28, width: 26, count: 5, names: false},
+  theme: '',
+  chat: {enabled: false, x: 26, y: 62, width: 48},
+  poll: {enabled: false, x: 50, y: 40, width: 80},
+  goal: {enabled: false, x: 50, y: 14, width: 90},
+  timer: {enabled: false, x: 50, y: 26, width: 60},
+  wheel: {enabled: false, x: 50, y: 56, width: 70},
+};
+
+// Overlay pages that can be added to the alerts overlay («В основной
+// оверлей» on the Overlays page), with their own size -- the size of a
+// separate OBS source; on the overlay they are scaled to the chosen width.
+const EMBED_WIDGETS = {
+  chat: {name: 'Чат (все платформы)', path: 'chat.html', w: 420, h: 700},
+  poll: {name: 'Голосование', path: 'poll.html', w: 800, h: 600},
+  goal: {name: 'Цель эфира', path: 'goal.html', w: 700, h: 200, grow: true},  // several goals: grows downwards
+  timer: {name: 'Сабатон-таймер', path: 'timer.html', w: 600, h: 260},
+  wheel: {name: 'Колесо удачи', path: 'wheel.html', w: 600, h: 700},
+};
+
+function crownSvgMarkup(color) {
+  return '<svg viewBox="0 0 24 24" fill="' + color + '" stroke="rgba(0,0,0,0.35)" stroke-width="0.75">' +
+    '<path d="M2 8.5 L7 12.5 L12 3.5 L17 12.5 L22 8.5 L20 20 L4 20 Z"/>' +
+    '<circle cx="2" cy="8.5" r="1.6"/><circle cx="12" cy="3.5" r="1.8"/><circle cx="22" cy="8.5" r="1.6"/></svg>';
+}
+
+function createLikesGauge(settings) {
+  const el = document.createElement('div');
+  el.className = 'w-gauge' + (settings.vertical ? ' vertical' : '');
+  const fill = document.createElement('div');
+  fill.className = 'w-gauge-fill';
+  const label = document.createElement('div');
+  label.className = 'w-gauge-label';
+  el.append(fill, label);
+  return {
+    el,
+    update(info) {
+      info = info || {};
+      const pct = Math.max(0, Math.min(100, info.progress || 0)) + '%';
+      if (settings.vertical) { fill.style.height = pct; fill.style.width = ''; } else { fill.style.width = pct; fill.style.height = ''; }
+      label.textContent = (info.current || 0) + ' / ' + (info.target || 0);
+      return !!info.enabled;
+    },
+  };
+}
+
+function createTopLikers(settings) {
+  const el = document.createElement('div');
+  el.className = 'w-top';
+  const colors = ['#FFD700', '#C0C0C0', '#CD7F32'];
+  return {
+    el,
+    update(list) {
+      list = (list || []).slice(0, settings.count != null ? settings.count : 5);
+      el.innerHTML = '';
+      list.forEach((t, i) => {
+        const row = document.createElement('div');
+        row.className = 'w-top-row';
+        const crown = document.createElement('span');
+        crown.className = 'w-top-crown';
+        if (i < 3) crown.innerHTML = crownSvgMarkup(colors[i]);
+        let avatar;
+        if (t.avatar) {
+          avatar = document.createElement('img');
+          avatar.referrerPolicy = 'no-referrer';
+          avatar.src = t.avatar;
+          avatar.addEventListener('error', () => { avatar.style.visibility = 'hidden'; });
+        } else {
+          avatar = document.createElement('span');
+        }
+        avatar.className = 'w-top-avatar';
+        const text = document.createElement('span');
+        text.className = 'w-top-text';
+        if (settings.names && t.nickname) {
+          const name = document.createElement('span');
+          name.className = 'w-top-name';
+          name.textContent = t.nickname;
+          text.appendChild(name);
+        }
+        const likes = document.createElement('span');
+        likes.className = 'w-top-likes';
+        const heart = document.createElement('b');
+        heart.textContent = '❤';
+        likes.append(heart, String(t.likes || 0));
+        text.appendChild(likes);
+        row.append(crown, avatar, text);
+        el.appendChild(row);
+      });
+      return list.length > 0;
+    },
+  };
+}
+
+function createWidget(key, settings) {
+  return key === 'likes_gauge' ? createLikesGauge(settings) : createTopLikers(settings);
+}
+
+const WIDGET_SAMPLE = {
+  likes_gauge: {enabled: true, progress: 62, current: 310, target: 500},
+  top_likers: [
+    {nickname: 'zhenya_star', likes: 1240}, {nickname: 'olia.k', likes: 870}, {nickname: 'max_007', likes: 512},
+    {nickname: 'dasha', likes: 301}, {nickname: 'ivan_pro', likes: 120}, {nickname: 'katya_m', likes: 98},
+    {nickname: 'oleg.tv', likes: 76}, {nickname: 'nastya', likes: 54}, {nickname: 'dima_x', likes: 33}, {nickname: 'sofia', likes: 12},
+  ],
+};
+
+// Alert builder elements. Sizes are % of the layer width (cqw for text),
+// positions are the element's centre in % of the layer.
+const ALERT_BLOCK_KEYS = ['gift', 'avatar', 'nick', 'text'];
+const ALERT_FONTS = {
+  '': "'Segoe UI', Arial, sans-serif",
+  impact: "Impact, 'Arial Black', sans-serif",
+  arialblack: "'Arial Black', 'Segoe UI', sans-serif",
+  comic: "'Comic Sans MS', 'Segoe Print', cursive",
+  georgia: "Georgia, 'Times New Roman', serif",
+  mono: "Consolas, 'Courier New', monospace",
+  print: "'Segoe Print', 'Comic Sans MS', cursive",
+};
+const ALERT_SAMPLE_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%237c5cff'/><circle cx='32' cy='25' r='12' fill='%23fff'/><path d='M10 60c2-14 12-21 22-21s20 7 22 21z' fill='%23fff'/></svg>";
+const ALERT_OUTLINE_DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
+
+function alertTextShadow(outline) {
+  const list = outline ? ALERT_OUTLINE_DIRS.map(d => (d[0] * 0.07).toFixed(3) + 'em ' + (d[1] * 0.07).toFixed(3) + 'em 0 ' + outline) : [];
+  list.push('0 0.08em 0.25em rgba(0,0,0,0.55)');
+  return list.join(', ');
+}
+
+function fillAlertTemplate(template, ctx) {
+  let s = String(template || '');
+  ['nick', 'gift', 'count', 'amount', 'message'].forEach(k => {
+    const v = ctx && ctx[k] != null && ctx[k] !== 0 ? String(ctx[k]) : '';
+    s = s.split('{' + k + '}').join(v);
+  });
+  return s.split(' ').filter(Boolean).join(' ');
+}
+
+// The panel's example of one element (the overlay gets them filled by the app).
+function resolveAlertBlock(key, b, ctx) {
+  const out = {key, x: b.x, y: b.y, size: b.size};
+  if (key === 'nick' || key === 'text') {
+    return Object.assign(out, {type: 'text', text: (key === 'nick' ? ctx.nick : fillAlertTemplate(b.text, ctx)) || '…',
+      color: b.color || '#ffffff', outline: b.outline || '', font: b.font || '', bold: b.bold !== false});
+  }
+  if (key === 'avatar') return Object.assign(out, {type: 'image', url: ctx.avatar, round: true});
+  return ctx.gift_image ? Object.assign(out, {type: 'image', url: ctx.gift_image}) : Object.assign(out, {type: 'emoji', text: '🎁'});
+}
+
+function updateAlertBlock(el, b) {
+  if (el.dataset.type !== b.type) { el.textContent = ''; el.dataset.type = b.type; }
+  el.className = 'ab ab-' + b.type + (b.round ? ' ab-round' : '');
+  el.style.left = b.x + '%';
+  el.style.top = b.y + '%';
+  if (b.type === 'text') {
+    el.textContent = b.text;
+    el.style.width = '';
+    el.style.color = b.color || '#ffffff';
+    el.style.fontFamily = ALERT_FONTS[b.font] || ALERT_FONTS[''];
+    el.style.fontWeight = b.bold === false ? '400' : '800';
+    el.style.textShadow = alertTextShadow(b.outline);
+    el.style.fontSize = b.size + 'cqw';
+  } else if (b.type === 'emoji') {
+    el.textContent = b.text;
+    el.style.width = b.size + '%';
+    el.style.fontSize = (b.size * 0.85) + 'cqw';
+  } else {
+    el.style.width = b.size + '%';
+    let img = el.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      img.alt = '';
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', () => { el.style.visibility = 'hidden'; });
+      img.addEventListener('load', () => { el.style.visibility = ''; });
+      el.appendChild(img);
+    }
+    if (img.getAttribute('src') !== b.url) img.src = b.url;
+  }
+}
+
+function createAlertBlock(b) {
+  const el = document.createElement('div');
+  updateAlertBlock(el, b);
+  return el;
+}
+
+// A text that doesn't fit the layer's width gets smaller instead of running off it.
+function fitAlertText(el, size, maxWidth) {
+  el.style.fontSize = size + 'cqw';
+  const w = el.offsetWidth;
+  if (maxWidth > 0 && w > maxWidth * 0.98) el.style.fontSize = (size * maxWidth * 0.98 / w) + 'cqw';
+}
+
+// Alerts overlay: add this page to TikTok LIVE Studio as a "Link" source
+// (or to OBS as a Browser source), stretched over the whole screen. Media
+// is placed by % of this page, exactly as in the panel's placement popup.
+const APP_VERSION = '1.0.11';
+const clientId = 'ov' + Math.random().toString(36).slice(2, 10);
+const post = (path, body) => fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).catch(() => {});
+const beat = () => post('/api/overlay/beat', {client: clientId});
+
+// Shows the alert once its builder pictures (gift, avatar) have loaded --
+// at most `ms` later, so a slow picture never holds the alert back.
+function whenImagesReady(imgs, ms) {
+  return new Promise(resolve => {
+    const waiting = imgs.filter(img => !img.complete);
+    let left = waiting.length;
+    if (!left) { resolve(); return; }
+    const timer = setTimeout(resolve, ms);
+    const one = () => { left--; if (left <= 0) { clearTimeout(timer); resolve(); } };
+    waiting.forEach(img => { img.addEventListener('load', one, {once: true}); img.addEventListener('error', one, {once: true}); });
+  });
+}
+
+// One alert: a layer over the whole page with the media where the panel put
+// it and the alert builder's elements (gift picture, avatar, nickname, text).
+function createAlertGroup(a) {
+  const group = document.createElement('div');
+  group.className = 'alert-group';
+  document.body.appendChild(group);
+  const g = {group, wrap: null, images: [], blocks: {}};
+  if (a.media_url) {
+    g.wrap = document.createElement('div');
+    g.wrap.className = 'alert';
+    g.wrap.style.left = a.x + '%';
+    g.wrap.style.top = a.y + '%';
+    g.wrap.style.width = a.width + '%';
+    group.appendChild(g.wrap);
+  }
+  (a.blocks || []).forEach(b => {
+    const el = createAlertBlock(b);
+    g.blocks[b.key] = el;
+    group.appendChild(el);
+    const img = el.querySelector('img');
+    if (img) g.images.push(img);
+    if (b.type === 'text') fitAlertText(el, b.size, group.clientWidth);
+  });
+  return g;
+}
+
+// What is on screen now, by id: a combo that grows changes its number in
+// place, and «Пропустить» in the panel ends the alert at once.
+const liveAlerts = {};
+
+function updateAlert(msg) {
+  const live = liveAlerts[msg.id];
+  if (!live || !live.g) return;
+  (msg.blocks || []).forEach(b => {
+    const el = live.g.blocks[b.key];
+    if (!el || b.type !== 'text' || el.textContent === b.text) return;
+    updateAlertBlock(el, b);
+    fitAlertText(el, b.size, live.g.group.clientWidth);
+    void el.offsetWidth;
+    el.classList.add('bump');
+  });
+  live.again();
+}
+
+function showAlert(a) {
+  let finished = false;
+  const hasBlocks = !!(a.blocks && a.blocks.length);
+  const visual = !!a.media_url || hasBlocks;
+  let mediaDone = !visual;
+  let soundDone = !a.sound_url;
+  let g = null;
+  let layer = null;
+  let sound = null, video = null, clock = null;
+  const timers = [];
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    delete liveAlerts[a.id];
+    clearTimeout(clock);
+    timers.forEach(clearTimeout);
+    if (sound) sound.pause();
+    // "done" only once the alert has fully faded out, so the next queued
+    // alert (combo) never overlaps this one.
+    if (g) {
+      g.group.classList.remove('show');
+      setTimeout(() => { if (layer) layer.stop(); if (video) video.pause(); g.group.remove(); post('/api/overlay/done', {id: a.id}); }, 350);
+    } else {
+      post('/api/overlay/done', {id: a.id});
+    }
+  };
+  const check = () => { if (mediaDone && soundDone) finish(); };
+  timers.push(setTimeout(() => { mediaDone = true; soundDone = true; check(); }, 90000));
+  if (a.sound_url) {
+    const s = sound = new Audio(a.sound_url);
+    s.volume = Math.max(0, Math.min(1, (a.sound_volume != null ? a.sound_volume : 100) / 100));
+    s.addEventListener('ended', () => { soundDone = true; check(); });
+    s.addEventListener('error', () => { soundDone = true; check(); });
+    s.play().catch(() => { soundDone = true; check(); });
+  }
+  const mediaEnd = () => { mediaDone = true; check(); };
+  const seconds = (a.duration > 0 ? a.duration : 5) * 1000;
+  // The alert's time on screen; a growing combo starts it again.
+  const startClock = () => { clearTimeout(clock); clock = setTimeout(mediaEnd, seconds); };
+  liveAlerts[a.id] = {g: null, finish, again: () => { if (clock && !finished) { mediaDone = false; startClock(); } }};
+  if (!visual) return;
+  g = liveAlerts[a.id].g = createAlertGroup(a);
+  const ready = whenImagesReady(g.images, 1500);
+  const shown = () => { ready.then(() => { if (!finished) g.group.classList.add('show'); }); };
+  // Media that fails to load: the builder's elements still show for the duration.
+  const mediaFailed = () => {
+    if (!hasBlocks) { mediaEnd(); return; }
+    shown();
+    startClock();
+  };
+  if (!a.media_url) {
+    shown();
+    startClock();
+  } else if (a.kind === 'video') {
+    const v = video = document.createElement('video');
+    v.src = a.media_url;
+    v.playsInline = true;
+    v.volume = Math.max(0, Math.min(1, (a.volume != null ? a.volume : 100) / 100));
+    v.muted = a.volume === 0;
+    layer = a.chroma ? createChromaLayer(v, a) : null;
+    g.wrap.appendChild(layer ? layer.el : v);
+    v.addEventListener('ended', mediaEnd);
+    v.addEventListener('error', mediaFailed);
+    v.play().then(shown).catch(() => { v.muted = true; v.play().then(shown).catch(mediaFailed); });
+    if (a.duration > 0) startClock();
+  } else {
+    const img = new Image();
+    img.addEventListener('load', shown);
+    img.addEventListener('error', mediaFailed);
+    img.src = a.media_url;
+    layer = a.chroma ? createChromaLayer(img, a) : null;
+    g.wrap.appendChild(layer ? layer.el : img);
+    startClock();
+  }
+}
+
+// «Защита» / inactivity timer: media that stays (a video loops) until the
+// app sends "release". The app repeats current holds on every (re)connect;
+// one not repeated within 3 s was released meanwhile.
+const holds = {};
+let staleHolds = null;
+
+function releaseHold(name) {
+  const h = holds[name];
+  if (!h) return;
+  delete holds[name];
+  h.g.group.classList.remove('show');
+  setTimeout(() => { if (h.layer) h.layer.stop(); if (h.video) h.video.pause(); h.g.group.remove(); }, 350);
+}
+
+function showHold(a) {
+  if (staleHolds) staleHolds.delete(a.hold);
+  const sig = JSON.stringify([a.media_url || '', a.blocks || []]);
+  const old = holds[a.hold];
+  if (old && old.sig === sig) return;
+  if (old) releaseHold(a.hold);
+  if (!a.media_url && !(a.blocks && a.blocks.length)) return;
+  const g = createAlertGroup(a);
+  const h = {g, layer: null, video: null, sig};
+  holds[a.hold] = h;
+  const ready = whenImagesReady(g.images, 1500);
+  const shown = () => { ready.then(() => { if (holds[a.hold] === h) g.group.classList.add('show'); }); };
+  if (!a.media_url) {
+    shown();
+  } else if (a.kind === 'video') {
+    const video = document.createElement('video');
+    video.src = a.media_url;
+    video.playsInline = true;
+    video.loop = true;
+    video.volume = Math.max(0, Math.min(1, (a.volume != null ? a.volume : 100) / 100));
+    video.muted = a.volume === 0;
+    h.video = video;
+    h.layer = a.chroma ? createChromaLayer(video, a) : null;
+    g.wrap.appendChild(h.layer ? h.layer.el : video);
+    video.play().then(shown).catch(() => { video.muted = true; video.play().then(shown).catch(shown); });
+  } else {
+    const img = new Image();
+    img.addEventListener('load', shown);
+    img.addEventListener('error', shown);
+    img.src = a.media_url;
+    h.layer = a.chroma ? createChromaLayer(img, a) : null;
+    g.wrap.appendChild(h.layer ? h.layer.el : img);
+  }
+}
+
+// Widgets (likes gauge, top likers): settings come with the connection and
+// whenever they change in the panel; data is polled from /api/status.
+const widgets = {};
+let widgetPoll = null;
+
+// Pages added from the Overlays page (chat, poll...) run here as frames
+// and share this one stream (overlayEvents() in those pages):
+// /api/overlay/bus relays each frame's own stream, so a browser source
+// with every widget still holds just 2 connections (this + the alerts).
+const overlayBus = {
+  subs: [],
+  source: null,
+  timer: null,
+  open(url, win) {
+    const sub = {url, win, target: {onmessage: null, onerror: null, onopen: null, readyState: 1}};
+    sub.target.close = () => {
+      const n = this.subs.length;
+      this.subs = this.subs.filter(s => s !== sub);
+      if (this.subs.length !== n) this.restart();
+    };
+    this.subs.push(sub);
+    this.restart();
+    return sub.target;
+  },
+  prune() {
+    const n = this.subs.length;
+    this.subs = this.subs.filter(s => { try { return !s.win || !s.win.closed; } catch (err) { return false; } });
+    if (this.subs.length !== n) this.restart();
+  },
+  restart() {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.connect(), 80);
+  },
+  connect() {
+    if (this.source) { this.source.close(); this.source = null; }
+    const subs = this.subs.slice();
+    if (!subs.length) return;
+    const src = new EventSource('/api/overlay/bus?' + subs.map(s => 's=' + encodeURIComponent(s.url)).join('&'));
+    src.onmessage = (e) => {
+      let msg;
+      try { msg = JSON.parse(e.data); } catch (err) { return; }
+      const sub = subs[msg.u];
+      if (!sub || this.subs.indexOf(sub) < 0 || typeof sub.target.onmessage !== 'function') return;
+      try { sub.target.onmessage({data: JSON.stringify(msg.m)}); } catch (err) {}
+    };
+    this.source = src;
+  },
+};
+window.overlayBus = overlayBus;
+
+// Each added page runs in a frame at its own size (as a separate OBS
+// source of that size would), scaled to the chosen width. A frame stays
+// loaded while only its place changes: a chat or a spinning wheel never
+// restarts because another widget was switched on.
+const embeds = {};
+let embedPreview = null;
+
+function createEmbed(key) {
+  const meta = EMBED_WIDGETS[key];
+  const wrap = document.createElement('div');
+  wrap.className = 'widget embed';
+  const frame = document.createElement('iframe');
+  frame.setAttribute('allow', 'autoplay');
+  frame.setAttribute('scrolling', 'no');
+  frame.setAttribute('tabindex', '-1');
+  frame.style.width = meta.w + 'px';
+  frame.style.height = meta.h + 'px';
+  frame.src = meta.path;
+  frame.addEventListener('load', () => themeFrame(frame));
+  wrap.appendChild(frame);
+  document.body.appendChild(wrap);
+  return {key, wrap, frame, meta, st: null};
+}
+
+function placeEmbed(e, st) {
+  e.pos = st;
+  const k = Math.max(0.02, window.innerWidth * st.width / 100 / e.meta.w);
+  const h = e.h || e.meta.h;
+  e.wrap.style.left = st.x + '%';
+  e.wrap.style.top = st.y + '%';
+  e.wrap.style.width = (e.meta.w * k) + 'px';
+  e.wrap.style.height = (h * k) + 'px';
+  // Centred on x/y at its usual size; a page that grew (several goals)
+  // grows downwards, its top edge stays where the panel shows the box.
+  e.wrap.style.transform = 'translate(-50%, ' + (-e.meta.h * k / 2) + 'px)';
+  e.frame.style.height = h + 'px';
+  e.frame.style.transform = 'scale(' + k + ')';
+}
+
+// A page that can get taller than its usual size makes its frame taller
+// instead of having the content cut off.
+setInterval(() => {
+  const list = Object.keys(embeds).map(key => embeds[key]);
+  if (embedPreview && embedPreview.temp) list.push(embedPreview.e);
+  list.forEach(e => {
+    if (!e.meta.grow || !e.pos) return;
+    let h = e.meta.h;
+    try {
+      Array.from(e.frame.contentDocument.body.children).forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.height > 0) h = Math.max(h, Math.ceil(r.bottom));
+      });
+    } catch (err) {}
+    if (h !== (e.h || e.meta.h)) { e.h = h; placeEmbed(e, e.pos); }
+  });
+}, 1000);
+
+function removeEmbed(e) {
+  e.wrap.remove();
+  overlayBus.prune();
+}
+
+function applyEmbeds(cfg) {
+  Object.keys(EMBED_WIDGETS).forEach(key => {
+    const st = Object.assign({}, WIDGET_DEFAULTS[key], (cfg || {})[key]);
+    let e = embeds[key];
+    if (!st.enabled) {
+      if (e) { removeEmbed(e); delete embeds[key]; }
+      return;
+    }
+    if (!e) e = embeds[key] = createEmbed(key);
+    e.st = st;
+    if (!(embedPreview && embedPreview.e === e)) placeEmbed(e, st);
+  });
+}
+
+// Placement popup in the panel: the real frame follows the box (a
+// temporary one when the page is not added yet), and goes back to its
+// saved place when the popup closes.
+function previewEmbed(msg) {
+  if (embedPreview && embedPreview.key !== msg.widget) endEmbedPreview();
+  if (!embedPreview) {
+    const real = embeds[msg.widget];
+    embedPreview = {key: msg.widget, e: real || createEmbed(msg.widget), temp: !real, expires: 0};
+  }
+  placeEmbed(embedPreview.e, msg.settings);
+  embedPreview.expires = Date.now() + 15000;
+}
+
+function endEmbedPreview() {
+  const p = embedPreview;
+  if (!p) return;
+  embedPreview = null;
+  if (p.temp) removeEmbed(p.e);
+  else if (embeds[p.key] === p.e) placeEmbed(p.e, p.e.st);
+}
+
+window.addEventListener('resize', () => {
+  Object.keys(embeds).forEach(key => { if (!(embedPreview && embedPreview.e === embeds[key])) placeEmbed(embeds[key], embeds[key].st); });
+});
+
+// The look chosen on the panel's canvas, also for the pages inside.
+let theme = document.documentElement.dataset.theme || '';
+function setTheme(el) { if (theme) el.dataset.theme = theme; else delete el.dataset.theme; }
+function themeFrame(frame) { try { setTheme(frame.contentDocument.documentElement); } catch (err) {} }
+
+function applyWidgets(cfg) {
+  theme = (cfg || {}).theme || '';
+  setTheme(document.documentElement);
+  applyEmbeds(cfg);
+  Object.keys(embeds).forEach(key => themeFrame(embeds[key].frame));
+  Object.keys(widgets).forEach(key => { widgets[key].wrap.remove(); delete widgets[key]; });
+  ['likes_gauge', 'top_likers'].forEach(key => {
+    const st = Object.assign({}, WIDGET_DEFAULTS[key], (cfg || {})[key]);
+    if (!st.enabled) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'widget w-wrap';
+    wrap.style.left = st.x + '%';
+    wrap.style.top = st.y + '%';
+    wrap.style.width = st.width + '%';
+    wrap.style.display = 'none';
+    const w = createWidget(key, st);
+    wrap.appendChild(w.el);
+    document.body.appendChild(wrap);
+    widgets[key] = {wrap, w};
+    if (preview && preview.hidden === key) wrap.style.visibility = 'hidden';
+  });
+  clearInterval(widgetPoll);
+  widgetPoll = null;
+  if (Object.keys(widgets).length) {
+    pollWidgets();
+    widgetPoll = setInterval(pollWidgets, 1500);
+  }
+}
+
+function pollWidgets() {
+  fetch('/api/status').then(r => r.json()).then(d => {
+    if (widgets.likes_gauge) widgets.likes_gauge.wrap.style.display = widgets.likes_gauge.w.update(d.random_gift_trigger) ? '' : 'none';
+    if (widgets.top_likers) widgets.top_likers.wrap.style.display = widgets.top_likers.w.update(d.top_likers) ? '' : 'none';
+  }).catch(() => {});
+}
+
+// Live preview from the panel's placement popup: one element that follows
+// every change; removed on "preview_end" or after 15 s without updates.
+let preview = null;
+
+function endPreview() {
+  if (!preview) return;
+  if (preview.layer) preview.layer.stop();
+  if (preview.video) preview.video.pause();
+  preview.wrap.remove();
+  if (preview.hidden && widgets[preview.hidden]) widgets[preview.hidden].wrap.style.visibility = '';
+  preview = null;
+}
+
+function showPreview(msg) {
+  if (msg.kind === 'widget' && EMBED_WIDGETS[msg.widget]) { endPreview(); previewEmbed(msg); return; }
+  endEmbedPreview();
+  const widget = msg.kind === 'widget';
+  const key = widget
+    ? 'w:' + msg.widget + ':' + JSON.stringify([msg.settings.vertical, msg.settings.count, msg.settings.names])
+    : 'm:' + (msg.media_url || '') + ':' + (msg.chroma ? 'c' : '');
+  if (!preview || preview.key !== key) {
+    endPreview();
+    preview = {key, wrap: null, media: null, layer: null, video: null, hidden: null, blocks: {}, expires: 0};
+    if (widget) {
+      const wrap = document.createElement('div');
+      wrap.className = 'widget w-wrap';
+      const w = createWidget(msg.widget, msg.settings);
+      w.update(WIDGET_SAMPLE[msg.widget]);
+      wrap.appendChild(w.el);
+      if (widgets[msg.widget]) { widgets[msg.widget].wrap.style.visibility = 'hidden'; preview.hidden = msg.widget; }
+      preview.wrap = preview.media = wrap;
+    } else {
+      // A trigger's alert: its media (if any) and the builder's elements.
+      const group = document.createElement('div');
+      group.className = 'alert-group show';
+      preview.wrap = group;
+      if (msg.media_url) {
+        const wrap = document.createElement('div');
+        wrap.className = 'alert';
+        let src;
+        if (msg.media_kind === 'video' || /[.](mp4|webm)$/i.test(msg.media_url)) {
+          src = document.createElement('video');
+          src.src = msg.media_url;
+          src.muted = true;
+          src.loop = true;
+          src.playsInline = true;
+          src.play().catch(() => {});
+          preview.video = src;
+        } else {
+          src = new Image();
+          src.src = msg.media_url;
+        }
+        if (msg.chroma) {
+          preview.layer = createChromaLayer(src, msg);
+          wrap.appendChild(preview.layer.el);
+        } else {
+          wrap.appendChild(src);
+        }
+        group.appendChild(wrap);
+        preview.media = wrap;
+      }
+    }
+    document.body.appendChild(preview.wrap);
+  } else if (preview.layer && !widget) {
+    preview.layer.update(msg);
+  }
+  const pos = widget ? msg.settings : msg;
+  if (preview.media) {
+    preview.media.style.left = pos.x + '%';
+    preview.media.style.top = pos.y + '%';
+    preview.media.style.width = pos.width + '%';
+  }
+  if (!widget) {
+    const seen = {};
+    (msg.blocks || []).forEach(b => {
+      seen[b.key] = true;
+      let el = preview.blocks[b.key];
+      if (el) updateAlertBlock(el, b);
+      else { el = preview.blocks[b.key] = createAlertBlock(b); preview.wrap.appendChild(el); }
+      if (b.type === 'text') fitAlertText(el, b.size, preview.wrap.clientWidth);
+    });
+    Object.keys(preview.blocks).forEach(k => { if (!seen[k]) { preview.blocks[k].remove(); delete preview.blocks[k]; } });
+  }
+  preview.expires = Date.now() + 15000;
+}
+
+setInterval(() => {
+  if (preview && Date.now() > preview.expires) endPreview();
+  if (embedPreview && Date.now() > embedPreview.expires) endEmbedPreview();
+}, 2000);
+
+const events = new EventSource('/api/overlay/events?client=' + clientId);
+events.onmessage = (e) => {
+  let msg;
+  try { msg = JSON.parse(e.data); } catch (err) { return; }
+  if (msg.type === 'hello') {
+    // After an app update the page reloads itself once to get the new code.
+    if (msg.version && msg.version !== APP_VERSION) {
+      let tried = false;
+      try { tried = sessionStorage.getItem('alertsReload') === msg.version; sessionStorage.setItem('alertsReload', msg.version); } catch (err) {}
+      if (!tried) { location.reload(); return; }
+    }
+    beat();
+    staleHolds = new Set(Object.keys(holds));
+    setTimeout(() => { if (staleHolds) staleHolds.forEach(name => releaseHold(name)); staleHolds = null; }, 3000);
+  } else if (msg.type === 'alert') {
+    showAlert(msg);
+  } else if (msg.type === 'update') {
+    updateAlert(msg);
+  } else if (msg.type === 'skip') {
+    if (liveAlerts[msg.id]) liveAlerts[msg.id].finish();
+  } else if (msg.type === 'hold') {
+    showHold(msg);
+  } else if (msg.type === 'release') {
+    releaseHold(msg.hold);
+  } else if (msg.type === 'widgets') {
+    applyWidgets(msg.widgets);
+  } else if (msg.type === 'preview') {
+    showPreview(msg);
+  } else if (msg.type === 'preview_end') {
+    endPreview();
+    endEmbedPreview();
+  }
+};
+setInterval(beat, 2000);
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triggera: alertas e gatilhos para lives no TikTok LIVE</title>
+<meta name="description" content="Um programa para Windows: presentes, palavras no chat, curtidas e doações disparam alertas, sons e cenas na sua live. Funciona com TikTok LIVE Studio e OBS e entende TikTok, Twitch, Kick e YouTube.">
+<link rel="canonical" href="https://triggera.stream/pt/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Triggera: alertas e gatilhos para lives no TikTok LIVE">
+<meta property="og:description" content="Um programa para Windows: presentes, palavras no chat, curtidas e doações disparam alertas, sons e cenas na sua live. Funciona com TikTok LIVE Studio e OBS e entende TikTok, Twitch, Kick e YouTube.">
+<meta property="og:url" content="https://triggera.stream/pt/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0a0b0f">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<script>
+// The first visit opens the browser's language; a choice in the menu is remembered.
+(function () {
+  var here = 'pt', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (here !== 'en' || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+  var want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
+})();
+</script>
+<link rel="stylesheet" href="../style.css?v=d2fda062">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Triggera"><img src="../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="#demo">Testar</a>
+      <a href="#features">Recursos</a>
+      <a href="#pricing">Preços</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span>Português</span></summary>
+      <div class="menu-list"><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt" aria-current=true>Português</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="#download">Baixar</a>
+    <details class="menu nav-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="menu-list"><a href="#demo">Testar</a><a href="#features">Recursos</a><a href="#pricing">Preços</a><a href="#faq">Perguntas</a><a href="#download">Baixar</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <h1>Uma live que responde a cada presente</h1>
+    <div class="hero-row">
+    <p class="lead">Um espectador envia um presente, escreve no chat ou curte, e na hora aparece na live um alerta, um som ou outra cena. Para TikTok LIVE Studio e OBS.</p>
+    <div class="hero-act"><div class="cta">
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">Baixar grátis</a>
+      <a class="btn" href="#demo">Testar aqui</a>
+    </div>
+    <p class="meta">Windows 10 e 11. Sem cadastro. Interface em 15 idiomas.</p></div>
+    </div>
+  </div>
+
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <div class="demo-head"><h2>Este é o próprio programa</h2><p>Mude gatilhos, envie presentes, arraste o alerta com o mouse. Tudo funciona nesta página e nada é enviado para lugar nenhum.</p></div>
+      <div class="stage">
+        <div class="app" id="app">
+          <div class="app-bar"><i></i><i></i><i></i><span>Triggera</span><button type="button" class="app-close" id="appClose">Fechar</button></div>
+          <iframe id="panelFrame" title="Demo do programa Triggera" data-src="../demo/panel.html#triggers"></iframe>
+          <div class="app-wait" id="appWait">Carregando o programa…</div>
+        </div>
+        <div class="viewer">
+          <div class="phone" id="phone">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMax slice"><path class="s-lamp" d="M0 0h270v480H0z"/><path class="s-chair" d="M58 480V330c0-46 34-76 77-76s77 30 77 76v150z"/><path class="s-body" d="M36 480c4-70 40-104 99-104s95 34 99 104z"/><path class="s-neck" d="M116 330h38v44c-10 12-28 12-38 0z"/><path class="s-head" d="M92 282c0-34 18-56 43-56s43 22 43 56-18 62-43 62-43-28-43-62z"/><path class="s-hair" d="M88 284c-6-44 18-70 47-70s53 26 47 70c-6-20-16-32-24-38-18 10-42 10-56 2-6 8-12 20-14 36z"/><path class="s-phones" d="M86 292c-4-54 18-88 49-88s53 34 49 88" /><rect class="s-cup" x="78" y="280" width="17" height="38" rx="8"/><rect class="s-cup" x="175" y="280" width="17" height="38" rx="8"/></svg></div>
+            <iframe id="alertsFrame" title="A live vista pelo espectador" data-src="../demo/alerts.html" scrolling="no" tabindex="-1"></iframe>
+            <div class="phone-note" id="phoneNote" role="status"></div>
+          </div>
+          <div class="acts">
+            <p>Seja o espectador:</p>
+            <div class="acts-row">
+              <button type="button" data-gift="Rose"><b>🌹</b>Rose</button>
+              <button type="button" data-gift="Doughnut"><b>🍩</b>Doughnut</button>
+              <button type="button" data-gift="Galaxy"><b>🌌</b>Galaxy</button>
+              <button type="button" data-act="chat"><b>💬</b><span id="danceWord"></span></button>
+              <button type="button" data-act="like"><b>❤️</b>Curtidas</button>
+              <button type="button" data-act="follow"><b>➕</b>Seguir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn open-app" id="appOpen">Abrir o programa em tela cheia</button>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Você decide o que responde a quê</h2>
+      <p class="sub">Um gatilho pode fazer várias coisas ao mesmo tempo. Por exemplo, mostrar um alerta, tocar um som e trocar a cena.</p>
+      <div class="chain">
+        <div>
+          <h3>Quando</h3>
+          <ul class="when">
+            <li><b>🎁</b><span>Chega um presente, sozinho ou em combo</span></li>
+            <li><b>💬</b><span>Um espectador escreve a palavra certa</span></li>
+            <li><b>❤️</b><span>A live atinge o número de curtidas</span></li>
+            <li><b>➕</b><span>Alguém segue você ou compartilha a live</span></li>
+            <li><b>💸</b><span>Chega uma doação do Donatello ou Donatik</span></li>
+            <li><b>📡</b><span>Bits, Kicks, inscrição, raid ou Super Chat na Twitch, Kick e YouTube</span></li>
+          </ul>
+        </div>
+        <div class="chain-line" aria-hidden="true"></div>
+        <div>
+          <h3>Então</h3>
+          <ul class="then">
+            <li><b>🖼️</b><span>Um alerta com a imagem do presente, apelido, avatar, sua imagem ou vídeo</span></li>
+            <li><b>🔊</b><span>Um som no computador ou direto na live</span></li>
+            <li><b>🎬</b><span>Outra cena ou fonte do OBS, depois tudo volta</span></li>
+            <li><b>⌨️</b><span>Qualquer combinação de teclas para um jogo ou outro programa</span></li>
+          </ul>
+        </div>
+      </div>
+      <dl class="more">
+        <div><dt>Fila organizada</dt><dd>Os alertas vão um por vez. Um combo ×68 aparece uma vez, com o número crescendo.</dd></div>
+        <div><dt>Chat em voz alta</dt><dd>Vozes gratuitas leem os comentários. Dá para ler só os seguidores e pular comandos.</dd></div>
+        <div><dt>Painel da live</dt><dd>Chat, fila de alertas, votação e roleta em uma tela enquanto você está ao vivo.</dd></div>
+        <div><dt>Controle pelo celular</dt><dd>O moderador só precisa de um link. Você escolhe quais botões ele pode usar.</dd></div>
+        <div><dt>Escudo</dt><dd>Um presente pode pausar todos os outros gatilhos quando você precisa de calma.</dd></div>
+        <div><dt>Sem botão Salvar</dt><dd>As alterações são salvas sozinhas e a última sempre pode ser desfeita.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="live" id="overlays">
+    <div class="wrap">
+      <h2>Tudo isso aparece sobre a sua live</h2>
+      <p class="sub">No OBS ou LIVE Studio você adiciona um único link. No programa, move e redimensiona cada elemento com o mouse. Aperte os botões, são os overlays de verdade.</p>
+      <div class="styles" role="group" aria-label="Estilo do overlay">
+        <button type="button" data-theme="" aria-pressed="true">Vidro</button><button type="button" data-theme="minimal" aria-pressed="false">Minimalista</button><button type="button" data-theme="neon" aria-pressed="false">Neon</button><button type="button" data-theme="game" aria-pressed="false">Gamer</button>
+      </div>
+      <div class="ov-grid">
+        <div class="ov ov-poll">
+          <div class="ov-box" data-w="800" data-h="410"><iframe title="Votação" data-src="../demo/poll.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Votação</h3><p>Os espectadores escrevem o número da opção ou votam com um presente.</p><div class="ov-acts" id="votes"><button type="button" data-vote="0">Minecraft</button><button type="button" data-vote="1">Roblox</button><button type="button" data-vote="2">GTA</button></div></div>
+        </div>
+        <div class="ov ov-wheel">
+          <div class="ov-box" data-w="600" data-h="700"><iframe title="Roleta da sorte" data-src="../demo/wheel.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Roleta da sorte</h3><p>Gira com um presente, uma palavra no chat ou seu botão. Um setor pode disparar o próprio gatilho.</p><div class="ov-acts"><button type="button" data-act="spin">Girar</button></div></div>
+        </div>
+        <div class="ov ov-goal">
+          <div class="ov-box" data-w="700" data-h="200"><iframe title="Meta da live" data-src="../demo/goal.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Meta da live</h3><p>Moedas, curtidas, seguidores ou doações. A barra cresce sozinha.</p><div class="ov-acts"><button type="button" data-act="coins">+500 moedas</button></div></div>
+        </div>
+        <div class="ov ov-timer">
+          <div class="ov-box" data-w="600" data-h="260"><iframe title="Timer subathon" data-src="../demo/timer.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Timer subathon <span class="tag">PRO</span></h3><p>Presentes e inscrições somam tempo à live.</p><div class="ov-acts"><button type="button" data-act="time">+5 minutos</button></div></div>
+        </div>
+        <div class="ov ov-chat">
+          <div class="ov-box" data-w="640" data-h="330"><iframe title="Chat unificado" data-src="../demo/chat.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>Chat unificado <span class="tag">PRO</span></h3><p>TikTok, Twitch, Kick e YouTube em um só lugar: no programa e na live.</p><form class="ov-acts" id="sayForm"><input type="text" id="sayText" maxlength="80" placeholder="Escreva no chat" aria-label="Escreva no chat"><button type="submit">Enviar</button></form></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pronto em poucos minutos</h2>
+      <p class="sub">Na primeira vez, o programa guia você por estes passos. A senha do TikTok não é necessária.</p>
+      <ol class="steps">
+        <li><h3>Instale e digite seu nome no TikTok</h3><p>É assim que o programa encontra sua live.</p></li>
+        <li><h3>Cole o link do overlay no LIVE Studio ou OBS</h3><p>Uma única vez. Depois disso, todos os alertas aparecem nessa camada.</p></li>
+        <li><h3>Escolha um presente e comece a live</h3><p>O primeiro alerta já fica pronto: a imagem do presente e o nome do espectador.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Preços</h2>
+      <p class="sub">A versão gratuita não tem limite de tempo. O PRO remove os limites e adiciona plataformas.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Grátis</h3>
+          <div class="price">$0</div>
+          <p class="note">Para sempre</p>
+          <ul><li>5 gatilhos de presentes, 2 de palavras no chat, curtidas, seguidores e Escudo</li><li>Alertas e sons em 3 gatilhos</li><li>Leitura do chat com vozes gratuitas</li><li>1 votação, 1 meta, 1 roleta, controle pelo celular via Wi-Fi</li><li>1 conexão do OBS</li></ul>
+          <a class="btn" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">Baixar</a>
+        </div>
+        <div class="plan pro">
+          <h3>PRO</h3>
+          <div class="price">$5 <small>por mês</small></div>
+          <p class="note">Cancele quando quiser. Uma chave para 2 computadores.</p>
+          <ul><li>Gatilhos, alertas, votações, metas e roletas sem limite</li><li>Twitch, Kick, YouTube, doações Donatello e Donatik</li><li>Timer subathon e overlay do chat unificado</li><li>Vozes do Google e ElevenLabs com sua própria chave</li><li>Vários OBS, perfis e controle pela internet</li></ul>
+          <a class="btn primary" href="https://www.creem.io/payment/prod_2PV4Jxq6jdBySrcQB2GQqz">Comprar PRO por US$ 5 por mês</a>
+        </div>
+      </div>
+      <p class="fine">Preços em dólares americanos. O imposto do seu país pode ser somado no pagamento. Os pagamentos são processados pela Creem, nossa vendedora (Merchant of Record). O primeiro pagamento pode ser devolvido em 14 dias: <a href="../refund.html">política de reembolso</a>.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap narrow">
+      <h2>Perguntas</h2>
+      <p class="sub">Não achou a resposta? Escreva para nós: <a href="mailto:support@triggera.stream">support@triggera.stream</a></p>
+      <div class="faq">
+        <details><summary>Preciso informar a senha do TikTok?</summary><p>Não. O programa só precisa do seu nome público para receber os eventos da live. O login na Twitch é opcional e passa pela página oficial da Twitch.</p></details>
+        <details><summary>Preciso do OBS?</summary><p>Não. Para o TikTok LIVE Studio basta um link do overlay. O OBS só é necessário se você quiser trocar cenas e fontes.</p></details>
+        <details><summary>O Windows ou o antivírus avisa sobre o instalador. Por quê?</summary><p>O instalador ainda não é assinado com certificado e o programa é novo, por isso o SmartScreen e alguns antivírus são cautelosos. Na janela do SmartScreen clique em «Mais informações» e «Executar assim mesmo». Baixe o programa somente neste site.</p></details>
+        <details><summary>Como recebo o PRO depois de pagar?</summary><p>A chave chega por e-mail logo após o pagamento. Cole-a no programa: «Configurações» e depois «Assinatura PRO».</p></details>
+        <details><summary>Em quantos computadores o PRO funciona?</summary><p>Em 2 ao mesmo tempo. Para passar o PRO para outro computador, clique em «Desativar neste PC» no programa.</p></details>
+        <details><summary>Como cancelo?</summary><p>Quando quiser, pelo link do portal do cliente no recibo, ou escreva para nós. O PRO funciona até o fim do período pago e não haverá novas cobranças.</p></details>
+        <details><summary>O que acontece quando o PRO termina?</summary><p>O programa continua como versão gratuita. As configurações PRO ficam guardadas e voltam a funcionar após a renovação. O PRO nunca desliga no meio da live.</p></details>
+        <details><summary>Quem processa o pagamento?</summary><p>A Creem (creem.io), nossa vendedora (Merchant of Record). Ela cuida do pagamento, dos impostos e dos recibos. Nós não vemos os dados do seu cartão.</p></details>
+        <details><summary>É um produto oficial do TikTok ou do OBS?</summary><p>Não, é um programa independente que funciona com esses serviços. Se uma plataforma mudar algo, um recurso pode parar até atualizarmos o programa.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="download">
+    <div class="wrap narrow">
+      <h2>Dê vida à sua live</h2>
+      <p class="sub">Instalador para Windows 10 e 11 (64 bits). O programa se atualiza sozinho.</p>
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">Baixar o instalador</a>
+      <p class="fine">O download começa na hora. Os arquivos ficam no GitHub: <a href="https://github.com/just-kide/obs-gift-scene-switcher/releases">todas as versões e mudanças</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 Triggera · <a href="mailto:support@triggera.stream">support@triggera.stream</a></div>
+      <nav aria-label="Documentos"><a href="../terms.html">Termos de uso</a><a href="../privacy.html">Privacidade</a><a href="../refund.html">Reembolsos</a></nav>
+    </div>
+    <nav class="langs" aria-label="Idioma"><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt" aria-current=true>Português</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google e ElevenLabs são marcas de seus respectivos donos. O programa não é afiliado a eles nem aprovado por eles.</p>
+  </div>
+</footer>
+
+<script>window.DEMO_LANG = 'pt'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} enviou {gift} ×{count}","thanks":"Obrigado, {nick}!","chatText":"{nick}: {message}","likesText":"{count} curtidas! Obrigado, {nick}!","goal":"Para um microfone novo","wheel":"Roleta da sorte","poll":"O que vamos jogar agora?","timer":"A live continua por","hello":"oi","dance":"!dança","draw":"Sorteio por curtidas","followed":"Novo seguidor","newFollower":"Novo seguidor","test":"Teste","you":"Espectador","chat":["Oi! Tudo bem?","Ótima live!","🔥🔥🔥","Toca minha música favorita","1","❤️❤️","2","!dança","😂😂"],"sector0":"Dança","sector1":"Música","sector2":"Charada","sector3":"Flexões","sector4":"Piada","sector5":"Prêmio","scene":"Espaço","inApp":"Esta seção existe no programa, na demo está desligada","noFiles":"Não dá para enviar arquivos na demo"}; window.UI_TEXT = {"scene":"Cena: {0}","keys":"Teclas: {0}"};</script>
+<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/server.js?v=8a3485f6"></script>
+<script defer src="../app.js?v=11872221"></script>
+</body>
+</html>

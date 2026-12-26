@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triggera：TikTok LIVE配信のアラートとトリガー</title>
+<meta name="description" content="Windows用アプリ。ギフト、チャットの言葉、いいね、寄付に反応して、配信にアラート・音・シーンを出します。TikTok LIVE StudioとOBSに対応し、TikTok、Twitch、Kick、YouTubeを扱えます。">
+<link rel="canonical" href="https://triggera.stream/ja/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Triggera：TikTok LIVE配信のアラートとトリガー">
+<meta property="og:description" content="Windows用アプリ。ギフト、チャットの言葉、いいね、寄付に反応して、配信にアラート・音・シーンを出します。TikTok LIVE StudioとOBSに対応し、TikTok、Twitch、Kick、YouTubeを扱えます。">
+<meta property="og:url" content="https://triggera.stream/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0a0b0f">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<script>
+// The first visit opens the browser's language; a choice in the menu is remembered.
+(function () {
+  var here = 'ja', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (here !== 'en' || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+  var want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== 'en' && all.indexOf(want) >= 0) location.replace(want + '/' + location.search + location.hash);
+})();
+</script>
+<link rel="stylesheet" href="../style.css?v=d2fda062">
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Triggera"><img src="../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="#demo">試す</a>
+      <a href="#features">機能</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">質問</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span>日本語</span></summary>
+      <div class="menu-list"><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja" aria-current=true>日本語</a><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="#download">ダウンロード</a>
+    <details class="menu nav-menu">
+      <summary aria-label="メニュー"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="menu-list"><a href="#demo">試す</a><a href="#features">機能</a><a href="#pricing">料金</a><a href="#faq">質問</a><a href="#download">ダウンロード</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <h1>すべてのギフトに応える配信</h1>
+    <div class="hero-row">
+    <p class="lead">視聴者がギフトを贈ったり、チャットに書いたり、いいねをすると、すぐに配信にアラートや音、別のシーンが現れます。TikTok LIVE StudioとOBSに対応。</p>
+    <div class="hero-act"><div class="cta">
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">無料でダウンロード</a>
+      <a class="btn" href="#demo">ここで試す</a>
+    </div>
+    <p class="meta">Windows 10 / 11。登録不要。15言語に対応。</p></div>
+    </div>
+  </div>
+
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <div class="demo-head"><h2>これがアプリそのものです</h2><p>トリガーを変えたり、ギフトを送ったり、マウスでアラートを動かしたりできます。すべてこのページ上で動き、どこにも送信されません。</p></div>
+      <div class="stage">
+        <div class="app" id="app">
+          <div class="app-bar"><i></i><i></i><i></i><span>Triggera</span><button type="button" class="app-close" id="appClose">閉じる</button></div>
+          <iframe id="panelFrame" title="Triggeraアプリのデモ" data-src="../demo/panel.html#triggers"></iframe>
+          <div class="app-wait" id="appWait">アプリを読み込み中…</div>
+        </div>
+        <div class="viewer">
+          <div class="phone" id="phone">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMax slice"><path class="s-lamp" d="M0 0h270v480H0z"/><path class="s-chair" d="M58 480V330c0-46 34-76 77-76s77 30 77 76v150z"/><path class="s-body" d="M36 480c4-70 40-104 99-104s95 34 99 104z"/><path class="s-neck" d="M116 330h38v44c-10 12-28 12-38 0z"/><path class="s-head" d="M92 282c0-34 18-56 43-56s43 22 43 56-18 62-43 62-43-28-43-62z"/><path class="s-hair" d="M88 284c-6-44 18-70 47-70s53 26 47 70c-6-20-16-32-24-38-18 10-42 10-56 2-6 8-12 20-14 36z"/><path class="s-phones" d="M86 292c-4-54 18-88 49-88s53 34 49 88" /><rect class="s-cup" x="78" y="280" width="17" height="38" rx="8"/><rect class="s-cup" x="175" y="280" width="17" height="38" rx="8"/></svg></div>
+            <iframe id="alertsFrame" title="視聴者から見た配信" data-src="../demo/alerts.html" scrolling="no" tabindex="-1"></iframe>
+            <div class="phone-note" id="phoneNote" role="status"></div>
+          </div>
+          <div class="acts">
+            <p>視聴者になってみる：</p>
+            <div class="acts-row">
+              <button type="button" data-gift="Rose"><b>🌹</b>Rose</button>
+              <button type="button" data-gift="Doughnut"><b>🍩</b>Doughnut</button>
+              <button type="button" data-gift="Galaxy"><b>🌌</b>Galaxy</button>
+              <button type="button" data-act="chat"><b>💬</b><span id="danceWord"></span></button>
+              <button type="button" data-act="like"><b>❤️</b>いいね</button>
+              <button type="button" data-act="follow"><b>➕</b>フォロー</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn open-app" id="appOpen">アプリを全画面で開く</button>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>何に何で応えるかは、あなた次第</h2>
+      <p class="sub">1つのトリガーで複数のことを同時にできます。たとえば、アラートを出し、音を鳴らし、シーンを切り替えます。</p>
+      <div class="chain">
+        <div>
+          <h3>こんなとき</h3>
+          <ul class="when">
+            <li><b>🎁</b><span>ギフトが届いた（単発でもコンボでも）</span></li>
+            <li><b>💬</b><span>視聴者が決めた言葉を書いた</span></li>
+            <li><b>❤️</b><span>いいねが目標の数に達した</span></li>
+            <li><b>➕</b><span>フォローや配信のシェアがあった</span></li>
+            <li><b>💸</b><span>DonatelloやDonatikから寄付が届いた</span></li>
+            <li><b>📡</b><span>Twitch、Kick、YouTubeのBits、Kicks、サブスク、レイド、Super Chat</span></li>
+          </ul>
+        </div>
+        <div class="chain-line" aria-hidden="true"></div>
+        <div>
+          <h3>こう動く</h3>
+          <ul class="then">
+            <li><b>🖼️</b><span>ギフト画像、ニックネーム、アバター、自分の画像や動画のアラート</span></li>
+            <li><b>🔊</b><span>PCまたは配信に直接流れる音</span></li>
+            <li><b>🎬</b><span>OBSの別のシーンやソース。終わると元に戻ります</span></li>
+            <li><b>⌨️</b><span>ゲームや他のアプリへのキー操作</span></li>
+          </ul>
+        </div>
+      </div>
+      <dl class="more">
+        <div><dt>整った待ち列</dt><dd>アラートは1つずつ表示。×68のコンボも、数字が増える1回の表示にまとまります。</dd></div>
+        <div><dt>チャット読み上げ</dt><dd>無料の音声がコメントを読み上げます。フォロワーだけに絞ったり、コマンドを飛ばしたりできます。</dd></div>
+        <div><dt>配信デスク</dt><dd>配信中はチャット、アラートの待ち列、投票、ルーレットを1画面で。</dd></div>
+        <div><dt>スマホリモコン</dt><dd>モデレーターにはリンクを渡すだけ。使えるボタンはあなたが選びます。</dd></div>
+        <div><dt>シールド</dt><dd>静かにしたいときは、1つのギフトで他のトリガーをすべて一時停止できます。</dd></div>
+        <div><dt>保存ボタンなし</dt><dd>変更は自動で保存され、最後の変更はいつでも元に戻せます。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="live" id="overlays">
+    <div class="wrap">
+      <h2>すべて配信の上に表示されます</h2>
+      <p class="sub">OBSやLIVE Studioに追加するリンクは1つだけ。位置と大きさはアプリ上でマウスで変えられます。ボタンを押してみてください。本物のオーバーレイです。</p>
+      <div class="styles" role="group" aria-label="オーバーレイのスタイル">
+        <button type="button" data-theme="" aria-pressed="true">ガラス</button><button type="button" data-theme="minimal" aria-pressed="false">ミニマル</button><button type="button" data-theme="neon" aria-pressed="false">ネオン</button><button type="button" data-theme="game" aria-pressed="false">ゲーム</button>
+      </div>
+      <div class="ov-grid">
+        <div class="ov ov-poll">
+          <div class="ov-box" data-w="800" data-h="410"><iframe title="投票" data-src="../demo/poll.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>投票</h3><p>視聴者は番号をチャットに書くか、ギフトで投票します。</p><div class="ov-acts" id="votes"><button type="button" data-vote="0">Minecraft</button><button type="button" data-vote="1">Roblox</button><button type="button" data-vote="2">GTA</button></div></div>
+        </div>
+        <div class="ov ov-wheel">
+          <div class="ov-box" data-w="600" data-h="700"><iframe title="ラッキーホイール" data-src="../demo/wheel.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>ラッキーホイール</h3><p>ギフト、チャットの言葉、ボタンで回ります。各マスから専用のトリガーも作動できます。</p><div class="ov-acts"><button type="button" data-act="spin">回す</button></div></div>
+        </div>
+        <div class="ov ov-goal">
+          <div class="ov-box" data-w="700" data-h="200"><iframe title="配信目標" data-src="../demo/goal.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>配信目標</h3><p>コイン、いいね、フォロー、寄付。バーは自動で伸びます。</p><div class="ov-acts"><button type="button" data-act="coins">+500コイン</button></div></div>
+        </div>
+        <div class="ov ov-timer">
+          <div class="ov-box" data-w="600" data-h="260"><iframe title="サブアソンタイマー" data-src="../demo/timer.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>サブアソンタイマー <span class="tag">PRO</span></h3><p>ギフトやサブスクで配信時間が延びます。</p><div class="ov-acts"><button type="button" data-act="time">+5分</button></div></div>
+        </div>
+        <div class="ov ov-chat">
+          <div class="ov-box" data-w="640" data-h="330"><iframe title="統合チャット" data-src="../demo/chat.html" scrolling="no" tabindex="-1"></iframe></div>
+          <div class="ov-text"><h3>統合チャット <span class="tag">PRO</span></h3><p>TikTok、Twitch、Kick、YouTubeを1つに。アプリでも配信画面でも。</p><form class="ov-acts" id="sayForm"><input type="text" id="sayText" maxlength="80" placeholder="チャットに書く" aria-label="チャットに書く"><button type="submit">送信</button></form></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>数分で準備完了</h2>
+      <p class="sub">初回起動時にアプリがこの手順を案内します。TikTokのパスワードは不要です。</p>
+      <ol class="steps">
+        <li><h3>インストールしてTikTokの名前を入力</h3><p>アプリはこれで配信を見つけます。</p></li>
+        <li><h3>オーバーレイのリンクをLIVE StudioかOBSに貼り付け</h3><p>1回だけ。以降のアラートはすべてこのレイヤーに出ます。</p></li>
+        <li><h3>ギフトを選んで配信開始</h3><p>最初のアラートはすぐ使えます。ギフト画像と視聴者の名前が出ます。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>料金</h2>
+      <p class="sub">無料版に期限はありません。PROは上限をなくし、対応プラットフォームを増やします。</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>無料</h3>
+          <div class="price">$0</div>
+          <p class="note">ずっと無料</p>
+          <ul><li>ギフトトリガー5つ、チャットの言葉2つ、いいね、フォロー、シールド</li><li>3つのトリガーにアラートと音</li><li>無料音声でのチャット読み上げ</li><li>投票1つ、目標1つ、ホイール1つ、Wi-Fiでのスマホリモコン</li><li>OBS接続1つ</li></ul>
+          <a class="btn" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">ダウンロード</a>
+        </div>
+        <div class="plan pro">
+          <h3>PRO</h3>
+          <div class="price">$5 <small>/ 月</small></div>
+          <p class="note">いつでも解約可能。1つのキーでPC 2台。</p>
+          <ul><li>トリガー、アラート、投票、目標、ホイールが無制限</li><li>Twitch、Kick、YouTube、Donatello・Donatikの寄付</li><li>サブアソンタイマーと統合チャットのオーバーレイ</li><li>GoogleとElevenLabsの音声（ご自身のキーが必要）</li><li>複数のOBS、プロファイル、インターネット経由のリモコン</li></ul>
+          <a class="btn primary" href="https://www.creem.io/payment/prod_2PV4Jxq6jdBySrcQB2GQqz">PROを月額5ドルで購入</a>
+        </div>
+      </div>
+      <p class="fine">価格は米ドルです。お支払い時に国の税金が加わることがあります。決済は販売業者（Merchant of Record）のCreemが行います。初回のお支払いは14日以内なら返金できます：<a href="../refund.html">返金ポリシー</a>。</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap narrow">
+      <h2>質問</h2>
+      <p class="sub">答えが見つかりませんか？こちらへ： <a href="mailto:support@triggera.stream">support@triggera.stream</a></p>
+      <div class="faq">
+        <details><summary>TikTokのパスワードは必要ですか？</summary><p>いいえ。配信のイベントを受け取るのに必要なのは公開ユーザー名だけです。Twitchへのログインは任意で、Twitchの公式ページで行います。</p></details>
+        <details><summary>OBSは必要ですか？</summary><p>いいえ。TikTok LIVE Studioならオーバーレイのリンク1つで十分です。OBSはシーンやソースを切り替えたいときだけ必要です。</p></details>
+        <details><summary>Windowsやウイルス対策ソフトがインストーラーを警告します。なぜですか？</summary><p>インストーラーにまだ証明書の署名がなく、アプリも新しいため、SmartScreenや一部のウイルス対策ソフトが慎重になります。SmartScreenの画面で「詳細情報」→「実行」を押してください。必ずこのサイトからダウンロードしてください。</p></details>
+        <details><summary>支払い後、PROはどう受け取りますか？</summary><p>支払い直後にキーがメールで届きます。アプリの「設定」→「PROサブスクリプション」に貼り付けてください。</p></details>
+        <details><summary>PROは何台のPCで使えますか？</summary><p>同時に2台です。別のPCに移すには、アプリで「このPCで無効化」を押してください。</p></details>
+        <details><summary>解約するには？</summary><p>領収メールにある購入者ページのリンクからいつでも解約できます。ご連絡いただいても構いません。支払い済みの期間が終わるまでPROは使え、以降の請求はありません。</p></details>
+        <details><summary>PROが終わるとどうなりますか？</summary><p>無料版として使い続けられます。PROの設定は残り、更新すると再び有効になります。配信の途中でPROが切れることはありません。</p></details>
+        <details><summary>支払いは誰が受け取りますか？</summary><p>販売業者（Merchant of Record）のCreem（creem.io）です。決済、税金、領収書を担当します。カード情報が当方に見えることはありません。</p></details>
+        <details><summary>TikTokやOBSの公式製品ですか？</summary><p>いいえ、これらのサービスと連携する独立したアプリです。プラットフォーム側の変更により、アプリの更新まで一部の機能が動かないことがあります。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="download">
+    <div class="wrap narrow">
+      <h2>配信をもっと楽しく</h2>
+      <p class="sub">Windows 10 / 11（64ビット）用インストーラー。アプリは自動で更新されます。</p>
+      <a class="btn primary" href="https://github.com/just-kide/obs-gift-scene-switcher/releases/latest/download/Triggera-Setup.exe">インストーラーをダウンロード</a>
+      <p class="fine">すぐにダウンロードが始まります。ファイルはGitHubにあります：<a href="https://github.com/just-kide/obs-gift-scene-switcher/releases">すべてのバージョンと変更点</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="row">
+      <div>© 2026 Triggera · <a href="mailto:support@triggera.stream">support@triggera.stream</a></div>
+      <nav aria-label="規約"><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシー</a><a href="../refund.html">返金</a></nav>
+    </div>
+    <nav class="langs" aria-label="言語"><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja" aria-current=true>日本語</a><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok、TikTok LIVE Studio、OBS Studio、Twitch、Kick、YouTube、Google、ElevenLabsは各所有者の商標です。本アプリはこれらの企業と提携しておらず、承認も受けていません。</p>
+  </div>
+</footer>
+
+<script>window.DEMO_LANG = 'ja'; window.DEMO_BASE = new URL('../', location.href).href; window.DEMO_TEXT = {"giftText":"{nick} が {gift} ×{count} を贈りました","thanks":"ありがとう、{nick}！","chatText":"{nick}: {message}","likesText":"{count} いいね！ありがとう、{nick}！","goal":"新しいマイクのために","wheel":"ラッキーホイール","poll":"次は何をプレイする？","timer":"配信は残り","hello":"こんにちは","dance":"!ダンス","draw":"いいね抽選","followed":"新しいフォロワー","newFollower":"新しいフォロワー","test":"テスト","you":"視聴者","chat":["こんにちは！元気？","最高の配信！","🔥🔥🔥","好きな曲を流して","1","❤️❤️","2","!ダンス","😂😂"],"sector0":"ダンス","sector1":"歌","sector2":"なぞなぞ","sector3":"腕立て伏せ","sector4":"ジョーク","sector5":"賞品","scene":"宇宙","inApp":"この画面はアプリにあります。デモではオフです","noFiles":"デモではファイルをアップロードできません","font":"\"Segoe UI\", \"Yu Gothic UI\", \"Meiryo UI\", \"Meiryo\", sans-serif"}; window.UI_TEXT = {"scene":"シーン：{0}","keys":"キー：{0}"};</script>
+<script defer src="../demo/data.js?v=ef39f46b"></script>
+<script defer src="../demo/server.js?v=8a3485f6"></script>
+<script defer src="../app.js?v=11872221"></script>
+</body>
+</html>
