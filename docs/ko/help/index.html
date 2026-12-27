@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="help" style="--hue:#60a5fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIVE Studio와 OBS 연결 방법 — Triggera</title>
+<meta name="description" content="짧은 영상, TikTok LIVE Studio, OBS, Twitch, Kick, YouTube 단계별 연결 방법과 자주 묻는 질문.">
+<link rel="canonical" href="https://triggera.stream/ko/help/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/help/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/help/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/help/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/help/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/help/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/help/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/help/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/help/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/help/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/help/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/help/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/help/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/help/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/help/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/help/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="LIVE Studio와 OBS 연결 방법 — Triggera">
+<meta property="og:description" content="짧은 영상, TikTok LIVE Studio, OBS, Twitch, Kick, YouTube 단계별 연결 방법과 자주 묻는 질문.">
+<meta property="og:url" content="https://triggera.stream/ko/help/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<script>
+document.documentElement.classList.add('js');
+// The first visit opens the browser's language; a choice in the menu is remembered.
+// Links to the sections of the old one-page site lead to their new pages.
+(function () {
+  var here = 'ko', page = 'help/', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  var moved = page ? null : {demo: 'try/', features: 'triggers/', overlays: 'overlays/', videos: 'help/#videos', pricing: 'pricing/', faq: 'help/#faq', download: 'download/'}[location.hash.slice(1)];
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var want = here;
+  if (here === 'en' && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
+    want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== here && all.indexOf(want) >= 0) location.replace('../../' + want + '/' + (moved || page + location.search + location.hash));
+  else if (moved) location.replace(moved);
+})();
+</script>
+<link rel="preload" href="../../fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=c90ecbb6">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-triggers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-overlays" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol><symbol id="i-effects" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M19 6l1.3-1.3"/></symbol><symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.3h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol><symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-scene" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19zM3 9l1.2-4.2 16-1.3L21 9M8.5 4.5 10 9M14.5 4l1.5 5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3.5-3.6 4.5 4.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.1 8 7.5 9.6 4.4-1.6 7.5-5 7.5-9.6v-6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4.5 20.5h15"/></symbol></defs></svg>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="메뉴">
+      <details class="menu feat-menu"><summary>기능<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>트리거와 알림</b><small>선물, 단어, 좋아요가 알림, 소리, 장면을 켭니다</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>오버레이</b><small>방송 위에 얹는 목표, 투표, 룰렛, 타이머</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>채팅과 음성</b><small>모든 플랫폼을 한곳에, 글로도 소리로도</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>시간제 효과</b><small>선물이 키, 마우스, 목소리를 가져갑니다</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>데스크와 도우미</b><small>PC와 휴대폰으로 방송을 손안에</small></span></a></div></details>
+      <a href="../try/">데모</a>
+      <a href="../pricing/">가격</a>
+      <a href="../help/" aria-current="page">도움말</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="언어"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>한국어</span></summary>
+      <div class="menu-list"><a href="../../uk/help/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../help/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/help/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/help/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/help/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/help/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/help/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/help/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/help/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/help/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/help/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/help/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/help/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/help/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/help/" hreflang="ko" lang="ko" data-lang="ko" aria-current=true>한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="../download/">다운로드</a>
+    <details class="menu nav-menu">
+      <summary aria-label="메뉴"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>트리거와 알림</b><small>선물, 단어, 좋아요가 알림, 소리, 장면을 켭니다</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>오버레이</b><small>방송 위에 얹는 목표, 투표, 룰렛, 타이머</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>채팅과 음성</b><small>모든 플랫폼을 한곳에, 글로도 소리로도</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>시간제 효과</b><small>선물이 키, 마우스, 목소리를 가져갑니다</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>데스크와 도우미</b><small>PC와 휴대폰으로 방송을 손안에</small></span></a><a href="../try/">데모</a><a href="../pricing/">가격</a><a href="../help/" aria-current="page">도움말</a><a href="../download/">다운로드</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<header class="page-head wrap"><h1>도움말</h1><p class="lead">짧은 영상, 단계별 연결 방법, 자주 묻는 질문. 해결되지 않으면 메일을 보내 주세요: <a href="mailto:support@triggera.stream">support@triggera.stream</a></p></header>
+<section class="wrap" id="videos"><h2>설정 과정을 영상으로 보세요</h2><p class="sub">약 1분짜리 영상 4편입니다. 첫 실행부터 알림, 오버레이, 투표가 있는 방송까지 보여 드립니다. 영어 음성과 영어 자막입니다.</p>
+  <div class="vids"><div class="vid-stage" id="vidStage"><video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../../video/en-1.webp?v=2ebeaded" src="../../video/en-1.mp4?v=6702bd7b"></video><button type="button" class="vid-play" id="vidPlay"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>보기</button></div>
+    <ol class="vid-list" id="vidList"><li><a href="../../video/en-1.mp4?v=6702bd7b" data-poster="../../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>첫 실행</b>방송에 오버레이를 추가하고 첫 알림을 확인하세요.</span><time>1:14</time></a></li><li><a href="../../video/en-2.mp4?v=00a88b0b" data-poster="../../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>선물 트리거</b>선물을 고르고, 받았을 때 무슨 일이 일어날지 정하세요.</span><time>0:59</time></a></li><li><a href="../../video/en-3.mp4?v=16f24986" data-poster="../../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>방송용 오버레이</b>방송 목표, 채팅, 좋아요 순위를 마우스로 배치하세요.</span><time>0:52</time></a></li><li><a href="../../video/en-4.mp4?v=6c2ffb03" data-poster="../../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>채팅 읽어주기와 위젯</b>댓글 읽기, 투표, 서브어손 타이머, 행운의 룰렛을 켜세요.</span><time>0:59</time></a></li></ol></div>
+</section>
+<section class="wrap" id="connect"><h2>단계별 연결 방법</h2>
+  <div class="guides" id="guides">
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-g="live">LIVE Studio</button><button type="button" role="tab" data-g="obs">OBS</button><button type="button" role="tab" data-g="plat">다른 플랫폼</button><button type="button" role="tab" data-g="phone">휴대폰 리모컨</button></div>
+    <div class="guide" data-g="live"><ol class="walk"><li>프로그램에서 “오버레이”를 열고 “복사”를 누릅니다.</li><li>LIVE Studio에서 “소스 추가”를 누르고 “링크”를 고릅니다.</li><li>주소를 붙여 넣고 소스의 소리와 항상 활성 상태를 켭니다.</li><li>레이어를 화면 가득 늘리고 아무 트리거에서나 “테스트”를 누릅니다.</li></ol><button type="button" class="url" data-copy="http://localhost:8080/alerts.html"><code>http://localhost:8080/alerts.html</code><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span role="status" data-done="복사했습니다">복사</span></button><p class="fine">LIVE Studio보다 Triggera를 먼저 실행하세요. 순서가 바뀌었다면 LIVE Studio에서 소스를 새로 고치세요.</p></div>
+    <div class="guide" data-g="obs"><ol class="walk"><li>프로그램에서 “오버레이”를 열고 “복사”를 누릅니다.</li><li>OBS에서 “브라우저” 소스를 추가하고 주소를 붙여 넣습니다.</li><li>캔버스와 같은 크기로 맞춥니다. 예를 들어 1080×1920.</li><li>트리거로 장면을 바꾸려면 OBS에서 WebSocket 서버를 켜고 “설정”에서 연결을 추가합니다.</li></ol><button type="button" class="url" data-copy="http://localhost:8080/alerts.html"><code>http://localhost:8080/alerts.html</code><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span role="status" data-done="복사했습니다">복사</span></button><p class="fine">WebSocket 없이도 알림과 오버레이는 작동합니다. 장면과 소스에만 필요합니다.</p></div>
+    <div class="guide" data-g="plat"><ol class="walk"><li>“설정”을 열고 Twitch, Kick, YouTube 카드를 찾습니다.</li><li>채널 이름을 입력하고 “연결”을 누릅니다. 비밀번호는 필요 없습니다.</li><li>Twitch 팔로우와 포인트 보상을 받으려면 Twitch 공식 페이지에서 로그인하세요. 입력란 옆에 도움말이 있습니다.</li><li>후원은 Donatello나 Donatik의 키를 붙여 넣으면 됩니다.</li></ol><p class="fine">Twitch, Kick, YouTube, 후원은 PRO 기능입니다.</p></div>
+    <div class="guide" data-g="phone"><ol class="walk"><li>“설정”에서 “휴대폰 리모컨” 카드를 엽니다.</li><li>같은 Wi-Fi에 연결된 휴대폰으로 QR 코드를 스캔합니다.</li><li>도우미용 링크를 따로 만들고 할 수 있는 일을 체크합니다.</li></ol></div>
+  </div>
+</section>
+<section class="wrap" id="faq"><h2>질문</h2><div class="faq">
+  <details><summary>TikTok 비밀번호가 필요한가요?</summary><p>아니요. 방송 이벤트를 받는 데는 공개 사용자 이름만 있으면 됩니다. Twitch 로그인은 선택이며 Twitch 공식 페이지에서 진행됩니다.</p></details><details><summary>OBS가 필요한가요?</summary><p>아니요. TikTok LIVE Studio는 오버레이 링크 하나면 충분합니다. OBS는 장면과 소스를 바꾸고 싶을 때만 필요합니다.</p></details><details><summary>Windows나 백신이 설치 파일을 경고합니다. 왜 그런가요?</summary><p>설치 파일에 아직 인증서 서명이 없고 프로그램이 새것이라 SmartScreen과 일부 백신이 조심합니다. SmartScreen 창에서 “추가 정보”와 “실행”을 누르세요. 프로그램은 이 사이트에서만 내려받으세요.</p></details><details><summary>Mac이나 휴대폰용 버전이 있나요?</summary><p>없습니다. Windows 10과 11에서 작동합니다. 휴대폰으로는 리모컨을 써서 방송을 조작할 수 있습니다.</p></details><details><summary>두 번째 컴퓨터로 방송할 수 있나요?</summary><p>네. 같은 네트워크의 어떤 기기에서든 게임용 PC 주소로 오버레이를 열 수 있고, 패널 자체는 다른 사람에게 닫혀 있습니다.</p></details><details><summary>내 설정은 어디에 저장되나요?</summary><p>내 컴퓨터에만 저장됩니다. 파일로 저장해 다른 컴퓨터로 옮길 수 있습니다.</p></details><details><summary>결제 후 PRO는 어떻게 받나요?</summary><p>결제 직후 키가 이메일로 옵니다. 프로그램의 “설정”, “PRO 구독”에 붙여넣으세요.</p></details><details><summary>PRO는 컴퓨터 몇 대에서 되나요?</summary><p>동시에 2대입니다. 다른 컴퓨터로 옮기려면 프로그램에서 “이 PC에서 비활성화”를 누르세요.</p></details><details><summary>어떻게 해지하나요?</summary><p>영수증 메일의 고객 페이지 링크에서 언제든 해지하거나 저희에게 알려 주세요. PRO는 결제한 기간이 끝날 때까지 작동하고 추가 청구는 없습니다.</p></details><details><summary>PRO가 끝나면 어떻게 되나요?</summary><p>프로그램은 무료 버전으로 계속 작동합니다. PRO 설정은 보관되며 갱신하면 다시 작동합니다. 방송 중에는 PRO가 꺼지지 않습니다.</p></details><details><summary>TikTok이나 OBS의 공식 제품인가요?</summary><p>아니요, 이 서비스들과 함께 작동하는 독립 프로그램입니다. 플랫폼이 무언가를 바꾸면 프로그램을 업데이트할 때까지 일부 기능이 멈출 수 있습니다.</p></details>
+</div></section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand"><a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+        <p>© 2026 Triggera<br><a href="mailto:support@triggera.stream">support@triggera.stream</a></p></div>
+      <nav aria-label="기능"><h2>기능</h2><a href="../triggers/">트리거와 알림</a><a href="../overlays/">오버레이</a><a href="../chat/">채팅과 음성</a><a href="../effects/">시간제 효과</a><a href="../remote/">데스크와 도우미</a></nav>
+      <nav aria-label="프로그램"><h2>프로그램</h2><a href="../try/">데모</a><a href="../pricing/">가격</a><a href="../help/">도움말</a><a href="../download/">다운로드</a></nav>
+      <nav aria-label="문서"><h2>문서</h2><a href="../../terms.html">이용 약관</a><a href="../../privacy.html">개인정보 처리방침</a><a href="../../refund.html">환불</a></nav>
+    </div>
+    <nav class="langs" aria-label="언어"><a href="../../uk/help/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../help/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/help/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/help/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/help/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/help/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/help/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/help/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/help/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/help/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/help/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/help/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/help/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/help/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/help/" hreflang="ko" lang="ko" data-lang="ko" aria-current=true>한국어</a></nav>
+    <p class="disclaimer">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google, ElevenLabs는 각 소유자의 상표입니다. 이 프로그램은 이들과 제휴하지 않았으며 승인받지 않았습니다.</p>
+  </div>
+</footer>
+
+<script defer src="../../app.js?v=65a3d5e8"></script>
+</body>
+</html>

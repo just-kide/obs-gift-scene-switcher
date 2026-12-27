@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=8a3485f6"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=55214986"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Колесо удачи</title>
@@ -63,7 +63,7 @@ function overlayEvents(url) {
   } catch (err) {}
   return new EventSource(url);
 }
-const APP_VERSION = '1.0.11';
+const APP_VERSION = '1.0.13';
 const PARAMS = new URLSearchParams(location.search);
 const PREVIEW = PARAMS.has('preview');
 const T = window.T || function (s) { let v = String(s); for (let i = 1; i < arguments.length; i++) v = v.split('{' + (i - 1) + '}').join(arguments[i]); return v; };

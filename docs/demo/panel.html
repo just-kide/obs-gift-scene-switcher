@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=8a3485f6"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=55214986"></script>
 <meta charset="utf-8">
 <title>Triggera</title>
 <style>
@@ -451,6 +451,12 @@
   .w-gauge-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 5.5cqw 'Segoe UI', Arial, sans-serif;
        color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.55); white-space: nowrap; }
   .w-gauge.vertical .w-gauge-label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 38cqw; }
+  .w-fx { display: flex; flex-direction: column; align-items: center; gap: 2cqw; font-family: 'Segoe UI', Arial, sans-serif; }
+  .w-fx-row { position: relative; display: flex; align-items: center; gap: 2.5cqw; max-width: 100%; padding: 2cqw 4.5cqw; border-radius: 999px; overflow: hidden; box-sizing: border-box;
+       background: rgba(12,10,24,0.82); color: #fff; font-size: 6.4cqw; font-weight: 700; line-height: 1.2; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
+  .w-fx-row i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(124,92,255,0.75), rgba(255,59,122,0.75)); transition: width .3s linear; }
+  .w-fx-row span { position: relative; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+  .w-fx-row b { position: relative; flex: none; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
   .w-top { display: flex; flex-direction: column; gap: 4cqw; font-family: 'Segoe UI', Arial, sans-serif; }
   .w-top-row { display: flex; align-items: center; gap: 4cqw; }
   .w-top-crown { width: 13cqw; height: 13cqw; flex-shrink: 0; }
@@ -1125,10 +1131,48 @@
     .rail .rail-item:not(.active) .rail-label { display: none; } .rail .rail-item.active { flex: 0 0 auto; min-width: 48px; padding: 5px 4px; } .tut-body { padding: 24px 20px 6px; } .tut-foot { padding: 12px 16px 18px; }
   }
   @media (prefers-reduced-motion: reduce) { .tp, .tp-panel, .tp-bar, .tp-chip, .tp-stage > *, .toast, .tour-hole, .tour-card { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; } }
+  .by-chip { flex: none; padding: 2px 8px; border-radius: 999px; background: rgba(124,92,255,.16); color: #c7beff; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .remote-link .rl-role { margin-left: auto; width: auto; min-width: 0; }
+  .remote-link .rl-super { margin-top: 8px; }
+  .remote-add select { flex: 0 0 auto; width: auto; }
+  .dash-fx:empty { display: none; }
+  .dash-fx { display: flex; flex-direction: column; gap: 6px; margin: 0 14px 10px; }
+  .fx-row { display: flex; align-items: center; gap: 10px; padding: 8px 6px 8px 12px; border-radius: 10px; background: rgba(124,92,255,.14); font-size: 14px; }
+  .fx-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fx-row b { font-variant-numeric: tabular-nums; }
+  .fx-warn.bad { padding: 10px 12px; border-radius: 10px; background: rgba(220,38,60,.18); color: #ffb3bd; font-weight: 600; }
+  .fx-warn { margin: 0; font-size: 13px; line-height: 1.4; color: #ffb86b; }
+  .trigger-fx .fx-note { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-dim, #9aa0ad); }
+  .trigger-fx .fx-note.bad { color: #ffb86b; }
+  .trigger-fx .fx-note button { display: block; margin-top: 8px; }
+  .vc-lead { margin: 0 0 6px; }
+  .vc-steps { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: vc; }
+  .vc-steps li { counter-increment: vc; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+  .vc-steps li::before { content: counter(vc); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(124,92,255,.18); color: #c7beff; font-weight: 700; font-size: 14px; }
+  .vc-steps .hint { margin: 6px 0 0; }
+  .vc-steps li > div > b { display: inline-block; line-height: 28px; }
+  .vc-steps select { display: block; width: 100%; max-width: 460px; margin-top: 6px; }
+  .vc-steps .checkbox-row { display: flex; margin: 4px 0 0; }
+  .vc-state { margin-left: 10px; font-size: 13px; color: #ffb86b; }
+  .vc-state.ok { color: #3ddc97; }
+  .vc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .vc-row a.btn-secondary { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+  .vc-meter { height: 8px; max-width: 460px; margin-top: 10px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .vc-meter i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3ddc97, #ffd23f 75%, #ff5c5c); transition: width .12s linear; }
+  .vc-status.ok { color: #3ddc97; }
+  .vc-status.bad { color: #ffb86b; }
+  .vc-more { padding: 14px 0; border-top: 1px solid var(--border); }
+  .vc-more .hint { margin: 8px 0 0; }
+  .vc-more select { display: block; width: 100%; max-width: 460px; margin-top: 10px; }
+  .vc-more .checkbox-row { display: flex; margin: 10px 0 0; }
+  .vc-more summary { cursor: pointer; font-size: 13px; color: var(--text-dim, #9aa0ad); }
+  .vc-try { padding-top: 14px; border-top: 1px solid var(--border); }
+  .vc-try .hint { display: block; margin-top: 4px; }
+  .vc-try .vc-row .hint { margin: 0; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 7.7 7 6a2.3 2.3 0 0 1 4.2-1.3L12 9l.8-4.3A2.3 2.3 0 0 1 17 6c0 1.7-2 3-5 3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.500 10.500h7M8.500 14h4.500"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.500 15.500 3.500 9.500A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.800c0 6-8.500 11-8.500 11z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c.6-4 3.300-6 7-6s6.400 2 7 6M19 8v6M16 11h6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-5 0-8 1.500-10 5 0-6 3-10 10-10z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.200c-.6-.9-1.700-1.200-3-1.200-1.700 0-3 .7-3 2s1.300 1.800 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.4-3-1.300"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15.500l5-4.500 4 3.500 3-2.500 6 5"/><circle cx="15.500" cy="8.800" r="1.200"/></symbol><symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.500 14h9"/></symbol><symbol id="i-obs" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.200"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18.500 5v14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M4 9l4.500-4.500M4 9l4.500 4.500"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.800 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.500V5h14v1.500M12 5v14M9.500 19h5"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 12.500V4.500h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.200"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700h.01"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 7.7 7 6a2.3 2.3 0 0 1 4.2-1.3L12 9l.8-4.3A2.3 2.3 0 0 1 17 6c0 1.7-2 3-5 3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.500 10.500h7M8.500 14h4.500"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.500 15.500 3.500 9.500A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.800c0 6-8.500 11-8.500 11z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c.6-4 3.300-6 7-6s6.400 2 7 6M19 8v6M16 11h6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-5 0-8 1.500-10 5 0-6 3-10 10-10z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.200c-.6-.9-1.700-1.200-3-1.200-1.700 0-3 .7-3 2s1.300 1.800 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.4-3-1.300"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15.500l5-4.500 4 3.500 3-2.500 6 5"/><circle cx="15.500" cy="8.800" r="1.200"/></symbol><symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.500 14h9"/></symbol><symbol id="i-obs" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.200"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18.500 5v14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M4 9l4.500-4.500M4 9l4.500 4.500"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.800 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.500V5h14v1.500M12 5v14M9.500 19h5"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol><symbol id="i-effect" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5.500 8 9s-8 4-8 9M16 3c0 5-8 5.500-8 9s8 4 8 9"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 12.500V4.500h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.200"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700h.01"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol></defs></svg>
   <div class="app">
     <aside class="rail">
       <div class="rail-logo" title="Triggera"><svg class="tg-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="12" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="18" r="8" fill="#fff"/></svg></div>
@@ -1140,7 +1184,7 @@
       <button class="rail-item" type="button" data-page="tts" title="Озвучка"><span class="rail-icon c-cyan"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></span><span class="rail-label">Озвучка</span></button>
       <button class="rail-item" type="button" data-page="overlays" title="Оверлеи"><span class="rail-icon c-blue"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="rail-label">Оверлеи</span></button>
       <button class="rail-item" type="button" data-page="setup" title="Настройка"><span class="rail-icon c-green"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="rail-label">Настройка</span></button>
-      <div class="rail-version" title="Версия программы">v1.0.11</div>
+      <div class="rail-version" title="Версия программы">v1.0.13</div>
     </aside>
     <aside class="subnav">
       <div class="subnav-head" id="subnavHead">Старт</div>
@@ -1195,6 +1239,7 @@
                   <button type="button" class="icon-btn" id="dashSkip" title="Пропустить текущий" aria-label="Пропустить текущий"><svg class="i" aria-hidden="true"><use href="#i-skip"/></svg></button>
                   <button type="button" class="icon-btn" id="dashClear" title="Очистить очередь" aria-label="Очистить очередь"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
                 <div class="dash-guard" id="dashGuard" style="display:none"><span id="dashGuardText"></span><button type="button" class="btn-secondary" id="dashGuardEnd">Снять защиту</button></div>
+                <div class="dash-fx" id="dashFx"></div>
                 <div id="dashQueueRows"></div>
               </section>
               <section class="dash-card" id="dashQuick"><div class="dash-h"><h2>Быстрые действия</h2></div><div id="dashQuickRows"></div></section>
@@ -1516,6 +1561,37 @@
           <button class="btn-secondary" onclick="testTts()">Проверить голос</button>
           <span id="ttsMsg" style="font-size:13px; margin-left:8px"></span>
         </div>
+        <div class="card" data-block="voice" id="voiceCard">
+          <h2 style="margin-top:0">Изменение голоса<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Нужно для эффектов «Голос робота», «Голос бурундука» и «Эхо в голосе» в триггерах. Ваш голос идёт из микрофона в Triggera, а оттуда в эфир через ссылку, как оверлей. Пока эффекта нет, голос не меняется.</template></span></h2>
+          <p class="hint vc-lead">Подарок может на время сделать ваш голос роботом, бурундуком или добавить эхо. Для этого микрофон один раз нужно направить через Triggera.</p>
+          <ol class="vc-steps">
+            <li><div><b>Выберите свой микрофон</b>
+              <select id="vcInput" data-no-i18n></select>
+              <div class="vc-meter" aria-hidden="true"><i id="vcLevel"></i></div></div></li>
+            <li><div><b>Включите</b>
+              <label class="checkbox-row"><input type="checkbox" id="vcOn"><span>Направлять микрофон через Triggera</span></label>
+              <p class="hint vc-status" id="vcStatus" role="status"></p></div></li>
+            <li class="vc-by-link"><div><b>Добавьте голос в LIVE Studio или OBS</b><span class="vc-state" id="vcLink"></span>
+              <div class="vc-row"><button type="button" class="btn-primary" id="vcCopy">Скопировать ссылку</button><button type="button" class="btn-secondary" id="vcCopyLan">Ссылка для другого компьютера</button></div>
+              <p class="hint">LIVE Studio: «Добавить источник» → «Ссылка», вставьте адрес, включите «Включить звук» и «Сделать постоянно активным».</p>
+              <p class="hint">OBS: источник «Браузер», вставьте адрес и отметьте «Управлять аудио через OBS».</p>
+              <p class="hint">Никому не показывайте эту ссылку: по ней слышно ваш микрофон.</p></div></li>
+            <li class="vc-by-link"><div><b>Выключите там обычный микрофон</b>
+              <p class="hint">Иначе зрители услышат вас дважды. Пока Triggera закрыта, голос в эфир не идёт: если стримите без неё, включите обычный микрофон обратно.</p></div></li>
+          </ol>
+          <details class="vc-more" id="vcMore"><summary>Нужен эффект ещё и в Discord или в игре?</summary>
+            <p class="hint">Отправляйте голос в виртуальный микрофон и выберите его в этих программах вместо обычного. Ссылка тогда не нужна.</p>
+            <label class="checkbox-row"><input type="checkbox" id="vcDevice"><span>Отправлять голос в виртуальный микрофон</span></label>
+            <div class="vc-by-device">
+              <p class="hint">VB-CABLE — бесплатная программа компании VB-Audio, автора можно поддержать на её сайте. Распакуйте архив, запустите VBCABLE_Setup_x64 от имени администратора и перезагрузите компьютер.<span class="vc-state" id="vcCable"></span></p>
+              <div class="vc-row"><a class="btn-secondary" href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">Открыть сайт VB-CABLE</a><button type="button" class="btn-secondary" id="vcRescan">Проверить снова</button></div>
+              <select id="vcOutput" data-no-i18n></select>
+              <p class="hint">Подойдёт любое виртуальное устройство, например Voicemeeter. Не выбирайте колонки или наушники: зрители вас не услышат.</p>
+              <p class="hint"><b>В LIVE Studio, OBS или Discord выберите микрофон «CABLE Output»</b></p>
+            </div></details>
+          <div class="vc-try"><b>Послушать себя</b><span class="hint">Скажите что-нибудь: программа запишет 4 секунды и сыграет вам в наушники. В эфир это не попадёт.</span>
+            <div class="vc-row" id="vcTry"><button type="button" class="btn-secondary" data-v="">Без эффекта</button><button type="button" class="btn-secondary" data-v="robot">Робот</button><button type="button" class="btn-secondary" data-v="chipmunk">Бурундук</button><button type="button" class="btn-secondary" data-v="echo">Эхо</button><span class="hint" id="vcTryState" role="status"></span></div></div>
+        </div>
       </section>
 
       <section class="page page-wide" data-page="overlays" data-title="Оверлеи" data-always>
@@ -1662,6 +1738,7 @@
             <tr><td>1 подключение OBS</td><td class="pro-col">Несколько OBS и профили</td></tr>
             <tr><td>Шкала лайков, топ зрителей, лента чата в программе</td><td class="pro-col">Twitch, Kick, YouTube, донаты и оверлей общего чата</td></tr>
             <tr><td>«Алерты» с картинкой, видео или звуком на 3 триггера</td><td class="pro-col">Медиа и звуки без лимита</td></tr>
+            <tr><td>—</td><td class="pro-col">Эффекты на время: запрет клавиши, мышь, голос робота, бурундука и эхо</td></tr>
           </table>
         </div>
         <div class="card" id="platformCard">
@@ -1731,7 +1808,7 @@
             <div class="remote-owner-links">
               <div class="poll-url-row"><span>Ваш пульт (все кнопки):</span><code id="remoteOwnerUrl">…</code><button type="button" class="btn-secondary" onclick="copyPollLink(this, (remoteInfo || {owner: {}}).owner.lan || '')">Копировать</button></div>
               <div class="poll-url-row"><span>Панель на другом устройстве:</span><code id="remotePanelUrl">…</code><button type="button" class="btn-secondary" onclick="copyPollLink(this, (remoteInfo || {owner: {}}).owner.panel || '')">Копировать</button></div>
-              <div class="hint">Эти две ссылки открывают всё — не отправляйте их другим людям. Модераторам сделайте отдельные ссылки ниже.</div>
+              <div class="hint">Эти две ссылки открывают всё — не отправляйте их другим людям. Помощникам сделайте отдельные ссылки ниже.</div>
               <button type="button" class="btn-secondary remote-reset" onclick="remoteResetOwner()">🔑 Сменить ключ</button>
             </div>
           </div>
@@ -1745,11 +1822,12 @@
             <div class="poll-url-row"><span>Ваш пульт через интернет:</span><code id="remoteOwnerNet"></code><button type="button" class="btn-secondary" onclick="copyPollLink(this, (remoteInfo || {owner: {}}).owner.internet || '')">Копировать</button></div>
             <div id="qrInternet"></div>
           </div>
-          <h3>Ссылки для модераторов</h3>
-          <div class="hint">У каждого своя ссылка: отметьте, какие кнопки ему доступны. В журнале видно, кто что нажал. «Отозвать» — ссылка сразу перестаёт работать.</div>
+          <h3>Ссылки для помощников</h3>
+          <div class="hint">У каждого своя ссылка. Модератор нажимает только отмеченные кнопки. Суперадмин нажимает все и ещё создаёт новое: триггеры, голосования, колёса и цели. В журнале видно, кто что сделал. «Отозвать» — ссылка сразу перестаёт работать.</div>
           <div id="remoteLinks"></div>
           <div class="remote-add">
-            <input type="text" id="remoteNewName" maxlength="40" placeholder="Имя модератора, напр. Маша" onkeydown="if (event.key === 'Enter') remoteAddLink()">
+            <input type="text" id="remoteNewName" maxlength="40" placeholder="Имя, напр. Маша" onkeydown="if (event.key === 'Enter') remoteAddLink()">
+            <select id="remoteNewRole" aria-label="Роль"><option value="mod">Модератор</option><option value="super">Суперадмин</option></select>
             <button type="button" onclick="remoteAddLink()">+ ссылка</button>
           </div>
         </div>
@@ -1967,6 +2045,7 @@ void main() {
 const WIDGET_DEFAULTS = {
   likes_gauge: {enabled: false, x: 50, y: 8, width: 70, vertical: false},
   top_likers: {enabled: false, x: 84, y: 28, width: 26, count: 5, names: false},
+  effects: {enabled: true, x: 50, y: 88, width: 60},
   theme: '',
   chat: {enabled: false, x: 26, y: 62, width: 48},
   poll: {enabled: false, x: 50, y: 40, width: 80},
@@ -2059,12 +2138,54 @@ function createTopLikers(settings) {
   };
 }
 
+// «Эффекты на время»: names shown when the trigger has no caption of its own.
+const FX_NAMES = {mouse_slow: 'Медленная мышь', mouse_fast: 'Быстрая мышь', voice_robot: 'Голос: робот', voice_chipmunk: 'Голос: бурундук', voice_echo: 'Голос: эхо'};
+const FX_KEYS = {space: 'Пробел', up: '↑', down: '↓', left: '←', right: '→'};
+function fxKeyName(key) { return FX_KEYS[key] ? fxT(FX_KEYS[key]) : String(key || '').toUpperCase(); }
+function fxT(s, arg) { const v = window.T ? window.T(s) : s; return arg == null ? v : v.split('{0}').join(arg); }
+function fxTitle(e) { return e.label || (e.kind === 'key' ? fxT('Без клавиши {0}', fxKeyName(e.key)) : fxT(FX_NAMES[e.kind] || '')); }
+function fxClock(left) { const s = Math.max(0, Math.ceil(left)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+// Counts down by itself between the messages; nothing is drawn while no effect runs.
+function createEffects() {
+  const el = document.createElement('div');
+  el.className = 'w-fx';
+  let items = [];
+  function draw() {
+    const now = Date.now(), live = items.filter(e => e.until > now), sig = live.map(e => e.id + fxTitle(e)).join('|');
+    if (el._sig !== sig) {
+      el._sig = sig;
+      el.innerHTML = '';
+      live.forEach(e => {
+        const row = document.createElement('div'), bar = document.createElement('i'), name = document.createElement('span'), time = document.createElement('b');
+        row.className = 'w-fx-row';
+        row.setAttribute('data-no-i18n', '');
+        name.textContent = fxTitle(e);
+        row.append(bar, name, time);
+        el.appendChild(row);
+      });
+    }
+    live.forEach((e, i) => {
+      const left = (e.until - now) / 1000, row = el.children[i];
+      row.firstChild.style.width = Math.min(100, left / Math.max(1, e.total) * 100) + '%';
+      const text = fxClock(left);
+      if (row.lastChild.textContent !== text) row.lastChild.textContent = text;
+    });
+    return live.length > 0;
+  }
+  return {
+    el, draw,
+    update(list) { const now = Date.now(); items = (list || []).map(e => Object.assign({}, e, {until: now + e.left * 1000})); return draw(); },
+  };
+}
+
 function createWidget(key, settings) {
-  return key === 'likes_gauge' ? createLikesGauge(settings) : createTopLikers(settings);
+  return key === 'effects' ? createEffects() : key === 'likes_gauge' ? createLikesGauge(settings) : createTopLikers(settings);
 }
 
 const WIDGET_SAMPLE = {
   likes_gauge: {enabled: true, progress: 62, current: 310, target: 500},
+  effects: [{id: 'demo', kind: 'key', key: 'space', label: '', left: 43, total: 60}],
   top_likers: [
     {nickname: 'zhenya_star', likes: 1240}, {nickname: 'olia.k', likes: 870}, {nickname: 'max_007', likes: 512},
     {nickname: 'dasha', likes: 301}, {nickname: 'ivan_pro', likes: 120}, {nickname: 'katya_m', likes: 98},
@@ -2462,6 +2583,7 @@ function addPollRow(p, collapsed) {
         <button type="button" class="btn-secondary poll-deck-copy">Копировать</button>
       </div>
     </div>`;
+  madeBySet(row, p);
   const q = row.querySelector('.poll-question');
   q.value = p.question || '';
   row.dataset.image = p.image || '';
@@ -2580,6 +2702,7 @@ function readPolls() {
     hotkey: row.querySelector('.poll-hotkey').value.trim(),
     platforms: Array.from(row.querySelectorAll('.poll-plat:checked')).map(b => b.value),
     skip_tts: row.querySelector('.poll-skip-tts').checked,
+    ...madeByOf(row),
   }));
 }
 
@@ -2781,6 +2904,7 @@ function addGoalRow(g, collapsed) {
         <button type="button" class="btn-secondary goal-open">Открыть</button>
       </div>
     </div>`;
+  madeBySet(row, g);
   const kind = row.querySelector('.goal-kind');
   GOAL_KINDS.forEach(([value, label]) => {
     const o = document.createElement('option');
@@ -2843,6 +2967,7 @@ function readGoals() {
     target: numVal(row.querySelector('.goal-target'), 1000, 1, 1000000000),
     step: numVal(row.querySelector('.goal-step'), 0, 0, 1000000000),
     trigger: row.querySelector('.goal-trigger').value,
+    ...madeByOf(row),
   }));
 }
 
@@ -2979,6 +3104,7 @@ function addWheelRow(w, collapsed) {
         <button type="button" class="btn-secondary wheel-deck-copy">Копировать</button>
       </div>
     </div>`;
+  madeBySet(row, w);
   const title = row.querySelector('.wheel-title');
   title.value = w.title || '';
   row.querySelector('.wheel-gift').value = w.gift || '';
@@ -3053,6 +3179,7 @@ function readWheels() {
     spin_seconds: numVal(row.querySelector('.wheel-spin-sec'), 6, 2, 20),
     result_seconds: numVal(row.querySelector('.wheel-result-sec'), 5, 1, 600),
     auto_hide: row.querySelector('.wheel-auto-hide').checked,
+    ...madeByOf(row),
   }));
 }
 
@@ -4086,6 +4213,7 @@ function setupEffectsIn(box, cfg, prefix) {
   const volume = cfg[prefix + 'sound_volume'];
   setupTriggerSound(box, {file: cfg[prefix + 'sound_file'] || '', volume: volume != null ? volume : 100, target: cfg[prefix + 'sound_target'] || 'pc'}, tpChanged);
   setupTriggerOverlay(box, cfg[prefix + 'overlay'] || {}, tpChanged);
+  setupTriggerFx(box, cfg[prefix + 'effect'] || {});
 }
 
 // hold: the media stays on until the app releases it (Защита, inactivity
@@ -4107,6 +4235,7 @@ function readEffectsOf(box, prefix) {
   out[prefix + 'sound_volume'] = isNaN(volume) ? 100 : volume;
   out[prefix + 'sound_target'] = box.querySelector('.trigger-sound-target').value === 'overlay' ? 'overlay' : 'pc';
   out[prefix + 'overlay'] = overlaySettingsOf(box);
+  out[prefix + 'effect'] = fxOf(box);
   return out;
 }
 
@@ -4265,7 +4394,8 @@ async function loadConfig() {
   const res = await fetch('/api/config');
   const cfg = await res.json();
   cfgReady = false;
-  cfgRev = Number(res.headers.get('X-Config-Rev')) || 0;
+  cfgRev = cfgSince = Number(res.headers.get('X-Config-Rev')) || 0;
+  cfgMerged = false;
   window.__lastCfg = cfg; // buildConfigBody() reads back fields we don't show an input for
   disabledBlocks = new Set(cfg.disabled_blocks || []);
   renderBlocksMenu();
@@ -5022,10 +5152,44 @@ function renderRemoteLinks(data) {
       const d = await remoteCall('DELETE', '/api/remote/links/' + encodeURIComponent(link.id));
       if (d) renderRemote(d);
     });
-    head.append(name, del);
+    const change = async (what, undo) => {
+      const d = await remoteCall('POST', '/api/remote/links/' + encodeURIComponent(link.id), what);
+      if (d) renderRemote(d); else undo();
+    };
+    const role = document.createElement('select');
+    role.className = 'rl-role';
+    role.setAttribute('aria-label', T('Роль'));
+    [['mod', 'Модератор'], ['super', 'Суперадмин']].forEach(([value, label]) => {
+      const o = document.createElement('option');
+      o.value = value;
+      o.textContent = T(label);
+      role.appendChild(o);
+    });
+    role.value = link.super ? 'super' : 'mod';
+    role.addEventListener('change', () => change({super: role.value === 'super'}, () => { role.value = link.super ? 'super' : 'mod'; }));
+    head.append(name, role, del);
     const perms = document.createElement('div');
-    perms.className = 'rl-perms';
-    REMOTE_PERM_LABELS.forEach(([key, label]) => {
+    perms.className = link.super ? 'rl-super' : 'rl-perms';
+    if (link.super) {
+      const about = document.createElement('div');
+      about.className = 'hint';
+      about.textContent = T('Все кнопки пульта и вкладка «Создать». Менять и удалять может только созданное с пульта, ваши триггеры не тронет. Давайте такую ссылку тем, кому доверяете: созданное сразу работает на эфире.');
+      const lab = document.createElement('label');
+      lab.className = 'checkbox-row';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = link.keys;
+      cb.dataset.keys = '1';
+      cb.addEventListener('change', () => change({keys: cb.checked}, () => { cb.checked = !cb.checked; }));
+      const span = document.createElement('span');
+      span.textContent = T('Может назначать нажатия клавиш');
+      lab.append(cb, span);
+      const note = document.createElement('div');
+      note.className = 'hint';
+      note.textContent = T('Клавиши нажимаются на вашем компьютере. Alt+F4, Alt+Tab, клавиша Windows и похожие сочетания для суперадмина запрещены всегда.');
+      perms.append(about, lab, note);
+    }
+    if (!link.super) REMOTE_PERM_LABELS.forEach(([key, label]) => {
       const lab = document.createElement('label');
       lab.className = 'checkbox-row';
       const cb = document.createElement('input');
@@ -5052,12 +5216,12 @@ async function remoteAddLink() {
   const input = document.getElementById('remoteNewName');
   const name = input.value.trim();
   if (!name) { input.focus(); return; }
-  const d = await remoteCall('POST', '/api/remote/links', {name, perms: ['polls', 'wheel', 'timer', 'goals']});
-  if (d) { input.value = ''; renderRemote(d); }
+  const d = await remoteCall('POST', '/api/remote/links', {name, perms: ['polls', 'wheel', 'timer', 'goals'], super: document.getElementById('remoteNewRole').value === 'super'});
+  if (d) { input.value = ''; document.getElementById('remoteNewRole').value = 'mod'; renderRemote(d); }
 }
 
 async function remoteResetOwner() {
-  if (!confirm(T('Сменить ключ? Ваш пульт и панель на других устройствах перестанут открываться по старым ссылкам — отсканируйте новый код. Ссылки модераторов не изменятся.'))) return;
+  if (!confirm(T('Сменить ключ? Ваш пульт и панель на других устройствах перестанут открываться по старым ссылкам — отсканируйте новый код. Ссылки помощников не изменятся.'))) return;
   const d = await remoteCall('POST', '/api/remote/owner-reset');
   if (d) renderRemote(d);
 }
@@ -5198,7 +5362,8 @@ function showPage(name) {
   updateCurrentCard();
   if (activePage === 'chat') { connectChat(); chatScrollDown(); }
   if (activePage === 'start') { connectChat(); if (deskStatus) renderDesk(deskStatus); deskPoll(); }
-  if (activePage === 'triggers') { loadGifts(); tpChanged(); }
+  if (activePage === 'triggers') { loadGifts(); tpChanged(); voicePeek(); }
+  if (activePage === 'tts') voiceOpen();
   if (activePage === 'overlays') { cvRender(); cvAlertOptions(); }
 }
 
@@ -5815,6 +5980,7 @@ function applyPlanLocks() {
     const pro = free && row.dataset.path === '/chat.html';
     setPlanNote(row, pro ? 'PRO' : '', null);
   });
+  fxSyncAll();
   tpChanged();
 }
 
@@ -6018,11 +6184,26 @@ function setupCollapsibleCards() {
 
 
 // ===== Saving: every change saves itself, any of them can be undone =========
-let cfgRev = 0, cfgReady = false, cfgTouched = false, cfgBusy = false, cfgStale = 0;
+let cfgRev = 0, cfgSince = 0, cfgMerged = false, cfgReady = false, cfgTouched = false, cfgBusy = false, cfgStale = 0;
 let savedBody = '', failedBody = '', saveRetryAt = 0, lastInputAt = 0, saveChain = Promise.resolve(true);
 const undoStack = [];
 const icon = name => '<svg class="i" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 const escHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+// What a superadmin made on the remote: who, and the id the phone knows it by.
+function madeBySet(row, x) {
+  row.dataset.remoteId = x.remote_id || '';
+  row.dataset.createdBy = x.created_by || '';
+  const head = row.querySelector('.poll-key-chip');
+  if (!x.remote_id || !head) return;
+  const chip = document.createElement('span');
+  chip.className = 'by-chip';
+  chip.title = 'Создано с пульта';
+  chip.setAttribute('data-no-i18n', '');
+  chip.textContent = madeByText(row);
+  head.before(chip);
+}
+const madeByOf = row => ({remote_id: row.dataset.remoteId || '', created_by: row.dataset.createdBy || ''});
+const madeByText = row => row.dataset.remoteId ? '📱 ' + (row.dataset.createdBy || T('с пульта')) : '';
 const userText = s => '<span data-no-i18n>' + escHtml(s) + '</span>';
 
 function setSaveState(kind, text) {
@@ -6057,7 +6238,7 @@ async function saveConfigNow() {
   setSaveState('busy', 'Сохраняю…');
   cfgBusy = true;
   try {
-    const res = await fetch('/api/config?auto=1&rev=' + cfgRev, {method: 'POST', headers: {'Content-Type': 'application/json'}, body});
+    const res = await fetch('/api/config?auto=1&rev=' + cfgRev + '&since=' + cfgSince, {method: 'POST', headers: {'Content-Type': 'application/json'}, body});
     if (res.status === 409) {
       await loadConfig();
       toast('Настройки изменились в другом окне, показываю новые');
@@ -6068,14 +6249,17 @@ async function saveConfigNow() {
       setSaveState('err', 'Не сохранено: проверьте значения');
       return false;
     }
+    undoStack.push({body: savedBody, since: cfgSince});
     cfgRev = Number(res.headers.get('X-Config-Rev')) || cfgRev;
     window.__lastCfg = await res.json();
-    undoStack.push(savedBody);
     if (undoStack.length > 60) undoStack.shift();
     savedBody = body;
     failedBody = '';
     document.getElementById('undoBtn').disabled = false;
     setSaveState('ok', 'Сохранено');
+    // A superadmin made something meanwhile: it is in the saved settings and
+    // is shown as soon as nothing is being typed (watchConfigRev).
+    if (res.headers.get('X-Config-Merged')) cfgMerged = true;
     return true;
   } catch (e) {
     saveRetryAt = Date.now() + 4000;
@@ -6097,12 +6281,12 @@ function cfgSynced(wasClean, data) {
 async function undoConfig() {
   if (!undoStack.length && JSON.stringify(buildConfigBody()) === savedBody) return;
   await saveConfig();
-  const body = undoStack.pop();
+  const last = undoStack.pop();
   document.getElementById('undoBtn').disabled = !undoStack.length;
-  if (!body) return;
+  if (!last) return;
   cfgBusy = true;
   try {
-    const res = await fetch('/api/config?auto=1&rev=' + cfgRev, {method: 'POST', headers: {'Content-Type': 'application/json'}, body});
+    const res = await fetch('/api/config?auto=1&rev=' + cfgRev + '&since=' + last.since, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: last.body});
     if (res.ok) cfgRev = Number(res.headers.get('X-Config-Rev')) || cfgRev;
     await loadConfig();
     toast(res.ok ? 'Изменение отменено' : 'Не удалось отменить');
@@ -6145,7 +6329,7 @@ function setupAutosave() {
   window.addEventListener('pagehide', () => {
     if (!cfgReady || !cfgTouched) return;
     const body = JSON.stringify(buildConfigBody());
-    if (body !== savedBody && body !== failedBody) navigator.sendBeacon('/api/config?auto=1&rev=' + cfgRev, new Blob([body], {type: 'application/json'}));
+    if (body !== savedBody && body !== failedBody) navigator.sendBeacon('/api/config?auto=1&rev=' + cfgRev + '&since=' + cfgSince, new Blob([body], {type: 'application/json'}));
   });
   document.getElementById('undoBtn').addEventListener('click', undoConfig);
   document.querySelector('#toast button').addEventListener('click', () => { document.getElementById('toast').classList.remove('show'); if (toastRun) toastRun(); });
@@ -6157,7 +6341,7 @@ function setupAutosave() {
 // Another window (or the phone) changed the settings: show them here too,
 // unless something is being edited right now.
 function watchConfigRev(rev) {
-  if (!cfgReady || !rev || rev <= cfgRev || cfgBusy) { cfgStale = 0; return; }
+  if (!cfgReady || !rev || (rev <= cfgRev && !cfgMerged) || cfgBusy) { cfgStale = 0; return; }
   if (++cfgStale < 2 || isTyping() || JSON.stringify(buildConfigBody()) !== savedBody) return;
   cfgStale = 0;
   loadConfig();
@@ -6184,7 +6368,7 @@ const TP_FIXED = {
   share: {pre: 'share', on: 'shareEnabled', duration: 'shareDuration'},
   idle: {pre: 'timer', on: 'timerEnabled', back: 'timerKeysBack'},
 };
-const TP_ACTIONS = ['alert', 'sound', 'keys', 'obs'];
+const TP_ACTIONS = ['alert', 'sound', 'effect', 'keys', 'obs'];
 
 // Where a trigger's fields are: a card of its own list, or a fixed card with ids.
 function edOf(node) {
@@ -6214,6 +6398,7 @@ function actAllowed(key) {
 function actHas(ed, key) {
   if (key === 'alert') return overlayVisualOf(ed.effects);
   if (key === 'sound') return !!ed.effects.dataset.soundFile;
+  if (key === 'effect') return fxWorks(fxOf(ed.effects));
   if (key === 'keys') return !!(ed.keys.value.trim() || (ed.back && ed.back.value.trim()));
   return ed.type.value !== 'none' && !!ed.value.value.trim() && (ed.type.value !== 'obs_source' || !!ed.source.value.trim());
 }
@@ -6283,6 +6468,8 @@ function tpChips(ed) {
   if (note) out.push('<span class="tp-chip pro" title="' + escHtml(note) + '"><span>' + (note.length > 14 ? T('Лимит FREE') : escHtml(note)) + '</span></span>');
   if (actWorks(ed, 'alert')) out.push('<span class="tp-chip" title="' + T('Показывает алерт на оверлее') + '">' + icon('alert') + '<span>' + T('Алерт') + '</span></span>');
   if (actWorks(ed, 'sound')) out.push('<span class="tp-chip">' + icon('sound') + userText(soundDisplayName(ed.effects.dataset.soundFile)) + '</span>');
+  if (actWorks(ed, 'effect') && fxLocked()) out.push('<span class="tp-chip pro" title="' + escHtml(T('Эффекты на время работают только в PRO.')) + '">' + icon('effect') + '<span>PRO</span></span>');
+  else if (actWorks(ed, 'effect')) out.push('<span class="tp-chip">' + icon('effect') + userText(fxTitle(fxOf(ed.effects))) + '</span>');
   if (actWorks(ed, 'keys')) out.push('<span class="tp-chip">' + icon('keys') + userText(ed.keys.value.trim() || ed.back.value.trim()) + '</span>');
   if (actWorks(ed, 'obs')) out.push('<span class="tp-chip">' + icon('obs') + userText(ed.type.value === 'obs_source' ? ed.source.value.trim() : ed.value.value.trim()) + '</span>');
   if (!out.length && ed.kind !== 'guard' && ed.kind !== 'random') out.push('<span class="tp-chip warn">' + icon('warn') + '<span>' + T('Ничего не происходит') + '</span></span>');
@@ -6315,7 +6502,7 @@ function tpById(id) { return tpNodes().find(n => n._tpId === id); }
 function tpRowHtml(ed) {
   const on = tpEnabled(ed), title = tpTitle(ed);
   return '<div class="tp-row' + (on ? '' : ' off') + (ed.node === TP.sel ? ' sel' : '') + '" data-id="' + tpId(ed.node) + '">' +
-    '<button type="button" class="tp-main" aria-label="' + escHtml(T('Настроить: {0}', title)) + '"><span class="tp-pic">' + tpPic(ed) + '</span><span class="tp-ttl" data-no-i18n><strong>' + escHtml(title) + '</strong><small>' + escHtml(tpAbout(ed)) + '</small></span>' +
+    '<button type="button" class="tp-main" aria-label="' + escHtml(T('Настроить: {0}', title)) + '"><span class="tp-pic">' + tpPic(ed) + '</span><span class="tp-ttl" data-no-i18n><strong>' + escHtml(title) + '</strong><small>' + escHtml([tpAbout(ed), madeByText(ed.node)].filter(Boolean).join(' · ')) + '</small></span>' +
     '<span class="tp-chips" data-no-i18n>' + tpChips(ed) + '</span><span class="tp-dur" data-no-i18n>' + tpDuration(ed) + '</span></button>' +
     '<button type="button" class="tp-test" title="Проверить этот триггер">' + icon('play') + '<span>Тест</span></button>' +
     '<button type="button" class="sw" role="switch" aria-checked="' + on + '" aria-label="' + escHtml(T('Включён: {0}', title)) + '"></button>' +
@@ -6327,7 +6514,7 @@ function tpMatches(ed) {
   if (TP.filter !== 'all' && TP_KINDS[ed.kind].tab !== TP.filter) return false;
   if (!q) return true;
   const words = ed.kind === 'chat' ? chatFieldsOf(ed.node).words.join(' ') : '';
-  return [tpTitle(ed), tpDefaultTitle(ed), tpAbout(ed), words, ed.keys.value, ed.value.value, ed.source.value, ed.effects.dataset.soundFile || ''].join(' ').toLowerCase().includes(q);
+  return [tpTitle(ed), tpDefaultTitle(ed), tpAbout(ed), ed.node.dataset.createdBy || '', words, ed.keys.value, ed.value.value, ed.source.value, ed.effects.dataset.soundFile || ''].join(' ').toLowerCase().includes(q);
 }
 
 let tpQueued = false;
@@ -6584,7 +6771,197 @@ function effectsMarkup() {
       <label class="trigger-sound-vol"><span>Громкость</span> <input type="range" class="trigger-sound-volume" min="0" max="100" step="5"><span class="trigger-sound-vol-value"></span></label>
       <select class="trigger-sound-target" aria-label="Где играть звук" title="На этом ПК — в эфир звук попадёт через «Аудио с рабочего стола». В оверлее — сразу в звук LIVE Studio или OBS. Если оверлей не подключён, звук играет на ПК.">
         <option value="pc">Играть на этом компьютере</option><option value="overlay">Играть в оверлее, сразу в эфир</option>
-      </select><span class="trigger-sound-msg"></span></div>`);
+      </select><span class="trigger-sound-msg"></span></div>`) + actHtml('effect', 'Эффект на время', `<div class="trigger-fx">
+      ${fldHtml('Что произойдёт', '<select class="fx-kind">' + FX_KINDS.map(k => '<option value="' + k[0] + '">' + k[1] + '</option>').join('') + '</select>')}
+      ${fldHtml('Какая клавиша', '<div class="keys-line"><input type="text" class="fx-key" maxlength="20" placeholder="например, space"><button type="button" class="btn-secondary fx-record">Записать</button></div>', 'fx-f-key')}
+      <label class="beh fx-f-raw"><span><b>Для шутеров</b><small>Для игр, которые не замечают скорость мыши в Windows. Программа подмешивает своё движение к вашему.</small></span><input type="checkbox" class="fx-raw"></label>
+      ${fldHtml('Сколько секунд', '<input type="number" class="fx-sec" min="3" max="600">')}
+      ${fldHtml('Подпись на экране', '<input type="text" class="fx-label" maxlength="40">')}
+      <p class="fx-note"></p>
+    </div>`);
+}
+
+// ===== «Эффект на время» ====================================================
+const FX_KINDS = [['key', 'Запретить клавишу'], ['mouse_slow', 'Сделать мышь медленной'], ['mouse_fast', 'Сделать мышь быстрой'],
+  ['voice_robot', 'Голос робота'], ['voice_chipmunk', 'Голос бурундука'], ['voice_echo', 'Эхо в голосе']];
+const FX_KEY_NAMES = new Set(("a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9 - = [ ] ; ' , . / ` space tab enter return esc escape backspace " +
+  "ctrl shift up down left right insert delete home").split(' ').concat(['caps lock', 'page up', 'page down', String.fromCharCode(92)], Array.from({length: 24}, (x, i) => 'f' + (i + 1))));
+const fxKeyOf = text => String(text || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const fxWorks = e => !!e && !!e.kind && (e.kind !== 'key' || FX_KEY_NAMES.has(e.key));
+const fxLocked = () => planFree() && !!license.pro_effects;
+let voiceState = null;  // /api/voice, also for the note under a voice effect
+
+function fxOf(box) {
+  if (!box.querySelector('.trigger-fx')) return {kind: '', key: '', raw: false, seconds: 60, label: ''};  // not drawn yet
+  const q = s => box.querySelector('.trigger-fx ' + s), sec = parseInt(q('.fx-sec').value, 10);
+  return {kind: q('.fx-kind').value, key: fxKeyOf(q('.fx-key').value), raw: q('.fx-raw').checked, seconds: isNaN(sec) ? 60 : Math.max(3, Math.min(600, sec)), label: q('.fx-label').value.trim()};
+}
+
+function setupTriggerFx(box, e) {
+  const q = s => box.querySelector('.trigger-fx ' + s);
+  q('.fx-kind').value = e.kind || 'key';
+  q('.fx-key').value = e.key || '';
+  q('.fx-raw').checked = !!e.raw;
+  q('.fx-sec').value = e.seconds || 60;
+  q('.fx-label').value = e.label || '';
+  box.querySelector('.trigger-fx').addEventListener('input', () => { fxSync(box); tpChanged(); });
+  q('.fx-record').addEventListener('click', ev => recordKey(ev.currentTarget, q('.fx-key'), () => { fxSync(box); tpChanged(); }));
+  q('.fx-note').addEventListener('click', ev => { if (ev.target.closest('button')) { if (fxLocked()) openLicenseCard(); else goToCard(document.getElementById('voiceCard')); } });
+  fxSync(box);
+}
+
+function fxSync(box) {
+  const q = s => box.querySelector('.trigger-fx ' + s), e = fxOf(box), voice = e.kind.startsWith('voice_'), typed = q('.fx-key').value.trim();
+  q('.fx-f-key').style.display = e.kind === 'key' ? '' : 'none';
+  q('.fx-f-raw').style.display = e.kind.startsWith('mouse_') ? '' : 'none';
+  q('.fx-label').placeholder = fxTitle(Object.assign({}, e, {label: ''}));
+  let text = T('Работает на этом компьютере. Alt+End сразу снимает все эффекты. В играх со строгим античитом за такое могут забанить.'), bad = false, button = false;
+  if (e.kind === 'key' && typed && !FX_KEY_NAMES.has(e.key)) { text = T('Эту клавишу запретить нельзя. Подойдут буквы, цифры, F1–F24, пробел, Shift, Ctrl, Tab и стрелки.'); bad = true; }
+  if (voice) {
+    const on = voiceState && voiceState.config.on, there = on && (voiceState.config.mode === 'device' || voiceState.link.open);
+    text = there ? T('Меняется голос, который идёт через Triggera.') : on ? T('Ссылка «Голос» сейчас не открыта в LIVE Studio или OBS, без неё эффект не сработает.') : T('Сначала направьте микрофон через Triggera, иначе голос не изменится.');
+    bad = button = !!voiceState && !there;
+  }
+  if (fxLocked()) { text = T('Эффекты на время работают только в PRO. Настройки сохранятся и заработают после покупки.'); bad = button = true; }
+  const note = q('.fx-note'), sig = text + button + fxLocked();
+  if (note._sig === sig) return;
+  note._sig = sig;
+  note.classList.toggle('bad', bad);
+  note.innerHTML = '<span data-no-i18n>' + escHtml(text) + '</span>' + (button ? '<button type="button" class="btn-secondary">' + (fxLocked() ? 'Подробнее о PRO' : 'Настроить голос') + '</button>' : '');
+}
+function fxSyncAll() {
+  document.querySelectorAll('.trigger-fx').forEach(el => { const box = el.closest('.trigger-card, .gift-row') || el.closest('.act').parentElement; if (box) fxSync(box); });
+}
+
+// ===== «Изменение голоса» ====================================================
+let voiceDevices = null, voiceTimer = null, voiceChecking = false, voiceSaves = 0;
+
+async function voicePeek() {  // only what the triggers page needs to know
+  try { voiceState = await (await fetch('/api/voice')).json(); } catch (e) { return; }
+  fxSyncAll();
+}
+
+async function voiceOpen() {
+  if (disabledBlocks.has('voice') || (planFree() && license.pro_blocks.includes('voice'))) return;
+  await voicePeek();
+  if (!voiceDevices) await voiceScan();
+  voiceRender();
+  if (!voiceTimer) voiceTimer = setInterval(voiceTick, 250);
+}
+
+async function voiceTick() {
+  if (activePage !== 'tts') { clearInterval(voiceTimer); voiceTimer = null; return; }
+  if (document.hidden || !voiceState || !(voiceState.config.on || voiceChecking)) return;
+  const before = voiceSaves;
+  let d = null;
+  try { d = await (await fetch('/api/voice')).json(); } catch (e) { return; }
+  if (before !== voiceSaves) return;  // asked before a switch was clicked: an old answer must not turn it back
+  voiceState = d;
+  voiceRender();
+}
+
+async function voiceScan() {
+  const state = document.getElementById('vcCable');
+  state.className = 'vc-state';
+  state.textContent = T('ищу…');
+  try { voiceDevices = await (await fetch('/api/voice/devices')).json(); } catch (e) { voiceDevices = {inputs: [], outputs: []}; }
+}
+
+async function voiceSave() {
+  const v = id => document.getElementById(id);
+  voiceSaves++;
+  const d = await deskPost('/api/voice', {on: v('vcOn').checked, mode: v('vcDevice').checked ? 'device' : 'link', input: v('vcInput').value, output: v('vcOutput').value});
+  voiceSaves++;
+  if (d) voiceState = d;
+  voiceRender();
+}
+
+const isCable = name => /\bcable\b.*\binput\b/i.test(name);
+function voiceRender() {
+  const byId = id => document.getElementById(id), d = voiceDevices || {inputs: [], outputs: []}, s = voiceState;
+  if (!s) return;
+  const list = (id, first, names, value) => {
+    const el = byId(id), all = names.includes(value) || !value ? names : names.concat([value]), sig = JSON.stringify([first, all, value]);
+    if (el._sig === sig || document.activeElement === el) return;
+    el._sig = sig;
+    el.innerHTML = '<option value="">' + escHtml(first) + '</option>' + all.map(n => '<option value="' + escHtml(n) + '">' + escHtml(n) + '</option>').join('');
+    el.value = value;
+  };
+  list('vcInput', T('Микрофон по умолчанию'), d.inputs, s.config.input);
+  list('vcOutput', T('Автоматически: VB-CABLE'), d.outputs, s.config.output);
+  const cable = d.outputs.some(isCable), state = byId('vcCable');
+  state.className = 'vc-state' + (cable || s.config.output ? ' ok' : '');
+  state.textContent = cable ? T('VB-CABLE установлен') : s.config.output ? T('выбран другой выход') : T('пока не найден');
+  byId('vcOn').checked = s.config.on;
+  const byLink = s.config.mode !== 'device', link = s.link || {};
+  byId('vcDevice').checked = !byLink;
+  if (!byLink) byId('vcMore').open = true;
+  document.querySelectorAll('.vc-by-link').forEach(el => { el.style.display = byLink ? '' : 'none'; });
+  document.querySelector('.vc-by-device').style.display = byLink ? 'none' : '';
+  const mark = byId('vcLink');
+  mark.className = 'vc-state' + (link.sound ? ' ok' : '');
+  mark.textContent = !s.config.on ? '' : link.sound ? T('ссылка открыта, голос идёт') : link.silent ? T('в ссылке выключен звук') : link.open ? T('подключается…') : T('ссылка пока не открыта');
+  const st = s.state || {}, box = byId('vcStatus');
+  const say = {
+on_air: link.sound || !byLink ? ((byLink ? link.delay_ms : st.delay_ms) ? T('Голос идёт в эфир. Задержка около {0} мс.', byLink ? link.delay_ms : st.delay_ms) : T('Голос идёт в эфир.'))
+      : link.silent ? T('Ссылка открыта, но звук в ней выключен. Включите звук этого источника.') : T('Микрофон работает. Осталось открыть ссылку в LIVE Studio или OBS (шаг 3).'),
+    mute: T('Работает, но микрофон молчит. Скажите что-нибудь или выберите другой микрофон.'),
+    starting: T('Запускается…'), no_cable: T('Виртуальный микрофон не найден. Поставьте VB-CABLE или выберите другое устройство.'),
+    no_mic: T('Микрофон не найден. Проверьте, что он подключён.'), no_output: T('Выбранный выход не найден.'),
+    error: T('Не получается открыть устройство. Закройте программы, которые заняли микрофон.'),
+  };
+  if (st.error === 'hung') say.error = T('Звуковое устройство не отвечает. Выключите и включите переключатель, выберите другое устройство или перезагрузите компьютер.');
+  const speaking = st.state === 'on' && st.level > 0.003, onAir = link.sound || !byLink;
+  box.textContent = !s.config.on ? '' : st.state === 'on' ? (speaking || !onAir ? say.on_air : say.mute) : say[st.state] || say.starting;
+  box.className = 'hint vc-status' + (speaking && onAir ? ' ok' : s.config.on && st.state !== 'starting' ? ' bad' : '');
+  byId('vcLevel').style.width = Math.min(100, Math.sqrt(s.config.on || voiceChecking ? st.level || 0 : 0) * 160) + '%';
+  const c = s.check || {}, fresh = c.at && Date.now() / 1000 - c.at < 20, tried = byId('vcTryState');
+  voiceChecking = !!fresh && ['starting', 'recording', 'playing'].includes(c.check);
+  byId('vcTry').querySelectorAll('button').forEach(b => { b.disabled = voiceChecking; });
+  tried.textContent = !fresh ? '' : c.check === 'playing' ? T('Играю…') : c.check === 'done' ? '' : c.check === 'error' ? (c.error === 'no_mic' ? say.no_mic : say.error) : T('Говорите…');
+}
+
+function setupVoice() {
+  const byId = id => document.getElementById(id);
+  byId('vcInput').setAttribute('aria-label', T('Выберите свой микрофон'));
+  byId('vcOutput').setAttribute('aria-label', T('Отправлять голос в виртуальный микрофон'));
+  const copy = async (host, text) => {
+    if (!voiceState) await voicePeek();
+    toast(voiceState && await copyText(host + voiceState.link.path) ? text : 'Не удалось скопировать');
+  };
+  byId('vcCopy').addEventListener('click', () => copy('http://127.0.0.1:' + (location.port || 80), 'Ссылка скопирована'));
+  byId('vcCopyLan').addEventListener('click', () => copy((lanBase || location.origin).replace(/[/]+$/, ''), 'Ссылка скопирована'));
+  ['vcOn', 'vcDevice', 'vcInput', 'vcOutput'].forEach(id => byId(id).addEventListener('change', () => { byId(id).blur(); voiceSave(); }));
+  byId('vcRescan').addEventListener('click', async () => { await voiceScan(); voiceRender(); });
+  byId('vcTry').addEventListener('click', async e => {
+    const b = e.target.closest('[data-v]');
+    if (!b || voiceChecking) return;
+    const d = await deskPost('/api/voice/check', {voice: b.dataset.v});
+    if (d) { voiceState = d; voiceRender(); }
+  });
+}
+
+// One key, Shift and Ctrl too (recordHotkey waits for a combination).
+function recordKey(btn, input, done) {
+  if (_activeHotkeyCleanup) _activeHotkeyCleanup();
+  const was = btn.textContent;
+  btn.textContent = 'Нажмите клавишу… (Esc — отмена)';
+  btn.disabled = true;
+  const onKey = e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.key !== 'Escape') {
+      const name = /^Shift/.test(e.code) ? 'shift' : /^Control/.test(e.code) ? 'ctrl' : e.code === 'CapsLock' ? 'caps lock' : hotkeyPartFromEvent(e);
+      if (!name) return;
+      input.value = name;
+      cfgTouched = true;
+    }
+    stop();
+    done();
+  };
+  const stop = () => { document.removeEventListener('keydown', onKey, true); btn.textContent = was; btn.disabled = false; if (_activeHotkeyCleanup === stop) _activeHotkeyCleanup = null; };
+  _activeHotkeyCleanup = stop;
+  document.addEventListener('keydown', onKey, true);
 }
 
 function tpAddRow(kind, t) {
@@ -6605,6 +6982,7 @@ function tpAddRow(kind, t) {
     </section>`}`;
   const q = s => row.querySelector(s), box = q('.ed-in');
   q('.trigger-label').value = t.display_name || '';
+  madeBySet(row, t);
   if (t.enabled === false) row.dataset.disabled = '1';
   setOff(row, new Set(t.off_actions || []));
   if (kind === 'gift') {
@@ -6730,6 +7108,9 @@ function readTriggerAction(row) {
     sound_volume: isNaN(volume) ? 100 : volume,
     sound_target: row.querySelector('.trigger-sound-target').value === 'overlay' ? 'overlay' : 'pc',
     overlay: overlaySettingsOf(row),
+    effect: fxOf(row),
+    remote_id: row.dataset.remoteId || '',
+    created_by: row.dataset.createdBy || '',
   };
 }
 const tpSavable = {gift: row => !!row.querySelector('.trigger-gift').value.trim(), like: row => parseInt(row.querySelector('.like-trigger-likes').value, 10) > 0};
@@ -6765,7 +7146,7 @@ function tpConfigOf(node) {
 }
 
 function tpDuplicate(node) {
-  const ed = edOf(node), t = JSON.parse(JSON.stringify(tpConfigOf(node)));
+  const ed = edOf(node), t = Object.assign(JSON.parse(JSON.stringify(tpConfigOf(node))), {remote_id: '', created_by: ''});  // the copy is the streamer's own
   if (ed.kind === 'gift') {
     // The same gift can't have two triggers: the copy asks for another one.
     openGiftPicker(g => tpNew('gift', Object.assign(t, {gift: g.name, gift_ids: g.ids, display_name: ''})), 'Для какого подарка сделать копию?');
@@ -6803,7 +7184,7 @@ async function tpTestRun(node) {
   const row = document.querySelector('.tp-row[data-id="' + node._tpId + '"]');
   if (row) { row.classList.remove('run'); void row.offsetWidth; row.classList.add('run'); setTimeout(() => row.classList.remove('run'), 3000); }
   if (TP.sel === node) { document.getElementById('tpBody').scrollTo({top: 0, behavior: 'smooth'}); tpRenderStage(true); }
-  if (!data.actions.length) toast('У этого триггера пока не выбрано ни одного действия');
+  if (!data.actions.length) toast(actWorks(ed, 'effect') && fxLocked() ? 'Эффекты на время работают только в PRO.' : 'У этого триггера пока не выбрано ни одного действия');
   else if (data.actions.includes('alert') && !data.overlay) toast('Сработал. Оверлей не открыт в OBS или LIVE Studio, поэтому алерт виден только здесь');
   else toast(T('Тест: {0}', name));
 }
@@ -7071,6 +7452,11 @@ function deskRenderStatus() {
   if (!others) html += '<button type="button" class="st" data-st="more">' + icon('plus') + '<span>Twitch, YouTube, донаты</span></button>';
   ((deskData || {}).obs || []).forEach(o => { html += deskStatusHtml(o.connected ? 'ok' : '', o.connected ? o.name : T('{0}: нет связи', o.name), 'obs'); });
   html += deskStatusHtml(d.overlay_alive ? 'ok' : '', d.overlay_alive ? T('Оверлей открыт') : T('Оверлей не открыт'), 'overlay');
+  const voice = (deskData || {}).voice || {};
+  if (voice.on) {
+    const link = voice.link || {}, works = voice.state === 'on' && (voice.mode === 'device' || link.sound), soon = voice.state === 'starting' || (voice.state === 'on' && link.open && !link.silent);
+    html += deskStatusHtml(works ? 'ok' : soon ? 'wait' : 'bad', works ? T('Голос через Triggera') : soon ? T('Голос: запускается') : voice.state === 'on' && !link.open ? T('Голос: ссылка не открыта') : T('Голос: не работает'), 'voice');
+  }
   const box = document.getElementById('dashStatus');
   if (box._html !== html) { box._html = html; box.innerHTML = html; }
   document.getElementById('dashSub').textContent = d.tiktok_running ? T('Слушаю эфир @{0}', user) : T('Сейчас программа не подключена к эфиру');
@@ -7098,6 +7484,18 @@ function deskRenderQueue() {
   document.getElementById('dashClear').disabled = !q.total;
   document.getElementById('dashGuard').style.display = deskData.guard > 0 ? '' : 'none';
   document.getElementById('dashGuardText').textContent = T('Защита: ещё {0} сек', deskData.guard);
+  deskRenderFx();
+}
+
+function deskRenderFx() {
+  const list = deskData.effects || [], box = document.getElementById('dashFx');
+  let html = list.map(e => '<div class="fx-row">' + icon(e.kind === 'key' ? 'keys' : e.kind.startsWith('voice') ? 'mic' : 'effect') + '<span data-no-i18n>' + escHtml(fxTitle(e)) + '</span><b data-no-i18n>' + fxClock(e.left) + '</b>' +
+    '<button type="button" class="icon-btn" data-fx="' + escHtml(e.id) + '" title="' + T('Снять эффект') + '" aria-label="' + T('Снять эффект') + '">' + icon('x') + '</button></div>').join('');
+  if (list.length > 1) html += '<button type="button" class="btn-secondary" data-fx="">Снять все эффекты</button>';
+  const v = deskData.voice || {}, live = deskStatus && (deskStatus.tiktok_running || Object.values(deskStatus.live || {}).some(p => p && p.running));
+  if (live && v.on && (v.state !== 'on' ? v.state !== 'starting' : v.mode !== 'device' && !(v.link || {}).open)) html += '<p class="fx-warn bad">Ваш голос не идёт в эфир! Откройте ссылку «Голос» в LIVE Studio или OBS либо включите там обычный микрофон.</p>';
+  if (list.length && deskData.effects_warning === 'admin') html += '<p class="fx-warn">Игра запущена от имени администратора и может не поддаться эффекту. Запустите Triggera тоже от имени администратора.</p>';
+  if (box._html !== html) { box._html = html; box.innerHTML = html; }
 }
 
 function deskOptions(list, sel) { return list.map(o => '<option value="' + escHtml(o[0]) + '"' + (o[0] === sel ? ' selected' : '') + '>' + escHtml(o[1]) + '</option>').join(''); }
@@ -7183,11 +7581,18 @@ function setupDesk() {
   byId('dashClear').addEventListener('click', () => queue('clear'));
   byId('dashGuardEnd').addEventListener('click', () => queue('end-guard'));
   byId('dashQueueRows').addEventListener('click', e => { const b = e.target.closest('[data-drop]'); if (b) queue('skip', {id: Number(b.dataset.drop)}); });
+  byId('dashFx').addEventListener('click', async e => {
+    const b = e.target.closest('[data-fx]');
+    if (!b) return;
+    const d = await deskPost('/api/effects/stop', {id: b.dataset.fx});
+    if (d) { deskData = d; deskRenderQueue(); }
+  });
   byId('dashStatus').addEventListener('click', e => {
     const b = e.target.closest('[data-st]');
     if (!b) return;
     const k = b.dataset.st;
     if (k === 'overlay') { showPage('overlays'); return; }
+    if (k === 'voice') { goToCard(byId('voiceCard')); return; }
     if (k === 'obs') { goToCard(byId('obsTargetRows').closest('.card')); return; }
     if (k === 'more') { goToCard(byId('twitchCard')); return; }
     const running = k === 'tiktok' ? tiktokRunning : !!((deskStatus.live || {})[k] || {}).running;
@@ -7216,15 +7621,17 @@ function setupDesk() {
 // ===== «Холст оверлея» =======================================================
 const CV_ITEMS = [
   {key: 'goal', name: 'Цель эфира', block: 'goals', page: 'goalsCard'}, {key: 'likes_gauge', name: 'Шкала лайков'}, {key: 'top_likers', name: 'Топ по лайкам'},
-  {key: 'chat', name: 'Чат', block: 'chat', page: 'chatOverlayCard'}, {key: 'poll', name: 'Голосование', block: 'polls', page: 'pollsCard'},
+  {key: 'effects', name: 'Эффекты'}, {key: 'chat', name: 'Чат', block: 'chat', page: 'chatOverlayCard'}, {key: 'poll', name: 'Голосование', block: 'polls', page: 'pollsCard'},
   {key: 'timer', name: 'Сабатон-таймер', block: 'subathon', page: 'subathonCard'}, {key: 'wheel', name: 'Колесо удачи', block: 'wheel', page: 'wheelsCard'},
 ];
 const CV_LAYOUT = {
-  '9:16': {likes_gauge: [50, 4.5, 78], goal: [50, 15, 90], timer: [50, 29, 54], top_likers: [85, 48, 26], chat: [27, 67, 50], poll: [50, 44, 84], wheel: [50, 54, 72]},
-  '16:9': {likes_gauge: [50, 6, 40], goal: [50, 22, 40], timer: [86, 13, 24], top_likers: [92, 52, 13], chat: [13, 64, 22], poll: [50, 58, 44], wheel: [50, 56, 34]},
+  '9:16': {likes_gauge: [50, 4.5, 78], goal: [50, 15, 90], timer: [50, 29, 54], top_likers: [85, 48, 26], chat: [27, 67, 50], effects: [50, 92, 60], poll: [50, 44, 84], wheel: [50, 54, 72]},
+  '16:9': {likes_gauge: [50, 6, 40], goal: [50, 22, 40], timer: [86, 13, 24], top_likers: [92, 52, 13], chat: [13, 64, 22], effects: [50, 92, 30], poll: [50, 58, 44], wheel: [50, 56, 34]},
 };
 const CV = {sel: null, els: {}, drag: null, alert: '', layer: []};
 const cvOn = key => !!(overlayWidgets[key] || {}).enabled;
+// «Эффекты» are on from the start, but an example appears only for those who use them.
+const cvDrawn = key => cvOn(key) && (key !== 'effects' || CV.sel === key || tpNodes().map(edOf).some(e => actWorks(e, 'effect')));
 const cvItems = () => CV_ITEMS.filter(i => !i.block || !disabledBlocks.has(i.block));
 
 // The widgets on the canvas are the real overlay pages; instead of the live
@@ -7290,7 +7697,7 @@ function cvRender() {
   const stage = document.getElementById('cvStage');
   cvLayout();
   cvTheme(stage);
-  const want = cvItems().filter(i => cvOn(i.key));
+  const want = cvItems().filter(i => cvDrawn(i.key));
   Object.keys(CV.els).forEach(key => {
     const st = overlayWidgets[key], sig = JSON.stringify([st.vertical, st.count, st.names]);
     if (!want.some(i => i.key === key) || CV.els[key]._sig !== sig) { CV.els[key].remove(); delete CV.els[key]; }
@@ -7342,9 +7749,10 @@ function cvLeave() { Object.keys(CV.els).forEach(k => { CV.els[k].remove(); dele
 
 function cvNote(i) {
   if (i.key === 'likes_gauge' && !document.getElementById('randomGiftEnabled').checked) return T('Появится на эфире, когда включён «Розыгрыш по лайкам» в триггерах.');
-  if (planFree() && (i.key === 'chat' || i.key === 'timer')) return T('Функция PRO: в бесплатной версии зрители её не увидят.');
+  if (planFree() && (i.key === 'chat' || i.key === 'timer' || (i.key === 'effects' && license.pro_effects))) return T('Функция PRO: в бесплатной версии зрители её не увидят.');
   if (i.key === 'goal' && !document.querySelector('#goalRows .goal-card')) return T('Пока нет ни одной цели, здесь показан пример.');
   if (i.key === 'wheel') return T('На эфире видно, только пока колесо крутится.');
+  if (i.key === 'effects') return T('Отсчёт эффектов из триггеров. На эфире видно, только пока эффект действует.');
   if (i.key === 'poll') return T('На эфире видно, только пока идёт голосование.');
   return '';
 }
@@ -7363,7 +7771,7 @@ function cvRenderItems() {
   }).join('');
 }
 
-function cvSelect(key) { CV.sel = key; Object.keys(CV.els).forEach(k => CV.els[k].classList.toggle('sel', k === key)); cvRenderItems(); }
+function cvSelect(key) { const redraw = cvDrawn('effects') !== !!CV.els.effects || key === 'effects' || CV.sel === 'effects'; CV.sel = key; if (redraw) { cvRender(); return; } Object.keys(CV.els).forEach(k => CV.els[k].classList.toggle('sel', k === key)); cvRenderItems(); }
 
 // Saved at once and pushed to every open overlay.
 async function saveOverlayWidgets(before, text) {
@@ -7719,6 +8127,7 @@ loadRemote(true);
 setupOverlayEditor();
 setupTriggersPage();
 setupDesk();
+setupVoice();
 setupCanvas();
 setupTutorial();
 setupAutosave();

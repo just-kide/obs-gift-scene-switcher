@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt" data-page="overlays" style="--hue:#60a5fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlays para TikTok LIVE Studio e OBS — Triggera</title>
+<meta name="description" content="Meta da live, enquete, roleta da sorte, timer subathon, chat e top de curtidas. Um só link no OBS ou no LIVE Studio e tudo se move com o mouse.">
+<link rel="canonical" href="https://triggera.stream/pt/overlays/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/overlays/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/overlays/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/overlays/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/overlays/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/overlays/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/overlays/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/overlays/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/overlays/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/overlays/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/overlays/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/overlays/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/overlays/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/overlays/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/overlays/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/overlays/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/overlays/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Overlays para TikTok LIVE Studio e OBS — Triggera">
+<meta property="og:description" content="Meta da live, enquete, roleta da sorte, timer subathon, chat e top de curtidas. Um só link no OBS ou no LIVE Studio e tudo se move com o mouse.">
+<meta property="og:url" content="https://triggera.stream/pt/overlays/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<script>
+document.documentElement.classList.add('js');
+// The first visit opens the browser's language; a choice in the menu is remembered.
+// Links to the sections of the old one-page site lead to their new pages.
+(function () {
+  var here = 'pt', page = 'overlays/', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  var moved = page ? null : {demo: 'try/', features: 'triggers/', overlays: 'overlays/', videos: 'help/#videos', pricing: 'pricing/', faq: 'help/#faq', download: 'download/'}[location.hash.slice(1)];
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var want = here;
+  if (here === 'en' && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
+    want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== here && all.indexOf(want) >= 0) location.replace('../../' + want + '/' + (moved || page + location.search + location.hash));
+  else if (moved) location.replace(moved);
+})();
+</script>
+<link rel="preload" href="../../fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=c90ecbb6">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-triggers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-overlays" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol><symbol id="i-effects" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M19 6l1.3-1.3"/></symbol><symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.3h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol><symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-scene" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19zM3 9l1.2-4.2 16-1.3L21 9M8.5 4.5 10 9M14.5 4l1.5 5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3.5-3.6 4.5 4.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.1 8 7.5 9.6 4.4-1.6 7.5-5 7.5-9.6v-6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4.5 20.5h15"/></symbol></defs></svg>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="Menu">
+      <details class="menu feat-menu"><summary>Recursos<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Gatilhos e alertas</b><small>Um presente, uma palavra ou uma curtida dispara alerta, som ou cena</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Overlays</b><small>Meta, enquete, roleta e timer por cima da live</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Chat e voz</b><small>Todas as plataformas juntas, em texto e em voz</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Efeitos temporários</b><small>Um presente tira uma tecla, o mouse ou a voz</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Painel e ajudantes</b><small>A live à mão, no PC e no celular</small></span></a></div></details>
+      <a href="../try/">Demo</a>
+      <a href="../pricing/">Preços</a>
+      <a href="../help/">Ajuda</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="Idioma"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>Português</span></summary>
+      <div class="menu-list"><a href="../../uk/overlays/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../overlays/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/overlays/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/overlays/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/overlays/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/overlays/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/overlays/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/overlays/" hreflang="pt" lang="pt" data-lang="pt" aria-current=true>Português</a><a href="../../de/overlays/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/overlays/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/overlays/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/overlays/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/overlays/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/overlays/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/overlays/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="../download/">Baixar</a>
+    <details class="menu nav-menu">
+      <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Gatilhos e alertas</b><small>Um presente, uma palavra ou uma curtida dispara alerta, som ou cena</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Overlays</b><small>Meta, enquete, roleta e timer por cima da live</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Chat e voz</b><small>Todas as plataformas juntas, em texto e em voz</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Efeitos temporários</b><small>Um presente tira uma tecla, o mouse ou a voz</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Painel e ajudantes</b><small>A live à mão, no PC e no celular</small></span></a><a href="../try/">Demo</a><a href="../pricing/">Preços</a><a href="../help/">Ajuda</a><a href="../download/">Baixar</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<nav class="rail wrap" aria-label="Recursos"><div class="rail-in"><a href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span>Gatilhos e alertas</span></a><a href="../overlays/" style="--hue:#60a5fa" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span>Overlays</span></a><a href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Chat e voz</span></a><a href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span>Efeitos temporários</span></a><a href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span>Painel e ajudantes</span></a></div></nav>
+<div class="with-phone wrap">
+  <div class="flow">
+    <header class="page-head"><h1>Tudo o que o público vê por cima da live</h1><p class="lead">Alertas, meta, enquete, roleta, timer e chat vivem em uma só camada transparente. No OBS ou no LIVE Studio você adiciona um link e não precisa voltar lá.</p></header>
+    <section class="in-flow">
+      <h2>Mova alguma coisa</h2><p class="sub">Esta é a tela do app. Arraste um elemento ou troque o estilo e o celular ao lado muda na hora.</p>
+      <div class="app" data-part="overlays" style="--h:740px"><div class="app-bar"><i></i><i></i><i></i><span>Triggera</span><button type="button" class="app-close">Fechar</button></div><iframe class="panel" title="Demo do programa Triggera" data-panel="../../demo/panel.html"></iframe><div class="app-wait">Carregando o programa…</div><button type="button" class="app-open"><span class="btn small hue">Abrir em tela cheia</span></button></div>
+    </section>
+  </div>
+  <aside class="side"><div class="phone-spot"><div class="phone" id="phone">
+  <div class="scene" aria-hidden="true"><i class="lamp a"></i><i class="lamp b"></i><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMax slice"><path class="s-chair" d="M58 480V330c0-46 34-76 77-76s77 30 77 76v150z"/><g class="s-sway"><path class="s-body" d="M36 490c4-80 40-114 99-114s95 34 99 114z"/><path class="s-neck" d="M116 330h38v44c-10 12-28 12-38 0z"/><g class="s-nod"><path class="s-head" d="M92 282c0-34 18-56 43-56s43 22 43 56-18 62-43 62-43-28-43-62z"/><path class="s-hair" d="M88 284c-6-44 18-70 47-70s53 26 47 70c-6-20-16-32-24-38-18 10-42 10-56 2-6 8-12 20-14 36z"/><path class="s-phones" d="M86 292c-4-54 18-88 49-88s53 34 49 88"/><rect class="s-cup" x="78" y="280" width="17" height="38" rx="8"/><rect class="s-cup" x="175" y="280" width="17" height="38" rx="8"/></g></g></svg></div>
+  <iframe id="alertsFrame" title="A live vista pelo espectador" data-src="../../demo/alerts.html" scrolling="no" tabindex="-1"></iframe>
+  <button type="button" class="phone-tap" id="phoneTap" aria-label="Curtidas"></button>
+  <div class="phone-note" id="phoneNote" role="status"></div>
+</div></div><p class="phone-tip">Toque na tela para curtir</p></aside>
+</div>
+
+<section class="wrap" id="overlays">
+  <div class="head-row"><div><h2>Overlays de verdade, não imagens</h2><p class="sub">Aperte os botões: tudo funciona igual na live.</p></div>
+  <div class="styles" role="group" aria-label="Estilo do overlay"><button type="button" data-theme="" aria-pressed="true">Vidro</button><button type="button" data-theme="minimal" aria-pressed="false">Minimalista</button><button type="button" data-theme="neon" aria-pressed="false">Neon</button><button type="button" data-theme="game" aria-pressed="false">Gamer</button></div></div>
+  <div class="ov-list">
+    <div class="ov" style="--hue:#fbbf24"><div class="ov-box" data-w="800" data-h="410"><iframe title="Votação" data-src="../../demo/poll.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Votação</h3><p>Faça uma pergunta e comece com um botão, um atalho, o Stream Deck ou o celular.</p><ul><li>De 2 a 6 opções</li><li>Vota-se com número, palavra ou presente: uma rosa pode valer 10 votos</li><li>A opção vencedora pode disparar o próprio gatilho <span class="tag">PRO</span></li></ul><div class="ov-acts" id="votes"><button type="button" data-vote="0">Minecraft</button><button type="button" data-vote="1">Roblox</button><button type="button" data-vote="2">GTA</button></div></div></div>
+    <div class="ov flip" style="--hue:#ff5c9a"><div class="ov-box" data-w="600" data-h="640"><iframe title="Roleta da sorte" data-src="../../demo/wheel.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Roleta da sorte</h3><p>Gira com um presente, uma palavra no chat ou o seu botão.</p><ul><li>Cada setor tem sua cor, sua chance e seu gatilho</li><li>Dez presentes são dez giros seguidos</li></ul><div class="ov-acts"><button type="button" data-act="spin">Girar</button></div></div></div>
+    <div class="ov" style="--hue:#a78bfa"><div class="ov-box" data-w="700" data-h="220"><iframe title="Meta da live" data-src="../../demo/goal.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Meta da live</h3><p>Moedas, curtidas, seguidores, um presente escolhido ou doações. A barra cresce sozinha.</p><ul><li>Quando a meta é batida, um gatilho dispara e a meta sobe</li><li>O progresso não se perde se você reiniciar o app</li></ul><div class="ov-acts"><button type="button" data-act="coins">+500 moedas</button></div></div></div>
+    <div class="ov flip" style="--hue:#38d9f5"><div class="ov-box" data-w="600" data-h="260"><iframe title="Timer subathon" data-src="../../demo/timer.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Timer subathon <span class="tag">PRO</span></h3><p>A live continua enquanto o público adiciona tempo com presentes, inscrições, curtidas e doações.</p><ul><li>Você decide quantos segundos cada evento vale</li><li>Dá para pôr um teto e não ficar uma semana ao vivo</li></ul><div class="ov-acts"><button type="button" data-act="time">+5 minutos</button></div></div></div>
+    <div class="ov" style="--hue:#ff5c9a"><div class="ov-box" data-w="420" data-h="420"><iframe title="Barra e top de curtidas" data-src="../../demo/alerts.html?only=likes_gauge,top_likers" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Barra e top de curtidas</h3><p>A barra mostra quanto falta para sortear um presente e o top destaca os mais ativos. De 1 a 10 lugares.</p><div class="ov-acts"><button type="button" data-act="like">+20 curtidas</button></div></div></div>
+    <div class="ov flip" style="--hue:#60a5fa"><div class="ov-box" data-w="640" data-h="330"><iframe title="Chat na live" data-src="../../demo/chat.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Chat na live <span class="tag">PRO</span></h3><p>TikTok, Twitch, Kick e YouTube juntos. Você escolhe o tamanho do texto, quantas mensagens aparecem e por quanto tempo.</p><form class="ov-acts say"><input type="text" maxlength="80" placeholder="Escreva no chat" aria-label="Escreva no chat"><button type="submit">Enviar</button></form></div></div>
+  </div>
+</section>
+
+<section class="wrap split link-box">
+  <div><h2>Como colocar na live</h2><p class="sub">Copie o endereço no app e cole no LIVE Studio como “Link” ou no OBS como “Navegador”.</p><a class="more-link" href="../help/#connect">Conexão passo a passo<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <button type="button" class="url" data-copy="http://localhost:8080/alerts.html"><code>http://localhost:8080/alerts.html</code><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span role="status" data-done="Copiado">Copiar</span></button>
+</section>
+
+<a class="next wrap" href="../chat/" style="--hue:#38d9f5"><span>Avançar</span><b>Chat e voz</b><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand"><a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+        <p>© 2026 Triggera<br><a href="mailto:support@triggera.stream">support@triggera.stream</a></p></div>
+      <nav aria-label="Recursos"><h2>Recursos</h2><a href="../triggers/">Gatilhos e alertas</a><a href="../overlays/">Overlays</a><a href="../chat/">Chat e voz</a><a href="../effects/">Efeitos temporários</a><a href="../remote/">Painel e ajudantes</a></nav>
+      <nav aria-label="Aplicativo"><h2>Aplicativo</h2><a href="../try/">Demo</a><a href="../pricing/">Preços</a><a href="../help/">Ajuda</a><a href="../download/">Baixar</a></nav>
+      <nav aria-label="Documentos"><h2>Documentos</h2><a href="../../terms.html">Termos de uso</a><a href="../../privacy.html">Privacidade</a><a href="../../refund.html">Reembolsos</a></nav>
+    </div>
+    <nav class="langs" aria-label="Idioma"><a href="../../uk/overlays/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../overlays/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/overlays/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/overlays/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/overlays/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/overlays/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/overlays/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/overlays/" hreflang="pt" lang="pt" data-lang="pt" aria-current=true>Português</a><a href="../../de/overlays/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/overlays/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/overlays/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/overlays/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/overlays/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/overlays/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/overlays/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google e ElevenLabs são marcas de seus respectivos donos. O programa não é afiliado a eles nem aprovado por eles.</p>
+  </div>
+</footer>
+
+<script>window.DEMO_LANG="pt";window.DEMO_BASE=new URL("../../",location.href).href;window.DEMO_TEXT={"giftText":"{nick} enviou {gift} ×{count}","thanks":"Obrigado, {nick}!","chatText":"{nick}: {message}","likesText":"{count} curtidas! Obrigado, {nick}!","goal":"Para um microfone novo","wheel":"Roleta da sorte","poll":"O que vamos jogar agora?","timer":"A live continua por","hello":"oi","dance":"!dança","draw":"Sorteio por curtidas","followed":"Novo seguidor","newFollower":"Novo seguidor","test":"Teste","you":"Espectador","chat":["Oi! Tudo bem?","Ótima live!","🔥🔥🔥","Toca minha música favorita","1","❤️❤️","2","!dança","😂😂"],"sector0":"Dança","sector1":"Música","sector2":"Charada","sector3":"Flexões","sector4":"Piada","sector5":"Prêmio","scene":"Espaço","inApp":"Esta seção existe no programa, na demo está desligada","noFiles":"Não dá para enviar arquivos na demo","fillAll":"Preencha os campos","helper":"Júlia","silence":"Curta e eu volto"};window.UI_TEXT={"scene":"Cena: {0}","keys":"Teclas: {0}"};window.DEMO_SETUP={"calm":true,"config":{"chat_triggers":[]}};</script>
+<script defer src="../../demo/data.js?v=6d539b53"></script>
+<script defer src="../../demo/server.js?v=55214986"></script>
+<script defer src="../../app.js?v=65a3d5e8"></script>
+</body>
+</html>

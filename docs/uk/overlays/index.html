@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk" data-page="overlays" style="--hue:#60a5fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оверлеї для TikTok LIVE Studio та OBS — Triggera</title>
+<meta name="description" content="Ціль ефіру, голосування, колесо фортуни, сабатон-таймер, чат і топ за лайками. Одне посилання в OBS або LIVE Studio, усе рухається мишею.">
+<link rel="canonical" href="https://triggera.stream/uk/overlays/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/overlays/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/overlays/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/overlays/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/overlays/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/overlays/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/overlays/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/overlays/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/overlays/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/overlays/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/overlays/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/overlays/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/overlays/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/overlays/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/overlays/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/overlays/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/overlays/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Оверлеї для TikTok LIVE Studio та OBS — Triggera">
+<meta property="og:description" content="Ціль ефіру, голосування, колесо фортуни, сабатон-таймер, чат і топ за лайками. Одне посилання в OBS або LIVE Studio, усе рухається мишею.">
+<meta property="og:url" content="https://triggera.stream/uk/overlays/">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<script>
+document.documentElement.classList.add('js');
+// The first visit opens the browser's language; a choice in the menu is remembered.
+// Links to the sections of the old one-page site lead to their new pages.
+(function () {
+  var here = 'uk', page = 'overlays/', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  var moved = page ? null : {demo: 'try/', features: 'triggers/', overlays: 'overlays/', videos: 'help/#videos', pricing: 'pricing/', faq: 'help/#faq', download: 'download/'}[location.hash.slice(1)];
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var want = here;
+  if (here === 'en' && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
+    want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== here && all.indexOf(want) >= 0) location.replace('../../' + want + '/' + (moved || page + location.search + location.hash));
+  else if (moved) location.replace(moved);
+})();
+</script>
+<link rel="preload" href="../../fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=c90ecbb6">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-triggers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-overlays" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol><symbol id="i-effects" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M19 6l1.3-1.3"/></symbol><symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.3h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol><symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-scene" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19zM3 9l1.2-4.2 16-1.3L21 9M8.5 4.5 10 9M14.5 4l1.5 5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3.5-3.6 4.5 4.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.1 8 7.5 9.6 4.4-1.6 7.5-5 7.5-9.6v-6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4.5 20.5h15"/></symbol></defs></svg>
+<a class="skip" href="#main">До вмісту</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="Меню">
+      <details class="menu feat-menu"><summary>Можливості<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Тригери й алерти</b><small>Подарунок, слово чи лайк вмикає алерт, звук, сцену</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Оверлеї</b><small>Ціль, голосування, колесо й таймер поверх ефіру</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Чат і озвучення</b><small>Усі майданчики в одній стрічці, текстом і голосом</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Ефекти на час</b><small>Подарунок забирає клавішу, мишу або голос</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Пульт і помічники</b><small>Ефір під рукою: на комп&#x27;ютері й у телефоні</small></span></a></div></details>
+      <a href="../try/">Демо</a>
+      <a href="../pricing/">Ціни</a>
+      <a href="../help/">Допомога</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="Мова"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>Українська</span></summary>
+      <div class="menu-list"><a href="../../uk/overlays/" hreflang="uk" lang="uk" data-lang="uk" aria-current=true>Українська</a><a href="../../overlays/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/overlays/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/overlays/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/overlays/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/overlays/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/overlays/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/overlays/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/overlays/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/overlays/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/overlays/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/overlays/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/overlays/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/overlays/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/overlays/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="../download/">Завантажити</a>
+    <details class="menu nav-menu">
+      <summary aria-label="Меню"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Тригери й алерти</b><small>Подарунок, слово чи лайк вмикає алерт, звук, сцену</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Оверлеї</b><small>Ціль, голосування, колесо й таймер поверх ефіру</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Чат і озвучення</b><small>Усі майданчики в одній стрічці, текстом і голосом</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Ефекти на час</b><small>Подарунок забирає клавішу, мишу або голос</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Пульт і помічники</b><small>Ефір під рукою: на комп&#x27;ютері й у телефоні</small></span></a><a href="../try/">Демо</a><a href="../pricing/">Ціни</a><a href="../help/">Допомога</a><a href="../download/">Завантажити</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<nav class="rail wrap" aria-label="Можливості"><div class="rail-in"><a href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span>Тригери й алерти</span></a><a href="../overlays/" style="--hue:#60a5fa" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span>Оверлеї</span></a><a href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Чат і озвучення</span></a><a href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span>Ефекти на час</span></a><a href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span>Пульт і помічники</span></a></div></nav>
+<div class="with-phone wrap">
+  <div class="flow">
+    <header class="page-head"><h1>Усе, що глядач бачить поверх ефіру</h1><p class="lead">Алерти, ціль, голосування, колесо, таймер і чат живуть на одному прозорому шарі. В OBS або LIVE Studio ви додаєте одне посилання й більше туди не повертаєтеся.</p></header>
+    <section class="in-flow">
+      <h2>Посуньте що-небудь</h2><p class="sub">Це полотно з програми. Перетягніть елемент або змініть стиль, і телефон поруч одразу оновиться.</p>
+      <div class="app" data-part="overlays" style="--h:740px"><div class="app-bar"><i></i><i></i><i></i><span>Triggera</span><button type="button" class="app-close">Закрити</button></div><iframe class="panel" title="Демо програми Triggera" data-panel="../../demo/panel.html"></iframe><div class="app-wait">Завантажую програму…</div><button type="button" class="app-open"><span class="btn small hue">Відкрити на весь екран</span></button></div>
+    </section>
+  </div>
+  <aside class="side"><div class="phone-spot"><div class="phone" id="phone">
+  <div class="scene" aria-hidden="true"><i class="lamp a"></i><i class="lamp b"></i><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMax slice"><path class="s-chair" d="M58 480V330c0-46 34-76 77-76s77 30 77 76v150z"/><g class="s-sway"><path class="s-body" d="M36 490c4-80 40-114 99-114s95 34 99 114z"/><path class="s-neck" d="M116 330h38v44c-10 12-28 12-38 0z"/><g class="s-nod"><path class="s-head" d="M92 282c0-34 18-56 43-56s43 22 43 56-18 62-43 62-43-28-43-62z"/><path class="s-hair" d="M88 284c-6-44 18-70 47-70s53 26 47 70c-6-20-16-32-24-38-18 10-42 10-56 2-6 8-12 20-14 36z"/><path class="s-phones" d="M86 292c-4-54 18-88 49-88s53 34 49 88"/><rect class="s-cup" x="78" y="280" width="17" height="38" rx="8"/><rect class="s-cup" x="175" y="280" width="17" height="38" rx="8"/></g></g></svg></div>
+  <iframe id="alertsFrame" title="Ефір очима глядача" data-src="../../demo/alerts.html" scrolling="no" tabindex="-1"></iframe>
+  <button type="button" class="phone-tap" id="phoneTap" aria-label="Лайки"></button>
+  <div class="phone-note" id="phoneNote" role="status"></div>
+</div></div><p class="phone-tip">Натискайте на екран: це лайки</p></aside>
+</div>
+
+<section class="wrap" id="overlays">
+  <div class="head-row"><div><h2>Справжні оверлеї, не картинки</h2><p class="sub">Натискайте кнопки: усе працює так само, як на ефірі.</p></div>
+  <div class="styles" role="group" aria-label="Стиль оверлея"><button type="button" data-theme="" aria-pressed="true">Скло</button><button type="button" data-theme="minimal" aria-pressed="false">Мінімалізм</button><button type="button" data-theme="neon" aria-pressed="false">Неон</button><button type="button" data-theme="game" aria-pressed="false">Ігровий</button></div></div>
+  <div class="ov-list">
+    <div class="ov" style="--hue:#fbbf24"><div class="ov-box" data-w="800" data-h="410"><iframe title="Голосування" data-src="../../demo/poll.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Голосування</h3><p>Поставте запитання й запустіть його кнопкою, гарячою клавішею, зі Stream Deck або з телефона.</p><ul><li>Від 2 до 6 варіантів</li><li>Голосують цифрою, словом або подарунком: наприклад, троянда дає 10 голосів</li><li>Переможець може запустити свій тригер <span class="tag">PRO</span></li></ul><div class="ov-acts" id="votes"><button type="button" data-vote="0">Minecraft</button><button type="button" data-vote="1">Roblox</button><button type="button" data-vote="2">GTA</button></div></div></div>
+    <div class="ov flip" style="--hue:#ff5c9a"><div class="ov-box" data-w="600" data-h="640"><iframe title="Колесо фортуни" data-src="../../demo/wheel.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Колесо фортуни</h3><p>Крутиться від подарунка, слова в чаті або вашої кнопки.</p><ul><li>У кожного сектора свій колір, шанс і тригер</li><li>Десять подарунків дають десять прокручувань поспіль</li></ul><div class="ov-acts"><button type="button" data-act="spin">Крутити</button></div></div></div>
+    <div class="ov" style="--hue:#a78bfa"><div class="ov-box" data-w="700" data-h="220"><iframe title="Ціль ефіру" data-src="../../demo/goal.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Ціль ефіру</h3><p>Монети, лайки, підписки, обраний подарунок або донати. Смуга росте сама.</p><ul><li>Коли ціль узято, спрацьовує тригер, а планка піднімається</li><li>Прогрес не пропаде, якщо перезапустити програму</li></ul><div class="ov-acts"><button type="button" data-act="coins">+500 монет</button></div></div></div>
+    <div class="ov flip" style="--hue:#38d9f5"><div class="ov-box" data-w="600" data-h="260"><iframe title="Сабатон-таймер" data-src="../../demo/timer.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Сабатон-таймер <span class="tag">PRO</span></h3><p>Ефір триває, поки глядачі додають час подарунками, підписками, лайками й донатами.</p><ul><li>Ви вирішуєте, скільки секунд дає кожна подія</li><li>Можна задати стелю, щоб не стримити тиждень</li></ul><div class="ov-acts"><button type="button" data-act="time">+5 хвилин</button></div></div></div>
+    <div class="ov" style="--hue:#ff5c9a"><div class="ov-box" data-w="420" data-h="420"><iframe title="Шкала й топ за лайками" data-src="../../demo/alerts.html?only=likes_gauge,top_likers" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Шкала й топ за лайками</h3><p>Шкала показує, скільки лишилося до розіграшу подарунка, а топ хвалить найактивніших. Місць від 1 до 10.</p><div class="ov-acts"><button type="button" data-act="like">+20 лайків</button></div></div></div>
+    <div class="ov flip" style="--hue:#60a5fa"><div class="ov-box" data-w="640" data-h="330"><iframe title="Чат на ефірі" data-src="../../demo/chat.html" scrolling="no" tabindex="-1"></iframe></div>
+      <div class="ov-text"><h3>Чат на ефірі <span class="tag">PRO</span></h3><p>TikTok, Twitch, Kick і YouTube в одній стрічці. Розмір тексту, кількість повідомлень і час показу ви обираєте самі.</p><form class="ov-acts say"><input type="text" maxlength="80" placeholder="Напишіть у чат" aria-label="Напишіть у чат"><button type="submit">Надіслати</button></form></div></div>
+  </div>
+</section>
+
+<section class="wrap split link-box">
+  <div><h2>Як додати на ефір</h2><p class="sub">Скопіюйте адресу з програми та вставте її в LIVE Studio як «Посилання», а в OBS як «Браузер».</p><a class="more-link" href="../help/#connect">Підключення крок за кроком<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <button type="button" class="url" data-copy="http://localhost:8080/alerts.html"><code>http://localhost:8080/alerts.html</code><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span role="status" data-done="Скопійовано">Копіювати</span></button>
+</section>
+
+<a class="next wrap" href="../chat/" style="--hue:#38d9f5"><span>Далі</span><b>Чат і озвучення</b><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand"><a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+        <p>© 2026 Triggera<br><a href="mailto:support@triggera.stream">support@triggera.stream</a></p></div>
+      <nav aria-label="Можливості"><h2>Можливості</h2><a href="../triggers/">Тригери й алерти</a><a href="../overlays/">Оверлеї</a><a href="../chat/">Чат і озвучення</a><a href="../effects/">Ефекти на час</a><a href="../remote/">Пульт і помічники</a></nav>
+      <nav aria-label="Програма"><h2>Програма</h2><a href="../try/">Демо</a><a href="../pricing/">Ціни</a><a href="../help/">Допомога</a><a href="../download/">Завантажити</a></nav>
+      <nav aria-label="Документи"><h2>Документи</h2><a href="../../terms.html">Умови використання</a><a href="../../privacy.html">Конфіденційність</a><a href="../../refund.html">Повернення коштів</a></nav>
+    </div>
+    <nav class="langs" aria-label="Мова"><a href="../../uk/overlays/" hreflang="uk" lang="uk" data-lang="uk" aria-current=true>Українська</a><a href="../../overlays/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/overlays/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/overlays/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/overlays/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/overlays/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/overlays/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/overlays/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/overlays/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/overlays/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/overlays/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/overlays/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/overlays/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/overlays/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/overlays/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google та ElevenLabs є торговельними марками їхніх власників. Програма не пов&#x27;язана з ними й не схвалена ними.</p>
+  </div>
+</footer>
+
+<script>window.DEMO_LANG="uk";window.DEMO_BASE=new URL("../../",location.href).href;window.DEMO_TEXT={"giftText":"{nick} надсилає {gift} ×{count}","thanks":"Дякую, {nick}!","chatText":"{nick}: {message}","likesText":"{count} лайків! Дякую, {nick}!","goal":"На новий мікрофон","wheel":"Колесо фортуни","poll":"У що граємо далі?","timer":"Стрім триватиме ще","hello":"привіт","dance":"!танець","draw":"Розіграш за лайками","followed":"Новий підписник","newFollower":"Новий підписник","test":"Тест","you":"Глядач","chat":["Привіт! Як справи?","Чудовий стрім!","🔥🔥🔥","Увімкни улюблену пісню","1","❤️❤️","2","!танець","😂😂"],"sector0":"Танець","sector1":"Пісня","sector2":"Загадка","sector3":"Віджимання","sector4":"Жарт","sector5":"Приз","scene":"Космос","inApp":"Цей розділ є в програмі, у демо його вимкнено","noFiles":"У демо файли не завантажуються","fillAll":"Заповніть поля","helper":"Марічка","silence":"Поставте лайк, і я повернуся"};window.UI_TEXT={"scene":"Сцена: {0}","keys":"Клавіші: {0}"};window.DEMO_SETUP={"calm":true,"config":{"chat_triggers":[]}};</script>
+<script defer src="../../demo/data.js?v=6d539b53"></script>
+<script defer src="../../demo/server.js?v=55214986"></script>
+<script defer src="../../app.js?v=65a3d5e8"></script>
+</body>
+</html>

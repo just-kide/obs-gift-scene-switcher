@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it" data-page="chat" style="--hue:#38d9f5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat unificata e commenti letti ad alta voce — Triggera</title>
+<meta name="description" content="La chat di TikTok, Twitch, Kick e YouTube in un unico flusso. Voci gratuite leggono i commenti e decidi tu cosa saltare.">
+<link rel="canonical" href="https://triggera.stream/it/chat/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/chat/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/chat/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/chat/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/chat/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/chat/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/chat/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/chat/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/chat/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/chat/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/chat/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/chat/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/chat/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/chat/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/chat/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/chat/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/chat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Chat unificata e commenti letti ad alta voce — Triggera">
+<meta property="og:description" content="La chat di TikTok, Twitch, Kick e YouTube in un unico flusso. Voci gratuite leggono i commenti e decidi tu cosa saltare.">
+<meta property="og:url" content="https://triggera.stream/it/chat/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<script>
+document.documentElement.classList.add('js');
+// The first visit opens the browser's language; a choice in the menu is remembered.
+// Links to the sections of the old one-page site lead to their new pages.
+(function () {
+  var here = 'it', page = 'chat/', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  var moved = page ? null : {demo: 'try/', features: 'triggers/', overlays: 'overlays/', videos: 'help/#videos', pricing: 'pricing/', faq: 'help/#faq', download: 'download/'}[location.hash.slice(1)];
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var want = here;
+  if (here === 'en' && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
+    want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== here && all.indexOf(want) >= 0) location.replace('../../' + want + '/' + (moved || page + location.search + location.hash));
+  else if (moved) location.replace(moved);
+})();
+</script>
+<link rel="preload" href="../../fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=c90ecbb6">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-triggers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-overlays" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol><symbol id="i-effects" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M19 6l1.3-1.3"/></symbol><symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.3h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol><symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-scene" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19zM3 9l1.2-4.2 16-1.3L21 9M8.5 4.5 10 9M14.5 4l1.5 5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3.5-3.6 4.5 4.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.1 8 7.5 9.6 4.4-1.6 7.5-5 7.5-9.6v-6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4.5 20.5h15"/></symbol></defs></svg>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="Menu">
+      <details class="menu feat-menu"><summary>Funzioni<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Trigger e alert</b><small>Un regalo, una parola o un like attiva un alert, un suono, una scena</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Overlay</b><small>Obiettivo, sondaggio, ruota e timer sopra la live</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Chat e voce</b><small>Tutte le piattaforme insieme, da leggere e da ascoltare</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Effetti a tempo</b><small>Un regalo ti toglie un tasto, il mouse o la voce</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Regia e aiutanti</b><small>La live a portata di mano, su PC e telefono</small></span></a></div></details>
+      <a href="../try/">Demo</a>
+      <a href="../pricing/">Prezzi</a>
+      <a href="../help/">Aiuto</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="Lingua"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>Italiano</span></summary>
+      <div class="menu-list"><a href="../../uk/chat/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../chat/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/chat/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/chat/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/chat/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/chat/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/chat/" hreflang="it" lang="it" data-lang="it" aria-current=true>Italiano</a><a href="../../pt/chat/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/chat/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/chat/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/chat/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/chat/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/chat/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/chat/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/chat/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="../download/">Scarica</a>
+    <details class="menu nav-menu">
+      <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Trigger e alert</b><small>Un regalo, una parola o un like attiva un alert, un suono, una scena</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Overlay</b><small>Obiettivo, sondaggio, ruota e timer sopra la live</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Chat e voce</b><small>Tutte le piattaforme insieme, da leggere e da ascoltare</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Effetti a tempo</b><small>Un regalo ti toglie un tasto, il mouse o la voce</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Regia e aiutanti</b><small>La live a portata di mano, su PC e telefono</small></span></a><a href="../try/">Demo</a><a href="../pricing/">Prezzi</a><a href="../help/">Aiuto</a><a href="../download/">Scarica</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<nav class="rail wrap" aria-label="Funzioni"><div class="rail-in"><a href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span>Trigger e alert</span></a><a href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span>Overlay</span></a><a href="../chat/" style="--hue:#38d9f5" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Chat e voce</span></a><a href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span>Effetti a tempo</span></a><a href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span>Regia e aiutanti</span></a></div></nav>
+<div class="with-phone wrap">
+  <div class="flow">
+    <header class="page-head"><h1>Una chat al posto di quattro schede</h1><p class="lead">I messaggi di TikTok, Twitch, Kick e YouTube arrivano in un unico flusso. Puoi leggerlo, ascoltarlo e mostrarlo.</p></header>
+    <section class="in-flow">
+      <h2>Scrivi come uno spettatore</h2><p class="sub">Scegli la piattaforma e invia un messaggio: appare nell&#x27;app e in diretta.</p>
+      <form class="composer say" id="composer">
+        <div class="chips" role="radiogroup" aria-label="Scrivi come uno spettatore"><label style="--c:#ff2b55"><input type="radio" name="pf" value="tiktok" checked><span>TikTok</span></label><label style="--c:#9146ff"><input type="radio" name="pf" value="twitch"><span>Twitch</span></label><label style="--c:#53fc18"><input type="radio" name="pf" value="kick"><span>Kick</span></label><label style="--c:#ff0033"><input type="radio" name="pf" value="youtube"><span>YouTube</span></label></div>
+        <div class="composer-row"><input type="text" maxlength="80" placeholder="Scrivi in chat" aria-label="Scrivi in chat"><button type="submit" class="btn hue">Invia</button></div>
+      </form>
+      <div class="app" data-part="chat" style="--h:520px"><div class="app-bar"><i></i><i></i><i></i><span>Triggera</span><button type="button" class="app-close">Chiudi</button></div><iframe class="panel" title="Demo del programma Triggera" data-panel="../../demo/panel.html"></iframe><div class="app-wait">Carico il programma…</div><button type="button" class="app-open"><span class="btn small hue">Apri a schermo intero</span></button></div>
+    </section>
+  </div>
+  <aside class="side"><div class="phone-spot"><div class="phone" id="phone">
+  <div class="scene" aria-hidden="true"><i class="lamp a"></i><i class="lamp b"></i><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMax slice"><path class="s-chair" d="M58 480V330c0-46 34-76 77-76s77 30 77 76v150z"/><g class="s-sway"><path class="s-body" d="M36 490c4-80 40-114 99-114s95 34 99 114z"/><path class="s-neck" d="M116 330h38v44c-10 12-28 12-38 0z"/><g class="s-nod"><path class="s-head" d="M92 282c0-34 18-56 43-56s43 22 43 56-18 62-43 62-43-28-43-62z"/><path class="s-hair" d="M88 284c-6-44 18-70 47-70s53 26 47 70c-6-20-16-32-24-38-18 10-42 10-56 2-6 8-12 20-14 36z"/><path class="s-phones" d="M86 292c-4-54 18-88 49-88s53 34 49 88"/><rect class="s-cup" x="78" y="280" width="17" height="38" rx="8"/><rect class="s-cup" x="175" y="280" width="17" height="38" rx="8"/></g></g></svg></div>
+  <iframe id="alertsFrame" title="La diretta vista dagli spettatori" data-src="../../demo/alerts.html" scrolling="no" tabindex="-1"></iframe>
+  <button type="button" class="phone-tap" id="phoneTap" aria-label="Like"></button>
+  <div class="phone-note" id="phoneNote" role="status"></div>
+</div></div><p class="phone-tip">Tocca lo schermo per mettere like</p></aside>
+</div>
+<section class="wrap"><dl class="facts"><div><dt>I regali si notano subito</dt><dd>Regali, abbonamenti, raid e donazioni sono evidenziati. Una combo non intasa la chat: cresce una sola riga.</dd></div><div><dt>La chat dentro OBS</dt><dd>Puoi agganciare la chat alla finestra di OBS e non passare più da un programma all&#x27;altro.</dd></div><div><dt>I comandi restano fuori campo</dt><dd>I messaggi che iniziano con «!» non vengono letti e, di norma, non appaiono in diretta.</dd></div></dl></section>
+
+<section class="tint"><div class="wrap split tts" id="tts" data-says="{0} scrive: {1}">
+  <div><h2>Commenti ad alta voce</h2><p class="sub">Ecco cosa hanno scritto gli spettatori. Cambia le regole e guarda cosa leggerà l&#x27;app e cosa salterà. Premi un messaggio per ascoltarlo.</p>
+    <div class="rules">
+      <label><button type="button" class="tg flat" role="switch" aria-checked="true" data-rule="nick" aria-label="Leggi il nome"><i></i></button>Leggi il nome</label>
+      <label><button type="button" class="tg flat" role="switch" aria-checked="true" data-rule="links" aria-label="Salta i link"><i></i></button>Salta i link</label>
+      <label><button type="button" class="tg flat" role="switch" aria-checked="true" data-rule="stop" aria-label="Parola vietata: «promo»"><i></i></button>Parola vietata: «promo»</label>
+      <label><button type="button" class="tg flat" role="switch" aria-checked="false" data-rule="subs" aria-label="Solo follower"><i></i></button>Solo follower</label>
+    </div>
+    <p class="fine">Quella che senti è la voce del tuo browser. Le voci dell&#x27;app sono altre e molto più vive.</p></div>
+  <ul class="tts-list" data-play="Ascolta">
+    <li data-nick="Dasha" data-sub="1"><button type="button"><span class="who">Dasha</span><span class="msg">Ciao! Come va?</span><span class="verdict"></span></button></li>
+    <li data-nick="max_007" data-why="stop" data-skip="Saltato: parola vietata"><button type="button"><span class="who">max_007</span><span class="msg">Venite da me, super promo</span><span class="verdict"></span></button></li>
+    <li data-nick="Tim" data-sub="1" data-why="links" data-skip="Saltato: un link"><button type="button"><span class="who">Tim</span><span class="msg">guarda www.example.com</span><span class="verdict"></span></button></li>
+    <li data-nick="ivan_pro" data-sub="1" data-why="cmd" data-skip="Saltato: un comando"><button type="button"><span class="who">ivan_pro</span><span class="msg">!ballo</span><span class="verdict"></span></button></li>
+    <li data-nick="lena.live" data-nosub="Saltato: non ti segue"><button type="button"><span class="who">lena.live</span><span class="msg">Dai, un&#x27;altra partita</span><span class="verdict"></span></button></li>
+  </ul>
+</div></section>
+
+<section class="wrap"><h2>Tre fonti di voci</h2>
+  <div class="voices"><div><h3>Voci Microsoft</h3><p>Gratis, senza chiave e senza registrazione. Serve solo internet.</p></div><div><h3>Google Cloud <span class="tag">PRO</span></h3><p>Più naturali. Serve una tua chiave e Google offre una quota mensile gratuita.</p></div><div><h3>ElevenLabs <span class="tag">PRO</span></h3><p>Le più vive, con qualsiasi voce della loro libreria. Paghi secondo il tuo piano ElevenLabs.</p></div></div>
+  <dl class="facts"><div><dt>Sta al passo con la chat</dt><dd>Quando i messaggi sono troppi, quelli più vecchi in coda vengono saltati. Le donazioni si leggono sempre.</dd></div><div><dt>Nessuno monopolizza la voce</dt><dd>Una pausa per autore evita che uno spettatore occupi tutta la live.</dd></div><div><dt>Si capisce da dove scrivono</dt><dd>L&#x27;app può dire la piattaforma: «Alex da Twitch scrive».</dd></div></dl>
+</section>
+
+<a class="next wrap" href="../effects/" style="--hue:#fbbf24"><span>Avanti</span><b>Effetti a tempo</b><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand"><a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+        <p>© 2026 Triggera<br><a href="mailto:support@triggera.stream">support@triggera.stream</a></p></div>
+      <nav aria-label="Funzioni"><h2>Funzioni</h2><a href="../triggers/">Trigger e alert</a><a href="../overlays/">Overlay</a><a href="../chat/">Chat e voce</a><a href="../effects/">Effetti a tempo</a><a href="../remote/">Regia e aiutanti</a></nav>
+      <nav aria-label="App"><h2>App</h2><a href="../try/">Demo</a><a href="../pricing/">Prezzi</a><a href="../help/">Aiuto</a><a href="../download/">Scarica</a></nav>
+      <nav aria-label="Documenti"><h2>Documenti</h2><a href="../../terms.html">Termini di utilizzo</a><a href="../../privacy.html">Privacy</a><a href="../../refund.html">Rimborsi</a></nav>
+    </div>
+    <nav class="langs" aria-label="Lingua"><a href="../../uk/chat/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../chat/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/chat/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/chat/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/chat/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/chat/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/chat/" hreflang="it" lang="it" data-lang="it" aria-current=true>Italiano</a><a href="../../pt/chat/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/chat/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/chat/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/chat/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/chat/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/chat/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/chat/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/chat/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google ed ElevenLabs sono marchi dei rispettivi proprietari. Il programma non è affiliato a loro né approvato da loro.</p>
+  </div>
+</footer>
+
+<script>window.DEMO_LANG="it";window.DEMO_BASE=new URL("../../",location.href).href;window.DEMO_TEXT={"giftText":"{nick} invia {gift} ×{count}","thanks":"Grazie, {nick}!","chatText":"{nick}: {message}","likesText":"{count} like! Grazie, {nick}!","goal":"Per un microfono nuovo","wheel":"Ruota della fortuna","poll":"A cosa giochiamo dopo?","timer":"La diretta continua per","hello":"ciao","dance":"!ballo","draw":"Estrazione a like","followed":"Nuovo follower","newFollower":"Nuovo follower","test":"Test","you":"Spettatore","chat":["Ciao! Come va?","Bella diretta!","🔥🔥🔥","Metti la mia canzone preferita","1","❤️❤️","2","!ballo","😂😂"],"sector0":"Ballo","sector1":"Canzone","sector2":"Indovinello","sector3":"Flessioni","sector4":"Barzelletta","sector5":"Premio","scene":"Spazio","inApp":"Questa sezione c'è nel programma, nella demo è disattivata","noFiles":"Nella demo non si possono caricare file","fillAll":"Compila i campi","helper":"Giulia","silence":"Metti un like e torno"};window.UI_TEXT={"scene":"Scena: {0}","keys":"Tasti: {0}"};window.DEMO_SETUP={"calm":true,"config":{"overlay_widgets":{"chat":{"enabled":true,"x":50,"y":60,"width":92}},"chat_triggers":[],"chat_overlay":{"max_messages":7,"font_size":26}}};</script>
+<script defer src="../../demo/data.js?v=6d539b53"></script>
+<script defer src="../../demo/server.js?v=55214986"></script>
+<script defer src="../../app.js?v=65a3d5e8"></script>
+</body>
+</html>

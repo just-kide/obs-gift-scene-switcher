@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es" data-page="help" style="--hue:#60a5fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo conectar LIVE Studio y OBS — Triggera</title>
+<meta name="description" content="Vídeos cortos, conexión paso a paso de TikTok LIVE Studio, OBS, Twitch, Kick y YouTube, y respuestas a las preguntas frecuentes.">
+<link rel="canonical" href="https://triggera.stream/es/help/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/help/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/help/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/help/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/help/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/help/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/help/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/help/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/help/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/help/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/help/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/help/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/help/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/help/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/help/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/help/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Cómo conectar LIVE Studio y OBS — Triggera">
+<meta property="og:description" content="Vídeos cortos, conexión paso a paso de TikTok LIVE Studio, OBS, Twitch, Kick y YouTube, y respuestas a las preguntas frecuentes.">
+<meta property="og:url" content="https://triggera.stream/es/help/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<script>
+document.documentElement.classList.add('js');
+// The first visit opens the browser's language; a choice in the menu is remembered.
+// Links to the sections of the old one-page site lead to their new pages.
+(function () {
+  var here = 'es', page = 'help/', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  var moved = page ? null : {demo: 'try/', features: 'triggers/', overlays: 'overlays/', videos: 'help/#videos', pricing: 'pricing/', faq: 'help/#faq', download: 'download/'}[location.hash.slice(1)];
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var want = here;
+  if (here === 'en' && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
+    want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== here && all.indexOf(want) >= 0) location.replace('../../' + want + '/' + (moved || page + location.search + location.hash));
+  else if (moved) location.replace(moved);
+})();
+</script>
+<link rel="preload" href="../../fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=c90ecbb6">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-triggers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-overlays" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol><symbol id="i-effects" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M19 6l1.3-1.3"/></symbol><symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.3h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol><symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-scene" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19zM3 9l1.2-4.2 16-1.3L21 9M8.5 4.5 10 9M14.5 4l1.5 5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3.5-3.6 4.5 4.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.1 8 7.5 9.6 4.4-1.6 7.5-5 7.5-9.6v-6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4.5 20.5h15"/></symbol></defs></svg>
+<a class="skip" href="#main">Ir al contenido</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="Menú">
+      <details class="menu feat-menu"><summary>Funciones<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Disparadores y alertas</b><small>Un regalo, una palabra o un like lanza una alerta, un sonido o una escena</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Overlays</b><small>Meta, votación, ruleta y temporizador sobre tu directo</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Chat y voz</b><small>Todas las plataformas juntas, en texto y en voz</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Efectos temporales</b><small>Un regalo te quita una tecla, el ratón o la voz</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Panel y ayudantes</b><small>El directo a mano, en el PC y en el móvil</small></span></a></div></details>
+      <a href="../try/">Demo</a>
+      <a href="../pricing/">Precios</a>
+      <a href="../help/" aria-current="page">Ayuda</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="Idioma"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>Español</span></summary>
+      <div class="menu-list"><a href="../../uk/help/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../help/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/help/" hreflang="es" lang="es" data-lang="es" aria-current=true>Español</a><a href="../../ru/help/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/help/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/help/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/help/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/help/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/help/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/help/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/help/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/help/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/help/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/help/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/help/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="../download/">Descargar</a>
+    <details class="menu nav-menu">
+      <summary aria-label="Menú"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Disparadores y alertas</b><small>Un regalo, una palabra o un like lanza una alerta, un sonido o una escena</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Overlays</b><small>Meta, votación, ruleta y temporizador sobre tu directo</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Chat y voz</b><small>Todas las plataformas juntas, en texto y en voz</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Efectos temporales</b><small>Un regalo te quita una tecla, el ratón o la voz</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Panel y ayudantes</b><small>El directo a mano, en el PC y en el móvil</small></span></a><a href="../try/">Demo</a><a href="../pricing/">Precios</a><a href="../help/" aria-current="page">Ayuda</a><a href="../download/">Descargar</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<header class="page-head wrap"><h1>Ayuda</h1><p class="lead">Vídeos cortos, conexión paso a paso y respuestas. Si no te sirve, escríbenos: <a href="mailto:support@triggera.stream">support@triggera.stream</a></p></header>
+<section class="wrap" id="videos"><h2>Mira cómo configurarlo todo</h2><p class="sub">Cuatro vídeos de más o menos un minuto: del primer inicio a un directo con alertas, overlays y votaciones. En inglés, con subtítulos.</p>
+  <div class="vids"><div class="vid-stage" id="vidStage"><video id="video" controls playsinline preload="none" width="1920" height="1080" poster="../../video/en-1.webp?v=2ebeaded" src="../../video/en-1.mp4?v=6702bd7b"></video><button type="button" class="vid-play" id="vidPlay"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Ver</button></div>
+    <ol class="vid-list" id="vidList"><li><a href="../../video/en-1.mp4?v=6702bd7b" data-poster="../../video/en-1.webp?v=2ebeaded" aria-current="true"><i aria-hidden="true"></i><span><b>Primer inicio</b>Añade el overlay a tu directo y mira tu primera alerta.</span><time>1:14</time></a></li><li><a href="../../video/en-2.mp4?v=00a88b0b" data-poster="../../video/en-2.webp?v=2e870e6c"><i aria-hidden="true"></i><span><b>Disparadores de regalos</b>Elige un regalo y decide qué pasa cuando alguien lo envía.</span><time>0:59</time></a></li><li><a href="../../video/en-3.mp4?v=16f24986" data-poster="../../video/en-3.webp?v=4c42b2d3"><i aria-hidden="true"></i><span><b>Overlays para el directo</b>Coloca con el ratón la meta del directo, el chat y el top de likes.</span><time>0:52</time></a></li><li><a href="../../video/en-4.mp4?v=6c2ffb03" data-poster="../../video/en-4.webp?v=d17cd98d"><i aria-hidden="true"></i><span><b>Voz del chat y widgets</b>Activa la lectura de comentarios, una votación, el temporizador subathon y la ruleta de la suerte.</span><time>0:59</time></a></li></ol></div>
+</section>
+<section class="wrap" id="connect"><h2>Conexión paso a paso</h2>
+  <div class="guides" id="guides">
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-g="live">LIVE Studio</button><button type="button" role="tab" data-g="obs">OBS</button><button type="button" role="tab" data-g="plat">Otras plataformas</button><button type="button" role="tab" data-g="phone">Mando desde el móvil</button></div>
+    <div class="guide" data-g="live"><ol class="walk"><li>En la app, abre «Overlays» y pulsa «Copiar».</li><li>En LIVE Studio, pulsa «Añadir fuente» y elige «Enlace».</li><li>Pega la dirección, activa el sonido de la fuente y mantenla siempre activa.</li><li>Estira la capa a toda la pantalla y pulsa «Prueba» en cualquier disparador.</li></ol><button type="button" class="url" data-copy="http://localhost:8080/alerts.html"><code>http://localhost:8080/alerts.html</code><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span role="status" data-done="Copiado">Copiar</span></button><p class="fine">Abre Triggera antes que LIVE Studio. Si ha sido al revés, recarga la fuente en LIVE Studio.</p></div>
+    <div class="guide" data-g="obs"><ol class="walk"><li>En la app, abre «Overlays» y pulsa «Copiar».</li><li>En OBS, añade una fuente «Navegador» y pega la dirección.</li><li>Pon el mismo tamaño que tu lienzo, por ejemplo 1080 por 1920.</li><li>Para que los disparadores cambien de escena, activa el servidor WebSocket en OBS y añade la conexión en «Ajustes».</li></ol><button type="button" class="url" data-copy="http://localhost:8080/alerts.html"><code>http://localhost:8080/alerts.html</code><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span role="status" data-done="Copiado">Copiar</span></button><p class="fine">Las alertas y los overlays funcionan sin WebSocket: solo hace falta para escenas y fuentes.</p></div>
+    <div class="guide" data-g="plat"><ol class="walk"><li>Abre «Ajustes» y busca la tarjeta de Twitch, Kick o YouTube.</li><li>Escribe el nombre del canal y pulsa «Conectar». No hace falta contraseña.</li><li>Para los nuevos seguidores y las recompensas por puntos de Twitch, inicia sesión en la página oficial de Twitch. Tienes una pista junto al campo.</li><li>Para las donaciones, pega tu clave de Donatello o Donatik.</li></ol><p class="fine">Twitch, Kick, YouTube y las donaciones forman parte de PRO.</p></div>
+    <div class="guide" data-g="phone"><ol class="walk"><li>En «Ajustes», abre la tarjeta «Mando desde el móvil».</li><li>Escanea el código QR con un móvil en la misma red Wi-Fi.</li><li>Crea un enlace aparte para tu ayudante y marca lo que puede hacer.</li></ol></div>
+  </div>
+</section>
+<section class="wrap" id="faq"><h2>Preguntas</h2><div class="faq">
+  <details><summary>¿Hace falta la contraseña de TikTok?</summary><p>No. El programa solo necesita tu nombre público para recibir los eventos del directo. Iniciar sesión en Twitch es opcional y se hace en la página oficial de Twitch.</p></details><details><summary>¿Necesito OBS?</summary><p>No. Para TikTok LIVE Studio basta con un enlace al overlay. OBS solo hace falta si quieres cambiar escenas y fuentes.</p></details><details><summary>Windows o el antivirus avisan sobre el instalador. ¿Por qué?</summary><p>El instalador aún no está firmado con un certificado y el programa es nuevo, por eso SmartScreen y algunos antivirus son cautos. En la ventana de SmartScreen pulsa «Más información» y «Ejecutar de todas formas». Descarga el programa solo desde este sitio.</p></details><details><summary>¿Hay versión para Mac o para móvil?</summary><p>No, la app funciona en Windows 10 y 11. Desde el móvil puedes manejar el directo con el mando.</p></details><details><summary>¿Puedo emitir desde un segundo ordenador?</summary><p>Sí. El overlay se abre con la dirección del PC de juego desde cualquier dispositivo de tu red, y el panel queda cerrado para los demás.</p></details><details><summary>¿Dónde se guardan mis ajustes?</summary><p>Solo en tu ordenador. Puedes guardarlos en un archivo y llevarlos a otro.</p></details><details><summary>¿Cómo recibo PRO después de pagar?</summary><p>La clave llega por correo justo después del pago. Pégala en el programa: «Ajustes» y luego «Suscripción PRO».</p></details><details><summary>¿En cuántos ordenadores funciona PRO?</summary><p>En 2 a la vez. Para pasar PRO a otro ordenador, pulsa «Desactivar en este PC» en el programa.</p></details><details><summary>¿Cómo cancelo la suscripción?</summary><p>Cuando quieras, desde el enlace al portal del cliente que hay en el recibo, o escríbenos. PRO funciona hasta el final del periodo pagado y no habrá más cobros.</p></details><details><summary>¿Qué pasa cuando termina PRO?</summary><p>El programa sigue funcionando como versión gratuita. Los ajustes PRO se conservan y vuelven a funcionar al renovar. PRO nunca se apaga en mitad de un directo.</p></details><details><summary>¿Es un producto oficial de TikTok u OBS?</summary><p>No, es un programa independiente que funciona con estos servicios. Si una plataforma cambia algo, una función puede fallar hasta que actualicemos el programa.</p></details>
+</div></section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand"><a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+        <p>© 2026 Triggera<br><a href="mailto:support@triggera.stream">support@triggera.stream</a></p></div>
+      <nav aria-label="Funciones"><h2>Funciones</h2><a href="../triggers/">Disparadores y alertas</a><a href="../overlays/">Overlays</a><a href="../chat/">Chat y voz</a><a href="../effects/">Efectos temporales</a><a href="../remote/">Panel y ayudantes</a></nav>
+      <nav aria-label="Aplicación"><h2>Aplicación</h2><a href="../try/">Demo</a><a href="../pricing/">Precios</a><a href="../help/">Ayuda</a><a href="../download/">Descargar</a></nav>
+      <nav aria-label="Documentos"><h2>Documentos</h2><a href="../../terms.html">Términos de uso</a><a href="../../privacy.html">Privacidad</a><a href="../../refund.html">Reembolsos</a></nav>
+    </div>
+    <nav class="langs" aria-label="Idioma"><a href="../../uk/help/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../help/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/help/" hreflang="es" lang="es" data-lang="es" aria-current=true>Español</a><a href="../../ru/help/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/help/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/help/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/help/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/help/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/help/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/help/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/help/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/help/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/help/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/help/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/help/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google y ElevenLabs son marcas de sus respectivos propietarios. Este programa no está afiliado a ellos ni cuenta con su aprobación.</p>
+  </div>
+</footer>
+
+<script defer src="../../app.js?v=65a3d5e8"></script>
+</body>
+</html>

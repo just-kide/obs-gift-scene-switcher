@@ -16,7 +16,9 @@
   var DATA = window.DEMO_DATA, TX = window.DEMO_TEXT, LANG = window.DEMO_LANG, BASE = window.DEMO_BASE;
   var clone = function (x) { return JSON.parse(JSON.stringify(x)); };
   // "§name" in the prepared settings = a text in the page's language.
-  var cfg = JSON.parse(JSON.stringify(DATA.config), function (k, v) { return typeof v === 'string' && v.charAt(0) === '§' ? TX[v.slice(1)] : v; });
+  // A page may ask for its own starting settings (window.DEMO_SETUP).
+  var SETUP = window.DEMO_SETUP || {};
+  var cfg = JSON.parse(JSON.stringify(Object.assign({}, DATA.config, SETUP.config || {})), function (k, v) { return typeof v === 'string' && v.charAt(0) === '§' ? TX[v.slice(1)] : v; });
   var gifts = clone(DATA.gifts), rev = 1, streams = [], windows = [], hooks = {};
   var live = true, active = false, ttsOn = false, likes = 184, ids = 0;
   var hook = function (name, value) { (hooks[name] || []).forEach(function (fn) { fn(value); }); };
@@ -47,16 +49,28 @@
     if (kind === 'goals') return [goalState()];
     if (kind === 'timer') return [timerState()];
     if (kind === 'wheel') return [wheelState()];
-    return [{type: 'hello', version: DATA.version}, {type: 'widgets', widgets: cfg.overlay_widgets}];
+    return [{type: 'hello', version: DATA.version}, {type: 'effects', items: effectList()}, {type: 'widgets', widgets: cfg.overlay_widgets}];
+  }
+  // «alerts.html?only=top_likers,likes_gauge»: a frame with these widgets alone, large and in the middle.
+  function alone(only, text) {
+    var m = JSON.parse(text);
+    if (m.type === 'alert' || m.type === 'effects' || m.type === 'preview') return null;
+    if (m.type === 'widgets') {
+      var names = only.split(','), out = {theme: m.widgets.theme};
+      names.forEach(function (n, i) { out[n] = Object.assign({}, m.widgets[n], {enabled: true, x: 50, y: 100 * (i + 0.5) / names.length, width: n === 'top_likers' ? 62 : 84}); });
+      m.widgets = out;
+    }
+    return JSON.stringify(m);
   }
   function makeEventSource(win) {
     return function DemoEventSource(url) {
-      var self = this, u = String(url), bus = u.indexOf('/api/overlay/bus') === 0;
+      var self = this, u = String(url), bus = u.indexOf('/api/overlay/bus') === 0, only = new URLSearchParams(win.location.search).get('only');
       this.url = u; this.readyState = 0; this.onmessage = this.onopen = this.onerror = null; this.kinds = {};
       if (bus) new URLSearchParams(u.split('?')[1]).getAll('s').forEach(function (s, i) { self.kinds[kindOf(s)] = i; });
       else this.kinds[kindOf(u)] = 0;
       this.push = function (kind, text) {
         if (self.readyState !== 1 || !self.onmessage) return;
+        if (only && kind === 'overlay') { text = alone(only, text); if (!text) return; }
         self.onmessage({data: bus ? '{"u":' + self.kinds[kind] + ',"m":' + text + '}' : text});
       };
       this.close = function () { self.readyState = 2; streams = streams.filter(function (s) { return s !== self; }); };
@@ -108,21 +122,32 @@
   function alertOf(t, ctx) { var b = off(t, 'alert') ? [] : blocksOf(t.overlay, ctx); return b.length ? {blocks: b, duration: +(t.overlay || {}).duration || 5} : null; }
   function sceneOf(t) { return (t.type === 'obs_scene' || t.type === 'obs_source') && !off(t, 'obs') ? t.type === 'obs_source' ? t.source || t.scene : t.scene : ''; }
   function keysOf(t) { return off(t, 'keys') ? '' : t.keys || ''; }
+  // «Эффект на время»: only the countdown, nothing happens to the visitor's own keys and mouse.
+  var effects = {}, voice = {on: false, mode: 'link', input: '', output: ''};
+  function effectOf(t) { var e = t.effect || {}; return e.kind && !off(t, 'effect') && (e.kind !== 'key' || e.key) ? e : null; }
+  function effectList() { return Object.keys(effects).map(function (k) { var e = effects[k]; return Object.assign({}, e, {left: Math.max(0, e.until - now())}); }).filter(function (e) { return e.left > 0; }); }
+  function startEffect(e, short) {
+    var id = e.kind === 'key' ? 'key:' + e.key : e.kind.split('_')[0], old = effects[id], from = old && old.kind === e.kind && old.until > now() ? old.until : now(), sec = short ? Math.min(10, e.seconds) : e.seconds;
+    effects[id] = {id: id, kind: e.kind, key: e.key, label: e.label || '', until: from + sec, total: from + sec - now()};
+    send('overlay', {type: 'effects', items: effectList()});
+    hook('effect', {kind: e.kind, key: e.key, seconds: effects[id].total});
+  }
   function brief(j) {
     var actions = [];
     if (alertOf(j.t, j.ctx)) actions.push('alert');
     if (j.t.sound_file && !off(j.t, 'sound')) actions.push('sound');
+    if (effectOf(j.t)) actions.push('effect');
     if (keysOf(j.t)) actions.push('keys');
     if (sceneOf(j.t)) actions.push('obs');
     return {id: j.id, title: j.title, nick: j.ctx.nick || '', count: j.ctx.gift ? j.ctx.count : null, image: j.ctx.gift_image || '', actions: actions};
   }
   function guard() { return Math.max(0, Math.round(guardUntil - now())); }
   function desk() {
-    return {queue: {running: cur ? [brief(cur)] : [], waiting: waiting.slice(0, 50).map(brief), total: waiting.length, max: 200, paused: paused}, guard: guard(),
+    return {queue: {running: cur ? [brief(cur)] : [], waiting: waiting.slice(0, 50).map(brief), total: waiting.length, max: 200, paused: paused}, guard: guard(), effects: effectList(), voice: {on: false},
       obs: (cfg.obs_targets || []).map(function (o) { return {id: o.id, name: o.name, connected: true}; })};
   }
   function run(t, title, ctx, first) {
-    var job = {id: ++ids, t: t, title: title, ctx: ctx};
+    var job = {id: ++ids, t: t, title: title, ctx: ctx, short: !!first};
     if (first || t.priority) waiting.unshift(job); else if (waiting.length < 200) waiting.push(job);
     pump(); return job;
   }
@@ -133,6 +158,8 @@
     var j = cur = waiting.splice(i, 1)[0], alert = alertOf(j.t, j.ctx), scene = sceneOf(j.t), keys = keysOf(j.t);
     j.show = alert ? alert.duration + 0.5 : 0; j.wait = Math.max(j.show, scene ? +j.t.duration_seconds || 5 : 0, 0.4);
     if (alert) send('overlay', Object.assign({type: 'alert', id: 'a' + j.id}, alert));
+    hook('run', {title: j.title, nick: j.ctx.nick, actions: brief(j).actions, short: j.short});
+    if (effectOf(j.t)) startEffect(effectOf(j.t), j.short);
     if (scene) hook('scene', scene);
     if (keys) hook('keys', keys);
     j.scene = scene; arm(j);
@@ -219,7 +246,7 @@
     clearTimeout(pollTimer);
     poll = {phase: 'open', p: clone(p), votes: p.options.map(function (_, i) { return seed ? seed[i] || 0 : 0; }), ends: p.duration_seconds ? now() + p.duration_seconds : 0, winners: []};
     if (poll.ends) pollTimer = setTimeout(stopPoll, p.duration_seconds * 1000);
-    send('poll', pollState());
+    send('poll', pollState()); if (!seed) hook('poll', p.id);
   }
   function vote(i) { if (poll.phase !== 'open') return; poll.votes[i]++; send('poll', pollState()); }
   function stopPoll() {
@@ -284,31 +311,99 @@
   function test(kind, index) {
     var section = {gift: 'triggers', chat: 'chat_triggers', like: 'like_triggers', platform: 'platform_triggers', follow: 'follow_trigger', share: 'share_trigger', guard: 'master_gift', idle: 'inactivity_timer', random: 'random_gift_trigger'}[kind];
     var t = Array.isArray(cfg[section]) ? cfg[section][index] : cfg[section]; if (!t) return null;
-    if (kind === 'random') t = {type: t.extra_type, scene: t.extra_scene, source: t.extra_source, keys: t.extra_keys, overlay: t.extra_overlay, sound_file: t.extra_sound_file, off_actions: t.extra_off_actions, duration_seconds: t.extra_duration_seconds};
+    if (kind === 'random') t = {type: t.extra_type, scene: t.extra_scene, source: t.extra_source, keys: t.extra_keys, overlay: t.extra_overlay, effect: t.extra_effect, sound_file: t.extra_sound_file, off_actions: t.extra_off_actions, duration_seconds: t.extra_duration_seconds};
     var ctx = sample(t.gift); if (kind !== 'gift' && kind !== 'guard') { delete ctx.gift; delete ctx.gift_image; } if (kind === 'like') ctx.count = t.likes;
     var acts = brief({t: t, ctx: ctx, id: 0, title: ''}).actions;
     if (acts.length) { quiet = now() + 14; if (cur) skip(); cur = null; run(t, t.display_name || (t.gift && t.gift !== '*' ? t.gift : TX.test), ctx, true); }
     return {actions: acts, overlay: 1, title: t.display_name || t.gift || ''};
+  }
+  // --- The phone remote: ?k=mod is a moderator, ?k=super may create new things ----------
+  var made = [];
+  var SECTION = {gift: 'triggers', chat: 'chat_triggers', like: 'like_triggers', poll: 'polls', wheel: 'wheels', goal: 'goals'};
+  var fail = function (text) { return {status: 400, body: {detail: text}}; };
+  function remoteState(k) {
+    var s = status(), out = {name: TX.helper, owner: false, perms: SETUP.perms || ['polls', 'wheel', 'timer', 'goals', 'triggers', 'tts'], version: DATA.version,
+      polls: (cfg.polls || []).map(function (p) { return {id: p.id, question: p.question}; }), poll: s.poll,
+      wheels: (cfg.wheels || []).map(function (w) { return {id: w.id, title: w.title}; }), wheel: s.wheel, timer: s.subathon, goals: s.goals,
+      triggers: (cfg.triggers || []).filter(function (t) { return t.gift && t.gift !== '*' && t.enabled !== false; }).map(function (t) { return {gift: t.gift, title: t.display_name || t.gift}; }),
+      tts: {enabled: ttsOn, queue: 0}};
+    ['polls', 'wheel', 'timer', 'goals', 'triggers', 'tts'].forEach(function (p) {
+      if (out.perms.indexOf(p) >= 0) return;
+      ({polls: ['polls', 'poll'], wheel: ['wheels', 'wheel']}[p] || [p]).forEach(function (key) { delete out[key]; });
+    });
+    if (k === 'super') out.create = {kinds: Object.keys(SECTION), keys: false, obs: true, scenes: [TX.scene], items: made.map(function (m) {
+      return {kind: m.kind, id: m.id, title: titleOf(m.kind, m.item), by: TX.helper, on: m.item.enabled !== false, likes: m.item.likes, run: m.item.id};
+    })};
+    return out;
+  }
+  function titleOf(kind, x) { return kind === 'poll' ? x.question : kind === 'wheel' || kind === 'goal' ? x.title : x.display_name || x.gift || (x.words || []).slice(0, 3).join(', ') || ''; }
+  function remoteAction(a, id, value) {
+    if (a === 'poll_start') startPoll(id); else if (a === 'poll_stop') stopPoll(); else if (a === 'poll_hide') hidePoll();
+    else if (a === 'wheel_spin') spin((cfg.wheels || []).find(function (x) { return x.id === id; }), '📱 ' + TX.helper);
+    else if (a === 'wheel_hide') { wheel = {phase: 'idle', w: null}; send('wheel', wheelState()); }
+    else if (a === 'timer_add') addTime(+value || 0, '📱'); else if (a === 'timer_stop') setTimer('idle', 0);
+    else if (a === 'timer_start') setTimer('running', 3600); else if (a === 'timer_toggle') setTimer(timer.phase === 'running' ? 'paused' : 'running', timeLeft());
+    else if (a === 'goal_add') { progress[id] = Math.max(0, (progress[id] || 0) + (+value || 0)); send('goals', goalState()); }
+    else if (a === 'goal_reset') { progress[id] = 0; send('goals', goalState()); }
+    else if (a === 'trigger') { var t = (cfg.triggers || []).find(function (x) { return norm(x.gift) === norm(id); }); if (t) run(t, t.display_name || t.gift, sample(t.gift)); }
+    else if (a === 'tts_mute' || a === 'tts_unmute') ttsOn = a === 'tts_unmute';
+    hook('remote', a);
+  }
+  function remoteBuild(kind, d, old) {
+    var clean = function (list) { return (list || []).map(function (s) { return String(s).trim(); }).filter(Boolean); }, x = Object.assign({form: d}, old || {}, {form: d});
+    if (kind === 'poll') { x.question = d.question; x.options = clean(d.options).map(function (l) { return {label: l}; }); x.duration_seconds = +d.seconds || 0; x.results_seconds = 6; return x.question && x.options.length > 1 ? x : null; }
+    if (kind === 'wheel') { x.title = d.title; x.gift = d.gift; x.sectors = clean(d.sectors).map(function (l, i) { return {label: l, color: ['#8b5cf6', '#ec4899', '#06b6d4', '#f59e0b', '#22c55e', '#ef4444'][i % 6]}; }); x.spin_seconds = 5; return x.sectors.length > 1 ? x : null; }
+    if (kind === 'goal') { x.title = d.title; x.kind = d.kind || 'coins'; x.gift = d.gift; x.target = +d.target || 0; return x.title && x.target > 0 ? x : null; }
+    var al = d.alert || {}, sc = d.scene || {}, spot = {gift: {x: 50, y: 40, size: 30}, avatar: {x: 50, y: 22, size: 20}, nick: {x: 50, y: 56, size: 7}, text: {x: 50, y: 62, size: 7}}, blocks = {};
+    if (al.on) ['gift', 'avatar', 'nick', 'text'].forEach(function (b) { if (al[b]) blocks[b] = Object.assign({enabled: true}, spot[b], b === 'text' ? {text: al.text} : {}); });
+    Object.assign(x, {display_name: d.title || '', overlay: {duration: +al.seconds || 5, blocks: blocks}, type: sc.on && sc.name ? 'obs_scene' : 'none', scene: sc.on ? sc.name : '', duration_seconds: +sc.seconds || 5});
+    if (kind === 'gift') Object.assign(x, {gift: d.gift, gift_ids: d.gift_ids || [], combo_once: true}); else if (kind === 'chat') x.words = clean(d.words); else x.likes = +d.likes || 0;
+    return (x.gift || (x.words || []).length || x.likes) && (Object.keys(blocks).length || x.scene) ? x : null;
+  }
+  function remoteEdit(b) {
+    var list = cfg[SECTION[b.kind]] = cfg[SECTION[b.kind]] || [], i = made.findIndex(function (m) { return m.id === b.id; }), m = made[i];
+    if (b.op === 'get') return m ? {status: 200, body: {id: m.id, form: m.item.form, state: remoteState('super')}} : fail(TX.inApp);
+    if (b.op === 'save') {
+      var x = remoteBuild(b.kind, b.data || {}, m && m.item); if (!x) return fail(TX.fillAll);
+      if (m) { list[list.indexOf(m.item)] = x; m.item = x; }
+      else { m = {kind: b.kind, id: 'r' + (++ids), item: x}; x.id = x.id || m.id; if (b.kind === 'goal') progress[x.id] = 0; if (b.kind === 'gift') list.unshift(x); else list.push(x); made.push(m); }
+      if (b.kind === 'goal') refresh();
+    } else if (!m) return fail(TX.inApp);
+    else if (b.op === 'toggle') m.item.enabled = m.item.enabled === false;
+    else if (b.op === 'delete') { list.splice(list.indexOf(m.item), 1); made.splice(i, 1); if (b.kind === 'goal') refresh(); }
+    else if (b.op === 'test') run(m.item, titleOf(b.kind, m.item), sample(m.item.gift), true);
+    rev++; hook('remote', b.op);
+    return {status: 200, body: {id: m.id, state: remoteState('super')}};
   }
   function route(url, options) {
     var parts = url.split('?'), path = parts[0], q = new URLSearchParams(parts[1] || ''), post = (options.method || 'GET').toUpperCase() !== 'GET', body = {}, m;
     if (typeof options.body === 'string') { try { body = JSON.parse(options.body); } catch (e) {} }
     var ok = function (x, headers) { return {status: 200, body: x == null ? {status: 'ok'} : x, headers: headers || {}}; };
     if (path === '/api/config') {
-      if (post) { var was = JSON.stringify(cfg.overlay_widgets); Object.assign(cfg, body); rev++; if (JSON.stringify(cfg.overlay_widgets) !== was) widgetsChanged(); refresh(); }
+      if (post) { var was = JSON.stringify(cfg.overlay_widgets), before = clone(cfg); Object.assign(cfg, body); rev++; hook('config', {before: before, now: cfg}); if (JSON.stringify(cfg.overlay_widgets) !== was) widgetsChanged(); refresh(); }
       return ok(cfg, {'X-Config-Rev': String(rev)});
     }
     if (path === '/api/status') return ok(status());
+    if (path === '/api/remote/state') return ok(remoteState(body.k));
+    if (path === '/api/remote/action') { remoteAction(body.action, body.id, body.value); return ok(remoteState(body.k)); }
+    if (path === '/api/remote/edit') return remoteEdit(body);
+    if (path === '/api/remote/gifts') return ok({gifts: gifts, seen: DATA.seen.map(function (s) { return giftOf(s[0]); })});
     if (path === '/api/dashboard') return ok(desk());
     if (path === '/api/gifts') return ok({region: '', gifts: gifts, seen: DATA.seen.map(function (s) { return Object.assign({}, giftOf(s[0]), {count: s[1]}); })});
     if (path === '/api/gift-image') return ok({url: (giftOf(q.get('name')) || giftOf('Rose')).img});
-    if (path === '/api/triggers/test') { var r = test(body.kind, body.index || 0); return r ? ok(r) : {status: 404, body: {detail: '…'}}; }
+    if (path === '/api/triggers/test') { hook('test', body.kind); var r = test(body.kind, body.index || 0); return r ? ok(r) : {status: 404, body: {detail: '…'}}; }
     if ((m = /^\/api\/queue\/([\w-]+)$/.exec(path))) {
       if (m[1] === 'skip') skip(body.id); else if (m[1] === 'clear') { waiting = []; } else if (m[1] === 'end-guard') { guardUntil = 0; skip(); } else paused = m[1] === 'pause';
       pump(); return ok(desk());
     }
     if (path === '/test' || path === '/gift') { handleGift(q.get('gift') || body.gift || 'Rose', 1, YOU); return ok(); }
-    if (path === '/api/overlay/widgets') { cfg.overlay_widgets = body; rev++; widgetsChanged(); return ok({overlay_widgets: body}); }
+    if (path === '/api/effects/stop') { Object.keys(effects).forEach(function (k) { if (!body.id || k === body.id) delete effects[k]; }); send('overlay', {type: 'effects', items: effectList()}); return ok(desk()); }
+    if (path.indexOf('/api/voice') === 0) {
+      if (path === '/api/voice/devices') return ok({inputs: ['USB Microphone'], outputs: []});
+      if (post && path === '/api/voice') voice = {on: !!body.on, mode: body.mode === 'device' ? 'device' : 'link', input: body.input || '', output: ''};
+      return ok({config: voice, state: voice.on ? {state: voice.mode === 'link' ? 'on' : 'no_cable', level: 0.05} : {state: 'off'}, check: {}, blocked: false, link: {open: false, sound: false, silent: false, delay_ms: 0, path: '/voice/demo.html'}});
+    }
+    if (path === '/api/overlay/widgets') { hook('config', {before: {overlay_widgets: cfg.overlay_widgets}, now: {overlay_widgets: body}}); cfg.overlay_widgets = body; rev++; widgetsChanged(); return ok({overlay_widgets: body}); }
     if (path === '/api/overlay/preview') {
       if (body.action !== 'show') send('overlay', {type: 'preview_end'});
       else if (body.kind === 'widget') send('overlay', {type: 'preview', kind: 'widget', widget: body.widget, settings: body.settings});
@@ -349,6 +444,9 @@
   // --- A page of the program starts inside a frame ---------------------------------------
   function install(win) {
     win.demoPanel = /panel[.]html$/.test(win.location.pathname);
+    // «panel.html?part=chat#chat»: one page of the program without its menus.
+    var part = win.demoPanel && new URLSearchParams(win.location.search).get('part');
+    if (part) win.document.documentElement.className += ' part part-' + part;
     var real = win.fetch;
     win.fetch = function (url, options) {
       if (typeof url !== 'string' || url.charAt(0) !== '/') return real.call(win, url, options);
@@ -367,9 +465,12 @@
       if (!win.demoPanel) return;
       hook('panel');
       var show = win.showPage, css = win.document.createElement('style');
-      css.textContent = '.rail-item[data-page="setup"], .rail-item[data-page="tts"], #uiLangSelect, #langBox, .lang-switch, #helpBtn { display: none !important; }';
+      css.textContent = '.rail-item[data-page="setup"], .rail-item[data-page="tts"], #uiLangSelect, #langBox, .lang-switch, #helpBtn { display: none !important; }' +
+        '.part .rail, .part .subnav, .part .topbar, .part-chat #chatOverlayCard, .part-chat .page-head { display: none !important; } .part .app { display: block; } .part .main { height: 100vh; } .part .content { padding: 20px; }' +
+        '@media (max-width: 760px) { .part .content { padding: 14px; } }' +
+        '@media (min-width: 761px) { .part-overlays .cv { display: grid; grid-template-columns: minmax(0, 1fr) 360px; height: 100%; } .part-overlays .content { overflow: hidden; } .part-overlays .cv-main { min-height: 0; display: flex; flex-direction: column; } .part-overlays .cv-stage-wrap { flex: 1; min-height: 0; height: auto; } .part-overlays .cv-side { overflow-y: auto; border-top: 0; border-left: 1px solid var(--border); } }';
       win.document.head.appendChild(css);
-      win.showPage = function (page) { if (page === 'setup' || page === 'tts') { win.toast(TX.inApp); return; } show(page); };
+      win.showPage = function (page) { if (page === 'setup' || page === 'tts' || (part && page !== part)) { win.toast(TX.inApp); return; } show(page); };
     });
   }
 
@@ -383,13 +484,37 @@
     if (poll.phase === 'open' && Math.random() < 0.7) vote(Math.random() < 0.5 ? 0 : Math.floor(Math.random() * poll.votes.length));
     if (what === 'chat') { handleChat(pick(['tiktok', 'tiktok', 'twitch', 'youtube', 'kick']), v, TX.chat[Math.floor(step / 2) % TX.chat.length]); return; }
     if (what === 'event') { say('twitch', v.nick, '💎 Bits 100', 'event'); return; }
-    if (busy || waiting.length > 2) return;
+    if (busy || waiting.length > 2 || SETUP.calm) return;
     if (what === 'follow') follow(v);
     if (what === 'gift') handleGift(pick(['Doughnut', 'Galaxy']), 1, v);
     if (what === 'combo') { var n = 0, rose = setInterval(function () { n++; handleGift('Rose', 1, v, n); if (n >= 7 || now() < quiet) clearInterval(rose); }, 330); }
   }, 2700);
 
+  // One event of every kind, as if it had just come from a viewer.
+  function platformRun(event, viewer, ctx) {
+    var t = (cfg.platform_triggers || []).find(function (x) { return x.event === event; });
+    if (t) run(t, t.display_name || event, Object.assign({nick: viewer.nick, avatar: viewer.avatar}, ctx));
+  }
+  var burst = 0;
+  function happen(kind) {
+    var v = YOU; quiet = now() + 14; clearInterval(burst);
+    if (cur || waiting.length) { waiting = []; if (cur) skip(); }
+    if (kind === 'gift') handleGift('Doughnut', 1, v);
+    else if (kind === 'combo') { var n = 0, one = function () { handleGift('Rose', 1, v, ++n); if (n >= 12) clearInterval(burst); }; one(); burst = setInterval(one, 240); }
+    else if (kind === 'chat') { chatAt = {}; handleChat('tiktok', v, TX.dance); }
+    else if (kind === 'likes') { fired = {}; likes = 988; addLikes(14, v); }
+    else if (kind === 'follow') follow(v);
+    else if (kind === 'donation') { say('donatello', v.nick, '💸 200 ₴: ' + TX.chat[1], 'event'); platformRun('donation', v, {amount: '200', message: TX.chat[1]}); }
+    else if (kind === 'platform') { say('twitch', v.nick, '💎 Bits 500', 'event'); platformRun('bits', v, {amount: '500'}); }
+    else if (kind === 'silence') { var t = cfg.inactivity_timer || {}; run(t, TX.test, {}); }
+  }
+
   server = window.DemoServer = {
+    happen: happen,
+    effect: function (e) { startEffect(Object.assign({key: '', label: '', seconds: 10}, e)); },
+    stopEffects: function () { effects = {}; send('overlay', {type: 'effects', items: []}); },
+    say: function (platform, text) { quiet = now() + 14; chatAt = {}; handleChat(platform, YOU, text); },
+    skipAll: function () { waiting = []; if (cur) skip(); },
     install: install,
     keepPoll: false, keepWheel: false,
     on: function (name, fn) { (hooks[name] = hooks[name] || []).push(fn); },

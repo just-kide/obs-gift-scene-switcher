@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl" data-page="effects" style="--hue:#fbbf24">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prezent, który blokuje klawisz lub zmienia głos — Triggera</title>
+<meta name="description" content="Efekty na czas dla streamera: prezent zabiera skok, spowalnia mysz albo zmienia głos w robota. Z odliczaniem na transmisji.">
+<link rel="canonical" href="https://triggera.stream/pl/effects/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/effects/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/effects/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/effects/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/effects/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/effects/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/effects/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/effects/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/effects/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/effects/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/effects/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/effects/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/effects/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/effects/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/effects/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/effects/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/effects/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Prezent, który blokuje klawisz lub zmienia głos — Triggera">
+<meta property="og:description" content="Efekty na czas dla streamera: prezent zabiera skok, spowalnia mysz albo zmienia głos w robota. Z odliczaniem na transmisji.">
+<meta property="og:url" content="https://triggera.stream/pl/effects/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://triggera.stream/img/triggera-logo.png">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<script>
+document.documentElement.classList.add('js');
+// The first visit opens the browser's language; a choice in the menu is remembered.
+// Links to the sections of the old one-page site lead to their new pages.
+(function () {
+  var here = 'pl', page = 'effects/', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  var moved = page ? null : {demo: 'try/', features: 'triggers/', overlays: 'overlays/', videos: 'help/#videos', pricing: 'pricing/', faq: 'help/#faq', download: 'download/'}[location.hash.slice(1)];
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var want = here;
+  if (here === 'en' && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
+    want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== here && all.indexOf(want) >= 0) location.replace('../../' + want + '/' + (moved || page + location.search + location.hash));
+  else if (moved) location.replace(moved);
+})();
+</script>
+<link rel="preload" href="../../fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=c90ecbb6">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-triggers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-overlays" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol><symbol id="i-effects" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M19 6l1.3-1.3"/></symbol><symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.3h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol><symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-scene" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19zM3 9l1.2-4.2 16-1.3L21 9M8.5 4.5 10 9M14.5 4l1.5 5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3.5-3.6 4.5 4.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.1 8 7.5 9.6 4.4-1.6 7.5-5 7.5-9.6v-6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4.5 20.5h15"/></symbol></defs></svg>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="Menu">
+      <details class="menu feat-menu"><summary>Możliwości<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Wyzwalacze i alerty</b><small>Prezent, słowo lub lajk włącza alert, dźwięk, scenę</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Nakładki</b><small>Cel, ankieta, koło i timer na transmisji</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Czat i głos</b><small>Wszystkie platformy razem, do czytania i słuchania</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Efekty na czas</b><small>Prezent zabiera klawisz, mysz albo głos</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Pulpit i pomocnicy</b><small>Transmisja pod ręką, na komputerze i w telefonie</small></span></a></div></details>
+      <a href="../try/">Demo</a>
+      <a href="../pricing/">Cennik</a>
+      <a href="../help/">Pomoc</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="Język"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>Polski</span></summary>
+      <div class="menu-list"><a href="../../uk/effects/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../effects/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/effects/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/effects/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/effects/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/effects/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/effects/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/effects/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/effects/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/effects/" hreflang="pl" lang="pl" data-lang="pl" aria-current=true>Polski</a><a href="../../lt/effects/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/effects/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/effects/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/effects/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/effects/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="../download/">Pobierz</a>
+    <details class="menu nav-menu">
+      <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Wyzwalacze i alerty</b><small>Prezent, słowo lub lajk włącza alert, dźwięk, scenę</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Nakładki</b><small>Cel, ankieta, koło i timer na transmisji</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Czat i głos</b><small>Wszystkie platformy razem, do czytania i słuchania</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Efekty na czas</b><small>Prezent zabiera klawisz, mysz albo głos</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Pulpit i pomocnicy</b><small>Transmisja pod ręką, na komputerze i w telefonie</small></span></a><a href="../try/">Demo</a><a href="../pricing/">Cennik</a><a href="../help/">Pomoc</a><a href="../download/">Pobierz</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<nav class="rail wrap" aria-label="Możliwości"><div class="rail-in"><a href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span>Wyzwalacze i alerty</span></a><a href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span>Nakładki</span></a><a href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Czat i głos</span></a><a href="../effects/" style="--hue:#fbbf24" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span>Efekty na czas</span></a><a href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span>Pulpit i pomocnicy</span></a></div></nav>
+<div class="with-phone wrap">
+  <div class="flow">
+    <header class="page-head"><h1>Prezent zabiera ci skok <span class="tag">PRO</span></h1><p class="lead">Efekt działa na streamera: na minutę znika klawisz, mysz wariuje albo głos zmienia się w robota. Widzowie widzą odliczanie i wiedzą, kto to zrobił.</p></header>
+    <section class="in-flow">
+      <h2>Spróbuj zagrać</h2><p class="sub">Skacz spacją albo dotknięciem. Potem naciśnij prezent i spróbuj jeszcze raz.</p>
+      <div class="game" id="game" data-hits="Zderzenia: {0}" data-blocked="Klawisz zablokowany"><canvas id="gameView" tabindex="0" role="img" aria-label="Minigra: skacz przez przeszkody"></canvas><span class="game-hits" id="gameHits"></span><button type="button" class="keycap" id="gameKey" aria-label="Skocz"><span>Spacja</span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><i></i></button></div>
+      <div class="acts-line"><button type="button" class="gift wide" data-fx="jump" data-label="Bez skoku"><b>🍩</b><span>Bez skoku</span></button></div>
+    </section>
+    <section class="in-flow">
+      <h2>A teraz mysz</h2><p class="sub">Łap cele na polu. Z wolną myszą trwa to długo, z szaloną jest prawie niemożliwe.</p>
+      <div class="aim" id="aim" data-caught="Złapane: {0}"><span class="aim-count" id="aimCount"></span><i class="aim-target" id="aimTarget"></i><svg class="aim-cursor" id="aimCursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v15.5l4.2-3.7 2.6 6 2.9-1.3-2.6-5.9H18z"/></svg></div>
+      <div class="acts-line"><button type="button" class="gift wide" data-fx="slow" data-label="Wolna mysz"><b>🧊</b><span>Wolna mysz</span></button><button type="button" class="gift wide" data-fx="fast" data-label="Szalona mysz"><b>🌶️</b><span>Szalona mysz</span></button></div>
+    </section>
+    <section class="in-flow">
+      <h2>I głos</h2><p class="sub">Posłuchaj przykładu albo powiedz coś od siebie. Nagranie zostaje w przeglądarce i nigdzie nie jest wysyłane.</p>
+      <div class="voice" id="voice" data-src="../../audio/sample.wav" data-mic="Brak dostępu do mikrofonu. Posłuchaj przykładu.">
+        <div class="voice-src"><button type="button" class="btn small" id="voSample" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Przykład</button><button type="button" class="btn small" id="voRec" data-busy="Mów…"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span>Nagraj 4 sekundy</span></button></div>
+        <canvas id="voWave" aria-hidden="true"></canvas>
+        <div class="voice-fx" role="group" aria-label="I głos"><button type="button" data-v="" aria-pressed="false">Bez efektu</button><button type="button" data-v="robot" aria-pressed="false"><b>🤖</b>Robot</button><button type="button" data-v="chipmunk" aria-pressed="false"><b>🐿️</b>Wiewiórka</button><button type="button" data-v="echo" aria-pressed="false"><b>🏔️</b>Echo</button></div>
+        <p class="fine" id="voNote" role="status"></p>
+      </div>
+    </section>
+  </div>
+  <aside class="side"><div class="phone-spot"><div class="phone" id="phone">
+  <div class="scene" aria-hidden="true"><i class="lamp a"></i><i class="lamp b"></i><svg viewBox="0 0 270 480" preserveAspectRatio="xMidYMax slice"><path class="s-chair" d="M58 480V330c0-46 34-76 77-76s77 30 77 76v150z"/><g class="s-sway"><path class="s-body" d="M36 490c4-80 40-114 99-114s95 34 99 114z"/><path class="s-neck" d="M116 330h38v44c-10 12-28 12-38 0z"/><g class="s-nod"><path class="s-head" d="M92 282c0-34 18-56 43-56s43 22 43 56-18 62-43 62-43-28-43-62z"/><path class="s-hair" d="M88 284c-6-44 18-70 47-70s53 26 47 70c-6-20-16-32-24-38-18 10-42 10-56 2-6 8-12 20-14 36z"/><path class="s-phones" d="M86 292c-4-54 18-88 49-88s53 34 49 88"/><rect class="s-cup" x="78" y="280" width="17" height="38" rx="8"/><rect class="s-cup" x="175" y="280" width="17" height="38" rx="8"/></g></g></svg></div>
+  <iframe id="alertsFrame" title="Transmisja oczami widza" data-src="../../demo/alerts.html" scrolling="no" tabindex="-1"></iframe>
+  <button type="button" class="phone-tap" id="phoneTap" aria-label="Polubienia"></button>
+  <div class="phone-note" id="phoneNote" role="status"></div>
+</div></div><p class="phone-tip">Stukaj w ekran, żeby dawać lajki</p></aside>
+</div>
+<section class="wrap"><dl class="facts">
+  <div><dt>Odliczanie z twoim podpisem</dt><dd>Napisz, co zobaczą widzowie, na przykład „Bez skoku”, i ustaw odliczanie w dowolnym miejscu ekranu.</dd></div><div><dt>Kolejny prezent, więcej czasu</dt><dd>Efekt trwa od 3 sekund do 10 minut, jak wybierzesz. Kolejny prezent go wydłuża, najwyżej do pół godziny.</dd></div><div><dt>Stop jednym skrótem</dt><dd>Alt+End zdejmuje wszystkie efekty. Gdy program się zamknie lub zawiesi, klawisze i mysz wrócą same.</dd></div>
+  <div><dt>Głos bez dodatkowych programów</dt><dd>Głos trafia na transmisję linkiem, tak jak nakładka. Nie trzeba instalować sterowników ani wirtualnych kabli.</dd></div><div><dt>Tryb do strzelanek</dt><dd>Wiele strzelanek nie zauważa szybkości myszy z Windows. Dla nich jest osobna opcja.</dd></div><div class="warn"><dt>Uważaj na anti-cheat</dt><dd>W grach online z surowym anti-cheatem ingerencja w klawisze i mysz może skończyć się banem. Sprawdź zasady gry.</dd></div>
+</dl></section>
+
+<a class="next wrap" href="../remote/" style="--hue:#2dd4a7"><span>Dalej</span><b>Pulpit i pomocnicy</b><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand"><a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+        <p>© 2026 Triggera<br><a href="mailto:support@triggera.stream">support@triggera.stream</a></p></div>
+      <nav aria-label="Możliwości"><h2>Możliwości</h2><a href="../triggers/">Wyzwalacze i alerty</a><a href="../overlays/">Nakładki</a><a href="../chat/">Czat i głos</a><a href="../effects/">Efekty na czas</a><a href="../remote/">Pulpit i pomocnicy</a></nav>
+      <nav aria-label="Program"><h2>Program</h2><a href="../try/">Demo</a><a href="../pricing/">Cennik</a><a href="../help/">Pomoc</a><a href="../download/">Pobierz</a></nav>
+      <nav aria-label="Dokumenty"><h2>Dokumenty</h2><a href="../../terms.html">Warunki korzystania</a><a href="../../privacy.html">Prywatność</a><a href="../../refund.html">Zwroty</a></nav>
+    </div>
+    <nav class="langs" aria-label="Język"><a href="../../uk/effects/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../effects/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/effects/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/effects/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/effects/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/effects/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/effects/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/effects/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/effects/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/effects/" hreflang="pl" lang="pl" data-lang="pl" aria-current=true>Polski</a><a href="../../lt/effects/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/effects/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/effects/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../zh/effects/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/effects/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google i ElevenLabs są znakami towarowymi ich właścicieli. Program nie jest z nimi powiązany ani przez nich zatwierdzony.</p>
+  </div>
+</footer>
+
+<script>window.DEMO_LANG="pl";window.DEMO_BASE=new URL("../../",location.href).href;window.DEMO_TEXT={"giftText":"{nick} wysyła {gift} ×{count}","thanks":"Dzięki, {nick}!","chatText":"{nick}: {message}","likesText":"{count} polubień! Dzięki, {nick}!","goal":"Na nowy mikrofon","wheel":"Koło fortuny","poll":"W co gramy dalej?","timer":"Transmisja potrwa jeszcze","hello":"cześć","dance":"!taniec","draw":"Losowanie za lajki","followed":"Nowy obserwujący","newFollower":"Nowy obserwujący","test":"Test","you":"Widz","chat":["Cześć! Co słychać?","Świetna transmisja!","🔥🔥🔥","Puść moją ulubioną piosenkę","1","❤️❤️","2","!taniec","😂😂"],"sector0":"Taniec","sector1":"Piosenka","sector2":"Zagadka","sector3":"Pompki","sector4":"Żart","sector5":"Nagroda","scene":"Kosmos","inApp":"Ta sekcja jest w programie, w demo jest wyłączona","noFiles":"W demo nie można przesyłać plików","fillAll":"Wypełnij pola","helper":"Ola","silence":"Daj lajka, a wrócę"};window.UI_TEXT={"scene":"Scena: {0}","keys":"Klawisze: {0}"};window.DEMO_SETUP={"calm":true,"config":{"overlay_widgets":{"effects":{"enabled":true,"x":50,"y":9,"width":84},"chat":{"enabled":true,"x":36,"y":70,"width":66}},"chat_overlay":{"max_messages":4,"font_size":24}}};</script>
+<script defer src="../../demo/data.js?v=6d539b53"></script>
+<script defer src="../../demo/server.js?v=55214986"></script>
+<script defer src="../../app.js?v=65a3d5e8"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=8a3485f6"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=55214986"></script>
 <meta charset="utf-8">
 <title>Алерты</title>
 <style>
@@ -27,6 +27,12 @@
   .w-gauge-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 5.5cqw 'Segoe UI', Arial, sans-serif;
        color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.55); white-space: nowrap; }
   .w-gauge.vertical .w-gauge-label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 38cqw; }
+  .w-fx { display: flex; flex-direction: column; align-items: center; gap: 2cqw; font-family: 'Segoe UI', Arial, sans-serif; }
+  .w-fx-row { position: relative; display: flex; align-items: center; gap: 2.5cqw; max-width: 100%; padding: 2cqw 4.5cqw; border-radius: 999px; overflow: hidden; box-sizing: border-box;
+       background: rgba(12,10,24,0.82); color: #fff; font-size: 6.4cqw; font-weight: 700; line-height: 1.2; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
+  .w-fx-row i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(124,92,255,0.75), rgba(255,59,122,0.75)); transition: width .3s linear; }
+  .w-fx-row span { position: relative; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+  .w-fx-row b { position: relative; flex: none; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
   .w-top { display: flex; flex-direction: column; gap: 4cqw; font-family: 'Segoe UI', Arial, sans-serif; }
   .w-top-row { display: flex; align-items: center; gap: 4cqw; }
   .w-top-crown { width: 13cqw; height: 13cqw; flex-shrink: 0; }
@@ -161,6 +167,7 @@ void main() {
 const WIDGET_DEFAULTS = {
   likes_gauge: {enabled: false, x: 50, y: 8, width: 70, vertical: false},
   top_likers: {enabled: false, x: 84, y: 28, width: 26, count: 5, names: false},
+  effects: {enabled: true, x: 50, y: 88, width: 60},
   theme: '',
   chat: {enabled: false, x: 26, y: 62, width: 48},
   poll: {enabled: false, x: 50, y: 40, width: 80},
@@ -253,12 +260,54 @@ function createTopLikers(settings) {
   };
 }
 
+// «Эффекты на время»: names shown when the trigger has no caption of its own.
+const FX_NAMES = {mouse_slow: 'Медленная мышь', mouse_fast: 'Быстрая мышь', voice_robot: 'Голос: робот', voice_chipmunk: 'Голос: бурундук', voice_echo: 'Голос: эхо'};
+const FX_KEYS = {space: 'Пробел', up: '↑', down: '↓', left: '←', right: '→'};
+function fxKeyName(key) { return FX_KEYS[key] ? fxT(FX_KEYS[key]) : String(key || '').toUpperCase(); }
+function fxT(s, arg) { const v = window.T ? window.T(s) : s; return arg == null ? v : v.split('{0}').join(arg); }
+function fxTitle(e) { return e.label || (e.kind === 'key' ? fxT('Без клавиши {0}', fxKeyName(e.key)) : fxT(FX_NAMES[e.kind] || '')); }
+function fxClock(left) { const s = Math.max(0, Math.ceil(left)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+// Counts down by itself between the messages; nothing is drawn while no effect runs.
+function createEffects() {
+  const el = document.createElement('div');
+  el.className = 'w-fx';
+  let items = [];
+  function draw() {
+    const now = Date.now(), live = items.filter(e => e.until > now), sig = live.map(e => e.id + fxTitle(e)).join('|');
+    if (el._sig !== sig) {
+      el._sig = sig;
+      el.innerHTML = '';
+      live.forEach(e => {
+        const row = document.createElement('div'), bar = document.createElement('i'), name = document.createElement('span'), time = document.createElement('b');
+        row.className = 'w-fx-row';
+        row.setAttribute('data-no-i18n', '');
+        name.textContent = fxTitle(e);
+        row.append(bar, name, time);
+        el.appendChild(row);
+      });
+    }
+    live.forEach((e, i) => {
+      const left = (e.until - now) / 1000, row = el.children[i];
+      row.firstChild.style.width = Math.min(100, left / Math.max(1, e.total) * 100) + '%';
+      const text = fxClock(left);
+      if (row.lastChild.textContent !== text) row.lastChild.textContent = text;
+    });
+    return live.length > 0;
+  }
+  return {
+    el, draw,
+    update(list) { const now = Date.now(); items = (list || []).map(e => Object.assign({}, e, {until: now + e.left * 1000})); return draw(); },
+  };
+}
+
 function createWidget(key, settings) {
-  return key === 'likes_gauge' ? createLikesGauge(settings) : createTopLikers(settings);
+  return key === 'effects' ? createEffects() : key === 'likes_gauge' ? createLikesGauge(settings) : createTopLikers(settings);
 }
 
 const WIDGET_SAMPLE = {
   likes_gauge: {enabled: true, progress: 62, current: 310, target: 500},
+  effects: [{id: 'demo', kind: 'key', key: 'space', label: '', left: 43, total: 60}],
   top_likers: [
     {nickname: 'zhenya_star', likes: 1240}, {nickname: 'olia.k', likes: 870}, {nickname: 'max_007', likes: 512},
     {nickname: 'dasha', likes: 301}, {nickname: 'ivan_pro', likes: 120}, {nickname: 'katya_m', likes: 98},
@@ -355,7 +404,7 @@ function fitAlertText(el, size, maxWidth) {
 // Alerts overlay: add this page to TikTok LIVE Studio as a "Link" source
 // (or to OBS as a Browser source), stretched over the whole screen. Media
 // is placed by % of this page, exactly as in the panel's placement popup.
-const APP_VERSION = '1.0.11';
+const APP_VERSION = '1.0.13';
 const clientId = 'ov' + Math.random().toString(36).slice(2, 10);
 const post = (path, body) => fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).catch(() => {});
 const beat = () => post('/api/overlay/beat', {client: clientId});
@@ -704,7 +753,7 @@ function applyWidgets(cfg) {
   applyEmbeds(cfg);
   Object.keys(embeds).forEach(key => themeFrame(embeds[key].frame));
   Object.keys(widgets).forEach(key => { widgets[key].wrap.remove(); delete widgets[key]; });
-  ['likes_gauge', 'top_likers'].forEach(key => {
+  ['likes_gauge', 'top_likers', 'effects'].forEach(key => {
     const st = Object.assign({}, WIDGET_DEFAULTS[key], (cfg || {})[key]);
     if (!st.enabled) return;
     const wrap = document.createElement('div');
@@ -719,12 +768,30 @@ function applyWidgets(cfg) {
     widgets[key] = {wrap, w};
     if (preview && preview.hidden === key) wrap.style.visibility = 'hidden';
   });
+  drawEffects(true);
   clearInterval(widgetPoll);
   widgetPoll = null;
-  if (Object.keys(widgets).length) {
+  if (widgets.likes_gauge || widgets.top_likers) {
     pollWidgets();
     widgetPoll = setInterval(pollWidgets, 1500);
   }
+}
+
+// Pushed by the program, not polled: {items: [...]} on every change.
+let fxItems = [], fxTimer = null;
+function setEffects(items) {
+  const now = Date.now();
+  fxItems = (items || []).map(e => Object.assign({}, e, {until: now + e.left * 1000}));
+  drawEffects(true);
+}
+function drawEffects(fresh) {
+  const w = widgets.effects, now = Date.now(), live = fxItems.filter(e => e.until > now);
+  if (w) {
+    if (fresh) w.w.update(live.map(e => Object.assign({}, e, {left: (e.until - now) / 1000})));
+    w.wrap.style.display = w.w.draw() ? '' : 'none';
+  }
+  if (live.length && !fxTimer) fxTimer = setInterval(drawEffects, 250);
+  if (!live.length && fxTimer) { clearInterval(fxTimer); fxTimer = null; }
 }
 
 function pollWidgets() {
@@ -851,6 +918,8 @@ events.onmessage = (e) => {
     releaseHold(msg.hold);
   } else if (msg.type === 'widgets') {
     applyWidgets(msg.widgets);
+  } else if (msg.type === 'effects') {
+    setEffects(msg.items);
   } else if (msg.type === 'preview') {
     showPreview(msg);
   } else if (msg.type === 'preview_end') {

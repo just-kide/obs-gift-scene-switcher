@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><script src="server.js?v=55214986"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c10">
+<title>Пульт Triggera</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0b0c10; color: #f1f2f6; font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+               -webkit-tap-highlight-color: transparent; }
+  body { padding: 14px 14px 96px; max-width: 640px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .logo { font-weight: 900; font-size: 20px; background: linear-gradient(90deg, #a78bfa, #f472b6); -webkit-background-clip: text;
+          background-clip: text; color: transparent; }
+  #who { color: #9aa0aa; font-size: 14px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #dot { width: 10px; height: 10px; border-radius: 50%; background: #f87171; flex: none; }
+  #dot.on { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+  section.card { background: #15161f; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  h2 { font-size: 15px; margin: 0 0 8px; color: #c4c7d0; font-weight: 700; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .stack { display: flex; flex-direction: column; gap: 8px; }
+  button { font: inherit; font-weight: 700; font-size: 16px; color: #f1f2f6; background: #232533; border: 1px solid rgba(255,255,255,0.1);
+           border-radius: 12px; padding: 12px 14px; min-height: 52px; cursor: pointer; flex: 1 1 auto; touch-action: manipulation;
+           overflow-wrap: anywhere; }
+  button:active { transform: scale(0.97); }
+  button.primary { background: linear-gradient(90deg, #7c3aed, #db2777); border-color: transparent; }
+  button.danger { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.4); color: #fecaca; }
+  button:disabled { opacity: 0.4; transform: none; }
+  button[hidden] { display: none; }
+  .status { font-size: 14px; color: #9aa0aa; margin: 0 0 10px; min-height: 1.2em; }
+  .clock { font-size: 56px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; line-height: 1.1; margin: 2px 0 4px;
+           background: linear-gradient(90deg, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .clock.paused { opacity: 0.5; }
+  .clock + .status { text-align: center; }
+  .goal { padding: 12px 0 2px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .goal:first-of-type { border-top: 0; padding-top: 0; }
+  .goal-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; margin-bottom: 6px; }
+  .goal-head span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .goal-val { flex: none; color: #c4c7d0; font-variant-numeric: tabular-nums; }
+  .bar { height: 10px; border-radius: 6px; background: #2a2c3a; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8b5cf6, #ec4899); transition: width .4s; }
+  input { font: inherit; font-size: 16px; color: #f1f2f6; background: #0f1017; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+          padding: 12px; min-height: 52px; width: 110px; flex: 0 0 110px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .empty { color: #9aa0aa; font-size: 15px; text-align: center; padding: 18px 8px; }
+  #toast { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: 616px; margin: 0 auto;
+           padding: 14px 16px; border-radius: 14px; background: #2a1416; border: 1px solid rgba(248,113,113,0.45); color: #fecaca; font-weight: 600;
+           opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .25s; pointer-events: none; }
+  #toast.ok { background: #10261a; border-color: rgba(74,222,128,0.45); color: #bbf7d0; }
+  #toast.show { opacity: 1; transform: none; }
+  #fatal { display: none; text-align: center; padding: 40px 16px; color: #9aa0aa; font-size: 17px; line-height: 1.5; }
+  #fatal b { display: block; font-size: 44px; margin-bottom: 10px; }
+
+  [hidden] { display: none !important; }
+  #tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 14px; background: #15161f; border: 1px solid rgba(255,255,255,0.08); }
+  #tabs button { min-height: 44px; padding: 8px; border: 0; border-radius: 10px; background: none; color: #9aa0aa; }
+  #tabs button[aria-selected="true"] { background: #2a2c3a; color: #f1f2f6; }
+  .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+  .kinds button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 88px; padding: 8px 6px; font-size: 14px; line-height: 1.25; }
+  .kinds i, .item i { font-style: normal; font-size: 26px; line-height: 1.2; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+  .item:first-of-type { border-top: 0; }
+  .item i { flex: none; width: 32px; text-align: center; }
+  .item.off i, .item.off .nm { opacity: 0.45; }
+  .item .nm { flex: 1; min-width: 0; }
+  .item .nm b { display: block; font-size: 16px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .nm small { color: #9aa0aa; font-size: 13px; }
+  .item button { flex: none; min-height: 44px; min-width: 44px; padding: 6px 10px; font-size: 15px; }
+  .hint { color: #9aa0aa; font-size: 14px; line-height: 1.45; margin: 8px 0 0; }
+  .sheet { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; background: #0b0c10; }
+  .sheet > header { flex: none; margin: 0 auto; width: 100%; max-width: 640px; padding: 10px 14px; gap: 6px; }
+  .sheet > header b { flex: 1; min-width: 0; font-size: 18px; }
+  .sheet > header button { flex: none; min-height: 44px; min-width: 44px; padding: 4px 10px; font-size: 20px; background: none; border: 0; }
+  .sheet-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 20px; width: 100%; max-width: 640px; margin: 0 auto; }
+  .sheet-foot { flex: none; display: flex; gap: 8px; width: 100%; max-width: 640px; margin: 0 auto; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,0.08); }
+  .sheet-foot button { flex: 1 1 0; font-size: 15px; }
+  .fld { display: block; margin-top: 14px; }
+  .fld > span { display: block; margin-bottom: 6px; color: #c4c7d0; font-size: 14px; font-weight: 600; }
+  .fld input, .fld select, .rep input { width: 100%; flex: 1 1 auto; min-width: 0; }
+  select { font: inherit; font-size: 16px; color: #f1f2f6; background: #0f1017; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px; min-height: 52px; }
+  input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+  .rep { display: flex; gap: 8px; margin-bottom: 8px; }
+  .rep button { flex: none; width: 52px; padding: 0; }
+  .act { margin-top: 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; background: #15161f; padding: 4px 14px; }
+  .act > label, .chk { display: flex; align-items: center; gap: 12px; min-height: 52px; font-weight: 700; cursor: pointer; }
+  .chk { min-height: 46px; font-weight: 500; }
+  .act > label span, .chk span { flex: 1; min-width: 0; }
+  input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 48px; height: 28px; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 14px; background: #3a3d4d; transition: background .15s; }
+  input[type="checkbox"]::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  input[type="checkbox"]:checked { background: #7c5cff; }
+  input[type="checkbox"]:checked::after { transform: translateX(20px); }
+  input[type="range"] { width: 100%; min-height: 40px; padding: 0; accent-color: #7c5cff; background: none; border: 0; }
+  .act-in { padding-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chips button { flex: 0 0 auto; min-height: 40px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
+  .look { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 176px; padding: 26px 12px 14px; border-radius: 14px; text-align: center; overflow: hidden;
+          background: radial-gradient(90% 80% at 85% 0, #46307f 0, transparent 70%), radial-gradient(80% 80% at 0 100%, #5d2450 0, transparent 70%), #171327; }
+  .look small { position: absolute; left: 10px; top: 8px; color: rgba(255,255,255,0.6); font-size: 12px; }
+  .look img, .look video { max-width: 60%; max-height: 110px; }
+  .look .gift { width: 64px; height: 64px; object-fit: contain; font-size: 52px; line-height: 64px; }
+  .look .ava { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #7c5cff, #ff3b7a); }
+  .look b, .look span { text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; overflow-wrap: anywhere; }
+  .look b { font-size: 20px; }
+  .look span { font-size: 16px; font-weight: 700; }
+  .file { display: flex; align-items: center; gap: 8px; }
+  .file > div { flex: 1; min-width: 0; font-size: 14px; color: #c4c7d0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file button { flex: none; font-size: 15px; }
+  .pick { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+  .pick img { width: 34px; height: 34px; object-fit: contain; }
+  .pick span { flex: 1; }
+  .gifts { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 12px; }
+  .gifts button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 108px; padding: 8px 4px; font-size: 13px; line-height: 1.2; font-weight: 600; }
+  .gifts img, .gifts i { width: 48px; height: 48px; object-fit: contain; font-style: normal; font-size: 36px; line-height: 48px; }
+  .gifts small { color: #9aa0aa; font-weight: 500; }
+  .find { width: 100%; }
+  #toast { z-index: 40; }
+</style>
+</head>
+<body>
+<header><span class="logo">Triggera</span><span id="who">Пульт</span><span id="dot" title="Связь с программой"></span></header>
+<div id="fatal"><b>🔒</b><span id="fatalText"></span></div>
+<div id="tabs" role="tablist" hidden><button type="button" role="tab" id="tabRun" aria-selected="true">Пульт</button><button type="button" role="tab" id="tabMake" aria-selected="false">Создать</button></div>
+<main id="main"></main>
+<div id="maker" hidden></div>
+<div id="toast" role="status"></div>
+<script>
+const T = window.T || function (s) { let v = String(s); for (let i = 1; i < arguments.length; i++) v = v.split('{' + (i - 1) + '}').join(arguments[i]); return v; };
+const KEY = new URLSearchParams(location.search).get('k') || '';
+let state = null, sig = '', stopped = false, failures = 0, clock = null, toastTimer = null, tickTimer = null, inflight = false;
+
+function $(id) { return document.getElementById(id); }
+function h(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function btn(text, cls, onClick) {
+  const b = h('button', cls || '', text);
+  b.type = 'button';
+  b.addEventListener('click', onClick);
+  return b;
+}
+function fmt(v) { return Number(v || 0).toLocaleString(document.documentElement.lang || 'ru'); }
+
+function toast(msg, ok) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'show' + (ok ? ' ok' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ok ? 'ok' : ''; }, ok ? 1200 : 4000);
+}
+
+function fatal(msg) {
+  stopped = true;
+  renderMaker({});
+  $('main').innerHTML = '';
+  $('fatal').style.display = 'block';
+  $('fatalText').textContent = msg;
+  $('dot').classList.remove('on');
+}
+
+async function call(path, body) {
+  const res = await fetch(path, {method: 'POST', cache: 'no-store', headers: {'Content-Type': 'application/json'},
+                                 body: JSON.stringify(Object.assign({k: KEY}, body || {}))});
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    const detail = data && data.detail;
+    const err = new Error(typeof detail === 'string' ? T(detail) : T('Ошибка {0}', res.status));
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+async function act(action, id, value, ask) {
+  if (ask && !confirm(ask)) return false;
+  try {
+    state = await call('/api/remote/action', {action: action, id: id || '', value: value == null ? null : value});
+    render();
+    toast(T('Готово'), true);
+    return true;
+  } catch (e) {
+    toast(e.message || T('Нет связи с программой'));
+    return false;
+  }
+}
+
+function section(icon, title) {
+  const c = h('section', 'card');
+  c.appendChild(h('h2', '', icon + ' ' + title));
+  $('main').appendChild(c);
+  return c;
+}
+
+function structure(s) {
+  return JSON.stringify([s.perms, s.owner, s.name, (s.polls || []).map(p => p.id + p.question), (s.wheels || []).map(w => w.id + w.title),
+    (s.goals || []).map(g => g.id + g.title), (s.triggers || []).map(t => t.gift + t.title), s.timer ? (s.timer.reason || '') : null]);
+}
+
+function build(s) {
+  $('main').innerHTML = '';
+  if (!s.perms.length) {
+    $('main').appendChild(h('div', 'empty', T('Стример не включил для этой ссылки ни одной кнопки.')));
+    return;
+  }
+  if (s.polls) {
+    const c = section('🗳', T('Голосование'));
+    const st = h('div', 'status'); st.id = 'pollStatus'; c.appendChild(st);
+    if (!s.polls.length) c.appendChild(h('div', 'empty', T('Голосований пока нет — их добавляет стример в панели.')));
+    const list = h('div', 'stack');
+    s.polls.forEach((p, i) => list.appendChild(btn('▶ ' + (p.question || T('Голосование {0}', i + 1)), 'primary', () => act('poll_start', p.id))));
+    c.appendChild(list);
+    const row = h('div', 'row');
+    const stop = btn('■ ' + T('Завершить'), '', () => act('poll_stop')); stop.id = 'pollStop';
+    const hide = btn(T('Скрыть'), '', () => act('poll_hide')); hide.id = 'pollHide';
+    row.append(stop, hide);
+    c.appendChild(row);
+  }
+  if (s.wheels) {
+    const c = section('🎡', T('Колесо удачи'));
+    const st = h('div', 'status'); st.id = 'wheelStatus'; c.appendChild(st);
+    if (!s.wheels.length) c.appendChild(h('div', 'empty', T('Колёс пока нет — их добавляет стример в панели.')));
+    const list = h('div', 'stack');
+    s.wheels.forEach(w => list.appendChild(btn('🎡 ' + (w.title ? T('Крутить «{0}»', w.title) : T('Крутить')), 'primary', () => act('wheel_spin', w.id))));
+    c.appendChild(list);
+    const row = h('div', 'row');
+    row.appendChild(btn(T('Скрыть колесо'), '', () => act('wheel_hide')));
+    c.appendChild(row);
+  }
+  if (s.timer) {
+    const c = section('⏳', T('Сабатон-таймер'));
+    const reason = s.timer.reason;
+    if (reason) {
+      c.appendChild(h('div', 'empty', reason === 'pro' ? T('Сабатон-таймер — функция PRO у стримера.')
+        : reason === 'block' ? T('Блок «Сабатон-таймер» выключен у стримера.') : T('Сабатон-таймер выключен в настройках у стримера.')));
+    } else {
+      const ck = h('div', 'clock', '0:00:00'); ck.id = 'timerClock'; c.appendChild(ck);
+      const st = h('div', 'status'); st.id = 'timerStatus'; c.appendChild(st);
+      const row1 = h('div', 'row');
+      const start = btn('▶ ' + T('Старт'), 'primary', () => act('timer_start')); start.id = 'timerStart';
+      const toggle = btn('⏸ ' + T('Пауза'), 'primary', () => act('timer_toggle')); toggle.id = 'timerToggle';
+      row1.append(start, toggle);
+      c.appendChild(row1);
+      const row2 = h('div', 'row');
+      [[60, T('+1 мин')], [300, T('+5 мин')], [-60, T('−1 мин')]].forEach(pair => {
+        const b = btn(pair[1], 'timer-adj', () => act('timer_add', '', pair[0]));
+        row2.appendChild(b);
+      });
+      c.appendChild(row2);
+      const row3 = h('div', 'row');
+      const stop = btn('■ ' + T('Стоп'), 'danger', () => act('timer_stop', '', null, T('Остановить сабатон-таймер? Оставшееся время пропадёт.')));
+      stop.id = 'timerStop';
+      row3.appendChild(stop);
+      c.appendChild(row3);
+    }
+  }
+  if (s.goals) {
+    const c = section('🎯', T('Цель эфира'));
+    if (!s.goals.length) c.appendChild(h('div', 'empty', T('Целей пока нет — их добавляет стример в панели.')));
+    s.goals.forEach(g => {
+      const box = h('div', 'goal');
+      box.dataset.id = g.id;
+      const head = h('div', 'goal-head');
+      head.append(h('span', '', g.title || T('Цель')), h('span', 'goal-val', ''));
+      const bar = h('div', 'bar');
+      bar.appendChild(h('i'));
+      const row = h('div', 'row');
+      const input = h('input');
+      input.type = 'number';
+      input.inputMode = 'decimal';
+      input.placeholder = T('сколько');
+      const add = btn('+ ' + T('добавить'), '', async () => {
+        const v = parseFloat(input.value);
+        if (!v) { input.focus(); return; }
+        if (await act('goal_add', g.id, v)) input.value = '';
+      });
+      const reset = btn(T('Сбросить'), 'danger', () => act('goal_reset', g.id, null, T('Сбросить прогресс цели «{0}»?', g.title || '')));
+      row.append(input, add, reset);
+      box.append(head, bar, row);
+      c.appendChild(box);
+    });
+  }
+  if (s.triggers) {
+    const c = section('⚡', T('Триггеры'));
+    if (!s.triggers.length) c.appendChild(h('div', 'empty', T('Триггеров подарков пока нет.')));
+    const grid = h('div', 'grid');
+    s.triggers.forEach(t => grid.appendChild(btn(t.title, '', () => act('trigger', t.gift))));
+    c.appendChild(grid);
+  }
+  if (s.tts) {
+    const c = section('🔊', T('Озвучка комментариев'));
+    const st = h('div', 'status'); st.id = 'ttsStatus'; c.appendChild(st);
+    const row = h('div', 'row');
+    const mute = btn('🔇 ' + T('Выключить сейчас'), 'danger', () => act('tts_mute')); mute.id = 'ttsMute';
+    const unmute = btn('🔊 ' + T('Включить'), '', () => act('tts_unmute')); unmute.id = 'ttsUnmute';
+    row.append(mute, unmute);
+    c.appendChild(row);
+  }
+}
+
+function drawClock() {
+  const el = $('timerClock');
+  if (!el || !clock) return;
+  const left = clock.running ? Math.max(0, clock.left - (Date.now() - clock.at) / 1000) : clock.left;
+  const sec = Math.floor(left);
+  el.textContent = Math.floor(sec / 3600) + ':' + String(Math.floor(sec % 3600 / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+}
+
+function update(s) {
+  if (s.poll && $('pollStatus')) {
+    const p = s.poll;
+    let text = T('Голосование не идёт');
+    if (p.phase === 'open') {
+      text = T('Идёт: «{0}» · голосов: {1}', p.question || '', p.total || 0) + (p.remaining != null ? ' · ' + T('осталось {0} с', p.remaining) : '');
+    } else if (p.phase === 'closed') {
+      text = T('На экране итоги: «{0}»', p.question || '');
+    }
+    $('pollStatus').textContent = text;
+    $('pollStop').disabled = p.phase !== 'open';
+    $('pollHide').disabled = p.phase === 'idle';
+  }
+  if (s.wheel && $('wheelStatus')) {
+    const w = s.wheel;
+    let text = T('Колесо не крутится');
+    if (w.phase === 'spinning') text = T('Крутится: «{0}»', w.title || '') + (w.queue ? ' · ' + T('в очереди: {0}', w.queue) : '');
+    else if (w.phase === 'result') text = T('Выпало: «{0}»', w.result || '');
+    $('wheelStatus').textContent = text;
+  }
+  if (s.timer && $('timerClock')) {
+    const t = s.timer;
+    clock = {left: t.remaining || 0, at: Date.now(), running: t.phase === 'running'};
+    drawClock();
+    $('timerClock').classList.toggle('paused', t.phase === 'paused');
+    const names = {running: T('идёт'), paused: T('пауза'), ended: T('время вышло'), idle: T('не запущен')};
+    $('timerStatus').textContent = names[t.phase] || '';
+    const active = t.phase === 'running' || t.phase === 'paused';
+    $('timerStart').hidden = active;
+    $('timerToggle').hidden = !active;
+    $('timerToggle').textContent = t.phase === 'paused' ? '▶ ' + T('Продолжить') : '⏸ ' + T('Пауза');
+    document.querySelectorAll('.timer-adj').forEach(b => { b.disabled = !active; });
+    $('timerStop').disabled = !active;
+  }
+  if (s.goals) {
+    document.querySelectorAll('.goal').forEach(box => {
+      const g = s.goals.find(x => x.id === box.dataset.id);
+      if (!g) return;
+      box.querySelector('.goal-val').textContent = fmt(g.value) + ' / ' + fmt(g.target);
+      box.querySelector('.bar i').style.width = Math.min(100, g.percent || 0) + '%';
+    });
+  }
+  if (s.tts && $('ttsStatus')) {
+    $('ttsStatus').textContent = s.tts.enabled ? T('Озвучка включена') : T('Озвучка выключена');
+    $('ttsMute').disabled = !s.tts.enabled;
+    $('ttsUnmute').disabled = !!s.tts.enabled;
+  }
+}
+
+function render() {
+  const s = state;
+  if (!s || stopped) return;
+  $('who').setAttribute('data-no-i18n', '');  // translated here; the name itself must stay as it is
+  $('who').textContent = s.owner ? T('Пульт стримера') : T('Пульт · {0}').replace('{0}', () => s.name);
+  const next = structure(s);
+  if (next !== sig) { sig = next; build(s); }
+  update(s);
+  renderMaker(s);
+}
+
+async function tick() {
+  if (stopped || inflight) return;
+  inflight = true;
+  clearTimeout(tickTimer);
+  try {
+    state = await call('/api/remote/state');
+    failures = 0;
+    $('dot').classList.add('on');
+    render();
+  } catch (e) {
+    if (e.status === 403) { inflight = false; fatal(e.message); return; }
+    failures++;
+    if (failures > 1) $('dot').classList.remove('on');
+  }
+  inflight = false;
+  tickTimer = setTimeout(tick, document.hidden ? 5000 : 1500);
+}
+
+
+// ===== «Суперадмин»: new triggers and activities from the phone =============
+const KINDS = {
+  gift: ['🎁', 'Подарок'], chat: ['💬', 'Слово в чате'], like: ['❤️', 'Лайки'],
+  poll: ['🗳', 'Голосование'], wheel: ['🎡', 'Колесо удачи'], goal: ['🎯', 'Цель эфира'],
+};
+const GOALS = [['coins', 'Монеты TikTok'], ['likes', 'Лайки'], ['follows', 'Фоллоу'], ['subs', 'Подписки'], ['gift', 'Подарок'], ['donations', 'Донаты, ₴']];
+const MATCHES = [['word', 'Целое слово или фраза'], ['contains', 'Часть слова (кот — сработает и на «котик»)'], ['exact', 'Сообщение целиком, без других слов'], ['starts', 'Сообщение начинается с (для команд вида !танец)']];
+const EFFECTS = [['key', 'Запретить клавишу'], ['mouse_slow', 'Сделать мышь медленной'], ['mouse_fast', 'Сделать мышь быстрой'],
+  ['voice_robot', 'Голос робота'], ['voice_chipmunk', 'Голос бурундука'], ['voice_echo', 'Эхо в голосе']];
+const isTrigger = kind => kind === 'gift' || kind === 'chat' || kind === 'like';
+const layers = [];  // open sheets, the phone's «back» closes the top one
+let tab = 'run', makerSig = null, giftList = null;
+
+function own(el) { el.setAttribute('data-no-i18n', ''); return el; }  // somebody's own words: never translated
+function kindName(kind) { return T(KINDS[kind][1]); }
+function itemName(it) { return it.title || (it.kind === 'like' ? T('{0} лайков', fmt(it.likes)) : kindName(it.kind)); }
+
+function showTab(name) {
+  tab = name;
+  $('main').hidden = name !== 'run';
+  $('maker').hidden = name !== 'make';
+  $('tabRun').setAttribute('aria-selected', String(name === 'run'));
+  $('tabMake').setAttribute('aria-selected', String(name === 'make'));
+}
+
+function renderMaker(s) {
+  const c = s.create;
+  $('tabs').hidden = !c;
+  if (!c) {
+    if (tab !== 'run') showTab('run');
+    while (layers.length) layers.pop().el.remove();
+    makerSig = null;
+    return;
+  }
+  const next = JSON.stringify([c.kinds, c.items]);
+  if (next === makerSig) return;
+  makerSig = next;
+  const box = $('maker');
+  box.innerHTML = '';
+  const add = h('section', 'card');
+  add.appendChild(h('h2', '', T('Что создать?')));
+  const grid = h('div', 'kinds');
+  c.kinds.forEach(kind => {
+    const b = btn('', '', () => openMaker(kind));
+    b.dataset.kind = kind;
+    b.append(h('i', '', KINDS[kind][0]), h('span', '', kindName(kind)));
+    grid.appendChild(b);
+  });
+  add.append(grid, h('p', 'hint', T('Всё созданное сразу появляется у стримера и начинает работать.')));
+  box.appendChild(add);
+  const list = h('section', 'card');
+  list.appendChild(h('h2', '', T('Создано с пульта')));
+  if (!c.items.length) list.appendChild(h('div', 'empty', T('Пока ничего нет. Менять и удалять здесь можно только созданное с пульта.')));
+  c.items.forEach(it => list.appendChild(itemRow(it)));
+  box.appendChild(list);
+}
+
+function itemRow(it) {
+  const row = h('div', 'item' + (it.on ? '' : ' off')), nm = h('div', 'nm');
+  row.dataset.id = it.id;
+  nm.append(own(h('b', '', itemName(it))), own(h('small', '', kindName(it.kind) + (it.by ? ' · ' + it.by : '') + (it.on ? '' : ' · ' + T('выключен')))));
+  row.append(h('i', '', KINDS[it.kind][0]), nm);
+  const small = (sign, name, run) => { const b = btn(sign, '', run); b.setAttribute('aria-label', name); b.title = name; row.appendChild(b); return b; };
+  if (isTrigger(it.kind)) small('▶', T('Показать на эфире'), () => runTest(it.kind, it.id));
+  if (it.run) small('▶', T('Запустить'), () => act(it.kind === 'poll' ? 'poll_start' : 'wheel_spin', it.run));
+  small('✎', T('Изменить'), () => openMaker(it.kind, it.id));
+  return row;
+}
+
+async function edit(op, kind, id, data) {
+  const r = await call('/api/remote/edit', {op: op, kind: kind, id: id || '', data: data || null});
+  state = r.state;
+  render();
+  return r;
+}
+
+async function runTest(kind, id) {
+  try {
+    const r = await edit('test', kind, id);
+    if (!r.actions.length) toast(T('У этого триггера пока не выбрано ни одного действия'));
+    else if (r.actions.includes('alert') && !r.overlay) toast(T('Сработал, но оверлей у стримера не открыт в OBS или LIVE Studio'));
+    else toast(T('Показано на эфире'), true);
+  } catch (e) { toast(e.message || T('Нет связи с программой')); }
+}
+
+// --- sheets over the page ---
+function openLayer(title, changed) {
+  const el = h('div', 'sheet'), head = h('header'), body = h('div', 'sheet-body');
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  const back = btn('←', '', () => history.back());
+  back.setAttribute('aria-label', T('Назад'));
+  head.append(back, h('b', '', title));
+  el.append(head, body);
+  document.body.appendChild(el);
+  const layer = {el: el, body: body, changed: changed || (() => false)};
+  layers.push(layer);
+  history.pushState({sheet: layers.length}, '');
+  return layer;
+}
+function closeLayer(layer) {  // closed by the page itself, not by «back»
+  layer.changed = () => false;
+  if (layers[layers.length - 1] === layer) history.back();
+}
+window.addEventListener('popstate', () => {
+  const top = layers[layers.length - 1];
+  if (!top) return;
+  if (top.changed() && !confirm(T('Закрыть без сохранения?'))) { history.pushState({sheet: layers.length}, ''); return; }
+  layers.pop().el.remove();
+});
+
+// --- form pieces ---
+function fld(label, el, hint) {
+  const f = h('label', 'fld');
+  f.append(h('span', '', label), el);
+  if (hint) f.appendChild(h('p', 'hint', hint));
+  return f;
+}
+function input(value, max, placeholder) {
+  const e = h('input');
+  e.type = 'text'; e.maxLength = max; e.value = value || ''; e.placeholder = placeholder || '';
+  return e;
+}
+function numInput(value, min, max, placeholder) {
+  const e = h('input');
+  e.type = 'number'; e.inputMode = 'numeric'; e.min = min; e.max = max; e.value = value == null ? '' : value; e.placeholder = placeholder || '';
+  return e;
+}
+function choice(options, value) {
+  const e = h('select');
+  options.forEach(o => { const x = h('option', '', T(o[1])); x.value = o[0]; e.appendChild(x); });
+  e.value = value || options[0][0];
+  return e;
+}
+function toggle(label, on, cls) {
+  const el = h('label', cls || 'chk'), box = h('input');
+  box.type = 'checkbox'; box.checked = !!on;
+  el.append(h('span', '', label), box);
+  return {el: el, box: box};
+}
+function action(label, on, fill) {  // a part of the trigger with its own switch
+  const el = h('div', 'act'), t = toggle(label, on, ' '), inner = h('div', 'act-in');
+  fill(inner);
+  inner.hidden = !on;
+  t.box.addEventListener('change', () => { inner.hidden = !t.box.checked; });
+  el.append(t.el, inner);
+  return {el: el, on: () => t.box.checked, box: t.box};
+}
+function repeat(values, min, max, size, placeholder, addText) {
+  const el = h('div'), rows = h('div'), more = btn('+ ' + addText, '', () => { add('').focus(); });
+  function sync() {
+    const all = rows.querySelectorAll('.rep');
+    all.forEach((r, i) => { r.firstChild.placeholder = T(placeholder, i + 1); r.lastChild.disabled = all.length <= min; });
+    more.hidden = all.length >= max;
+  }
+  function add(value) {
+    const row = h('div', 'rep'), e = input(value, size), del = btn('✕', '', () => { row.remove(); sync(); });
+    del.setAttribute('aria-label', T('Удалить'));
+    row.append(e, del);
+    rows.appendChild(row);
+    sync();
+    return e;
+  }
+  (values.length ? values : []).concat(Array(Math.max(0, min - values.length)).fill('')).forEach(add);
+  el.append(rows, more);
+  return {el: el, values: () => Array.from(rows.querySelectorAll('input')).map(e => e.value.trim()).filter(Boolean)};
+}
+function words(text) { return text.split(',').map(s => s.trim()).filter(Boolean); }
+
+function upload(kind, file, progress) {
+  return new Promise((done, fail) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', '/api/remote/upload?kind=' + kind + '&name=' + encodeURIComponent(file.name));
+    x.setRequestHeader('X-Remote-Key', KEY);
+    x.upload.onprogress = e => { if (e.lengthComputable) progress(Math.round(e.loaded / e.total * 100)); };
+    x.onload = () => {
+      let d = {};
+      try { d = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status === 200 && d.file) done(d.file);
+      else fail(new Error(typeof d.detail === 'string' ? T(d.detail) : T('Ошибка {0}', x.status)));
+    };
+    x.onerror = () => fail(new Error(T('Нет связи с программой')));
+    x.send(file);
+  });
+}
+function filePick(kind, name, accept, label, onChange) {
+  const el = h('div', 'file'), text = own(h('div', '', name ? name.replace(/-[0-9a-f]{6}(?=[.][a-z0-9]+$)/i, '') : '')), pick = h('input');
+  const state = {el: el, file: name || '', url: '', video: /[.](mp4|webm)$/i.test(name || ''), busy: false};
+  pick.type = 'file'; pick.accept = accept; pick.hidden = true;
+  const choose = btn(label, '', () => pick.click());
+  const drop = btn('✕', '', () => { state.file = ''; state.url = ''; text.textContent = ''; sync(); onChange(); });
+  drop.setAttribute('aria-label', T('Убрать файл'));
+  function sync() { drop.hidden = !state.file; text.hidden = !text.textContent; }
+  pick.addEventListener('change', async () => {
+    const f = pick.files[0];
+    pick.value = '';
+    if (!f) return;
+    choose.disabled = state.busy = true;
+    text.hidden = false;
+    try {
+      text.textContent = '0%';
+      state.file = await upload(kind, f, p => { text.textContent = p + '%'; });
+      if (state.url) URL.revokeObjectURL(state.url);
+      state.url = URL.createObjectURL(f);
+      state.video = f.type.startsWith('video/');
+      text.textContent = f.name;
+    } catch (e) { text.textContent = state.file; toast(e.message); }
+    choose.disabled = state.busy = false;
+    sync();
+    onChange(true);
+  });
+  el.append(text, choose, drop, pick);
+  sync();
+  return state;
+}
+
+// --- «Какой подарок?» ---
+async function gifts() {
+  if (!giftList) giftList = await call('/api/remote/gifts');
+  return giftList;
+}
+function giftPick(name, ids, onChange, optional) {
+  const el = btn('', 'pick', () => openGifts(g => { set(g); onChange(); }, optional && value.name));
+  const value = {el: el, name: '', ids: [], img: ''};
+  function set(g) {
+    value.name = g ? g.name : ''; value.ids = g ? g.ids || [] : []; value.img = g ? g.img || '' : '';
+    el.innerHTML = '';
+    if (value.img) { const i = h('img'); i.src = value.img; i.alt = ''; i.referrerPolicy = 'no-referrer'; el.appendChild(i); }
+    el.append(value.name ? own(h('span', '', value.name)) : h('span', '', T('Выбрать подарок')), h('b', '', '›'));
+  }
+  set(name ? {name: name, ids: ids} : null);
+  if (name) {
+    gifts().then(d => {
+      if (value.img || value.name !== name) return;
+      const g = d.gifts.concat(d.seen).find(x => (x.ids || []).some(n => (ids || []).includes(n)) || x.name.toLowerCase() === name.toLowerCase());
+      if (g) { set({name: name, ids: ids, img: g.img}); onChange(); }
+    }).catch(() => {});
+  }
+  return value;
+}
+async function openGifts(done, canClear) {
+  const layer = openLayer(T('Какой подарок?')), find = input('', 80, T('Название подарка')), grid = h('div', 'gifts');
+  find.className = 'find'; find.type = 'search';
+  layer.body.append(find, grid);
+  const take = g => { closeLayer(layer); done(g); };
+  function draw(d) {
+    const q = find.value.trim(), low = q.toLowerCase(), seen = new Set();
+    grid.innerHTML = '';
+    if (canClear && !q) grid.appendChild(btn(T('Без подарка'), '', () => take(null)));
+    const found = d.seen.concat(d.gifts).filter(g => {
+      const id = g.name.toLowerCase() + '/' + ((g.ids || [])[0] || '');
+      if (seen.has(id) || (low && !g.name.toLowerCase().includes(low))) return false;
+      seen.add(id);
+      return true;
+    });
+    if (q && !found.some(g => g.name.toLowerCase() === low)) {
+      const b = btn('', '', () => take({name: q, ids: []}));
+      b.append(own(h('span', '', q)), h('small', '', T('вписать так')));
+      grid.appendChild(b);
+    }
+    found.slice(0, 90).forEach(g => {
+      const b = btn('', '', () => take(g));
+      if (g.img) { const i = h('img'); i.loading = 'lazy'; i.src = g.img; i.alt = ''; i.referrerPolicy = 'no-referrer'; b.appendChild(i); } else b.appendChild(h('i', '', '🎁'));
+      b.append(own(h('span', '', g.name)), own(h('small', '', g.coins ? '🪙 ' + fmt(g.coins) : '')));
+      grid.appendChild(b);
+    });
+  }
+  grid.appendChild(h('div', 'empty', T('Загружаю подарки…')));
+  let list = {seen: [], gifts: []};
+  try { list = await gifts(); } catch (e) { toast(e.message); }
+  find.addEventListener('input', () => draw(list));
+  draw(list);
+}
+
+// --- the form ---
+function defaultText(kind) {
+  if (kind === 'gift') return T('{nick} отправляет {gift} x{count}');
+  if (kind === 'like') return T('{count} лайков! Спасибо, {nick}!');
+  return '{nick}: {message}';
+}
+
+function triggerForm(kind, d, box, isNew) {
+  const c = state.create, a = d.alert || {on: true, gift: kind === 'gift', avatar: kind !== 'gift', nick: false, text: defaultText(kind), media: '', seconds: 5};
+  const s = d.sound || {on: false, file: '', volume: 100}, sc = d.scene || {on: false, name: '', seconds: 5}, k = d.keys || {on: false, combo: '', hold: 0}, fx = d.effect || {on: false, kind: 'key', key: '', raw: false, seconds: 60, label: ''};
+  let gift = null, list = null, match = null, pause = null, likes = null, media, sound;
+  if (kind === 'gift') {
+    gift = giftPick(d.gift, d.gift_ids, draw);
+    box.appendChild(fld(T('Когда зритель отправит'), gift.el));
+  } else if (kind === 'chat') {
+    list = input((d.words || []).join(', '), 1500, T('привет, !танец'));
+    match = choice(MATCHES, d.match);
+    pause = numInput(d.cooldown == null ? 10 : d.cooldown, 0, 86400);
+    box.append(fld(T('Слова или фразы через запятую'), list), fld(T('Как искать'), match), fld(T('Пауза после срабатывания, сек'), pause));
+  } else {
+    likes = numInput(d.likes || 1000, 1, 1000000000);
+    box.appendChild(fld(T('Сколько лайков набрать за эфир'), likes));
+  }
+
+  const look = h('div', 'look'), text = input(a.text, 200), sec = numInput(a.seconds || '', 1, 90, T('авто'));
+  const pic = toggle(T('Картинка подарка'), a.gift), ava = toggle(T('Аватарка'), a.avatar), nick = toggle(T('Ник'), a.nick);
+  function draw() {
+    if (!media) return;
+    look.innerHTML = '';
+    look.appendChild(h('small', '', T('Пример')));
+    const g = gift && gift.name ? gift.name : 'Rose', sample = {nick: T('Зритель'), gift: g, count: kind === 'like' ? likes.value || 1000 : 3, message: list ? words(list.value)[0] || T('Привет!') : ''};
+    if (media.file) {
+      const m = h(media.video ? 'video' : 'img');
+      if (media.video) { m.muted = true; m.autoplay = true; m.loop = true; m.playsInline = true; }
+      m.src = media.url || '/media/' + encodeURIComponent(media.file);
+      m.onerror = () => { m.remove(); };
+      look.appendChild(m);
+    }
+    if (ava.box.checked) look.appendChild(h('div', 'ava'));
+    if (gift && pic.box.checked) {
+      if (gift.img) { const i = h('img', 'gift'); i.src = gift.img; i.alt = ''; i.referrerPolicy = 'no-referrer'; look.appendChild(i); } else look.appendChild(h('div', 'gift', '🎁'));
+    }
+    if (nick.box.checked) look.appendChild(own(h('b', '', sample.nick)));
+    if (text.value.trim()) look.appendChild(own(h('span', '', text.value.replace(/[{](nick|gift|count|message)[}]/g, (m, key) => sample[key]))));
+  }
+  const alertPart = action(T('Алерт на экране'), a.on, inner => {
+    media = filePick('media', a.media, '.png,.jpg,.jpeg,.gif,.webp,.mp4,.webm', T('Своя картинка или видео'), added => {
+      if (added && media.file) {
+        pic.box.checked = false;
+        if (media.video && sec.value === '5') sec.value = '';  // a video plays to its end
+      }
+      draw();
+    });
+    const chips = h('div', 'chips');
+    [['nick', 'ник'], kind === 'gift' && ['gift', 'подарок'], kind !== 'chat' && ['count', 'кол-во'], kind === 'chat' && ['message', 'сообщение']].filter(Boolean).forEach(x => chips.appendChild(btn('+ ' + T(x[1]), '', () => {
+      const at = text.selectionStart == null ? text.value.length : text.selectionStart;
+      text.value = (text.value.slice(0, at) + '{' + x[0] + '}' + text.value.slice(at)).slice(0, 200);
+      text.focus();
+      draw();
+    })));
+    inner.append(look, fld(T('Текст'), text), chips);
+    if (gift) inner.appendChild(pic.el);
+    inner.append(ava.el, nick.el, media.el, fld(T('Сколько показывать, сек'), sec), h('p', 'hint', T('Место и размер на экране стример может поменять у себя в панели.')));
+  });
+  const vol = h('input');
+  vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = s.volume;
+  const soundPart = action(T('Звук'), s.on, inner => {
+    sound = filePick('sound', s.file, '.mp3,.wav,audio/mpeg,audio/wav', T('Загрузить звук'), () => {});
+    inner.append(sound.el, fld(T('Громкость'), vol));
+  });
+  box.append(alertPart.el, soundPart.el);
+
+  const scene = input(sc.name, 200, T('название сцены в OBS')), sceneSec = numInput(sc.seconds || 5, 1, 3600);
+  const scenePart = action(T('Сцена в OBS'), sc.on, inner => {
+    const known = h('datalist');
+    known.id = 'scenes';
+    c.scenes.forEach(name => { const o = h('option'); o.value = name; known.appendChild(o); });
+    scene.setAttribute('list', 'scenes');
+    inner.append(known, fld(T('Сцена'), scene), fld(T('Держать, сек'), sceneSec));
+  });
+  if (c.obs) box.appendChild(scenePart.el);
+  const combo = input(k.combo, 40, T('например, ctrl+alt+1')), hold = numInput(k.hold || '', 0, 60, '0');
+  combo.autocapitalize = 'none'; combo.autocomplete = 'off'; combo.spellcheck = false;
+  const keyPart = action(T('Нажатие клавиш'), k.on, inner => inner.append(fld(T('Сочетание'), combo, T('Нажмётся на компьютере стримера.')), fld(T('Удерживать, сек'), hold)));
+  const fxKind = choice(EFFECTS, fx.kind), fxKey = input(fx.key, 20, T('например, space')), fxSec = numInput(fx.seconds || 60, 3, 600), fxLabel = input(fx.label, 40);
+  const fxRaw = toggle(T('Для шутеров'), fx.raw), fxKeyFld = fld(T('Какая клавиша'), fxKey, T('Английское название: space, w, shift, ctrl, f5.'));
+  fxKey.autocapitalize = 'none'; fxKey.autocomplete = 'off'; fxKey.spellcheck = false;
+  const fxSync = () => { fxKeyFld.hidden = fxKind.value !== 'key'; fxRaw.el.hidden = !fxKind.value.startsWith('mouse_'); };
+  fxKind.addEventListener('change', fxSync);
+  fxSync();
+  const fxPart = action(T('Эффект на время'), fx.on, inner => inner.append(fld(T('Что произойдёт'), fxKind), fxKeyFld, fxRaw.el, fld(T('Сколько секунд'), fxSec), fld(T('Подпись на экране'), fxLabel), h('p', 'hint', T('Действует на компьютере стримера.'))));
+  if (c.keys) box.append(fxPart.el, keyPart.el);
+  const title = input(d.title, 80);
+  box.appendChild(fld(T('Название в списке (необязательно)'), title));
+  [text, list, likes, ava.box, nick.box, pic.box].forEach(e => { if (e) e.addEventListener('input', draw); });
+  draw();
+  return () => {
+    if (media.busy || sound.busy) throw new Error(T('Подождите, файл ещё загружается'));
+    const out = {
+      title: title.value,
+      alert: {on: alertPart.on(), gift: !!gift && pic.box.checked, avatar: ava.box.checked, nick: nick.box.checked, text: text.value, media: media.file, seconds: sec.value || 0},
+      sound: {on: soundPart.on(), file: sound.file, volume: vol.value},
+      scene: {on: scenePart.on(), name: scene.value, seconds: sceneSec.value},
+    };
+    if (c.keys) {
+      out.keys = {on: keyPart.on(), combo: combo.value, hold: hold.value || 0};
+      out.effect = {on: fxPart.on(), kind: fxKind.value, key: fxKey.value, raw: fxRaw.box.checked, seconds: fxSec.value, label: fxLabel.value};
+    }
+    if (gift) { out.gift = gift.name; out.gift_ids = gift.ids; }
+    if (list) { out.words = words(list.value); out.match = match.value; out.cooldown = pause.value; }
+    if (likes) out.likes = likes.value;
+    return out;
+  };
+}
+
+function pollForm(d, box) {
+  const q = input(d.question, 200, T('напр. Во что играем дальше?')), sec = numInput(d.seconds == null ? 60 : d.seconds, 0, 3600);
+  const list = repeat(d.options || [], 2, 6, 80, 'Вариант {0}', T('вариант'));
+  const f = h('div', 'fld');
+  f.append(h('span', '', T('Варианты')), list.el);
+  box.append(fld(T('Вопрос'), q), f, fld(T('Длительность, сек'), sec, T('0 — пока не завершите сами. Зрители голосуют номером или названием варианта в чате.')));
+  return () => ({question: q.value, options: list.values(), seconds: sec.value});
+}
+
+function wheelForm(d, box) {
+  const title = input(d.title, 120, T('напр. Задание для стримера')), said = input((d.words || []).join(', '), 1200, T('напр. !колесо'));
+  const list = repeat(d.sectors || ['', '', ''], 2, 24, 60, 'Сектор {0}', T('сектор')), gift = giftPick(d.gift, [], () => {}, true);
+  const f = h('div', 'fld');
+  f.append(h('span', '', T('Секторы')), list.el);
+  box.append(fld(T('Название'), title), f, fld(T('Крутить за подарок (необязательно)'), gift.el), fld(T('Крутить по слову в чате (необязательно)'), said));
+  return () => ({title: title.value, sectors: list.values(), words: words(said.value), gift: gift.name});
+}
+
+function goalForm(d, box) {
+  const title = input(d.title, 120, T('напр. На новый микрофон')), kind = choice(GOALS, d.kind), target = numInput(d.target || 1000, 1, 1000000000);
+  const gift = giftPick(d.gift, [], () => {}), giftFld = fld(T('Какой подарок считать'), gift.el);
+  const sync = () => { giftFld.hidden = kind.value !== 'gift'; };
+  kind.addEventListener('change', sync);
+  sync();
+  box.append(fld(T('Название'), title), fld(T('Что считать'), kind), giftFld, fld(T('Сколько набрать'), target));
+  return () => ({title: title.value, kind: kind.value, gift: gift.name, target: target.value});
+}
+
+async function openMaker(kind, id) {
+  let data = {};
+  if (id) {
+    try { data = (await edit('get', kind, id)).form; } catch (e) { toast(e.message); return; }
+  }
+  if (!state.create) return;
+  let read = null, first = '';
+  const now = () => { try { return JSON.stringify(read()); } catch (e) { return 'busy'; } };
+  const layer = openLayer((id ? '' : T('Новое:') + ' ') + kindName(kind), () => now() !== first);
+  const form = h('form');
+  form.addEventListener('submit', e => { e.preventDefault(); save(false); });
+  layer.body.appendChild(form);
+  read = isTrigger(kind) ? triggerForm(kind, data, form, !id) : (kind === 'poll' ? pollForm : kind === 'wheel' ? wheelForm : goalForm)(data, form);
+  first = now();
+  const item = id && state.create.items.find(x => x.id === id);
+  if (item) {
+    const row = h('div', 'row');
+    if (isTrigger(kind)) row.appendChild(btn(item.on ? T('Выключить') : T('Включить'), '', () => step('toggle')));
+    row.appendChild(btn(T('Удалить'), 'danger', () => { if (confirm(T('Удалить «{0}»?').replace('{0}', () => itemName(item)))) step('delete'); }));
+    layer.body.appendChild(row);
+  }
+  const foot = h('div', 'sheet-foot'), ok = btn(T('Сохранить'), isTrigger(kind) ? '' : 'primary', () => save(false));
+  foot.appendChild(ok);
+  if (isTrigger(kind)) foot.appendChild(btn(T('Сохранить и показать'), 'primary', () => save(true)));
+  layer.el.appendChild(foot);
+
+  function busy(on) { foot.querySelectorAll('button').forEach(b => { b.disabled = on; }); }
+  async function step(op) {
+    busy(true);
+    try {
+      await edit(op, kind, id);
+      closeLayer(layer);
+      toast(T('Готово'), true);
+    } catch (e) { toast(e.message); }
+    busy(false);
+  }
+  async function save(show) {
+    busy(true);
+    try {
+      const r = await edit('save', kind, id, read());
+      closeLayer(layer);
+      if (show) await runTest(kind, r.id); else toast(T('Сохранено'), true);
+    } catch (e) { toast(e.message || T('Нет связи с программой')); }
+    busy(false);
+  }
+}
+
+$('tabRun').addEventListener('click', () => showTab('run'));
+$('tabMake').addEventListener('click', () => showTab('make'));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+setInterval(drawClock, 250);
+if (!KEY) fatal(T('В ссылке нет ключа пульта — откройте ссылку от стримера целиком.'));
+else tick();
+</script>
+</body>
+</html>
