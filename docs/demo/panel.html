@@ -1717,7 +1717,7 @@
           <label class="checkbox-row"><input type="checkbox" id="donatikAutoconnect" onchange="saveConfig()"><span>Подключать при запуске программы</span></label>
         </div>
         <div class="card block-off" id="licenseCard">
-          <h2 style="margin-top:0">Подписка PRO<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>PRO снимает ограничения бесплатной версии (сравнение — в таблице ниже). После оплаты ключ приходит на почту: вставьте его сюда и нажмите «Активировать».<br><br>Один ключ работает на двух компьютерах, например на ПК и на ноутбуке с OBS. Чтобы перенести ключ на другой компьютер, нажмите здесь «Отключить на этом ПК».<br><br>Программа проверяет ключ раз в 12 часов. Без интернета PRO работает до конца оплаченного срока и ещё 7 дней. Во время эфира PRO не отключается никогда: если подписка закончится посреди эфира, ограничения включатся только после него.<br><br>Настройки PRO-функций не удаляются в бесплатной версии — после покупки или продления всё заработает как было.</template></span></h2>
+          <h2 style="margin-top:0">Подписка PRO<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>PRO снимает ограничения бесплатной версии (сравнение — в таблице ниже). После оплаты ключ приходит на почту: вставьте его сюда и нажмите «Активировать».<br><br>Один ключ работает на одном компьютере. Введёте его на другом, и PRO перейдёт туда, а здесь отключится.<br><br>Второму компьютеру с OBS или LIVE Studio ключ не нужен: оверлеи открываются на нём по адресу этого компьютера, а панель по ссылке из карточки «Пульт с телефона».<br><br>Программа проверяет ключ раз в 12 часов. Без интернета PRO работает до конца оплаченного срока и ещё 7 дней. Во время эфира PRO не отключается никогда: если подписка закончится посреди эфира, ограничения включатся только после него.<br><br>Настройки PRO-функций не удаляются в бесплатной версии — после покупки или продления всё заработает как было.</template></span></h2>
           <div class="license-state" id="licenseState"></div>
           <div class="live-row" id="licenseActivateRow">
             <input type="text" id="licenseKey" placeholder="ключ лицензии из письма" autocomplete="off" spellcheck="false" style="flex:1 1 280px" onkeydown="if (event.key === 'Enter') activateLicense()">
@@ -1726,6 +1726,7 @@
           </div>
           <div class="live-row" id="licenseActiveRow" style="display:none">
             <span>Ключ: <code id="licenseKeyMasked"></code></span>
+            <button type="button" class="btn-primary" id="licenseTakeBtn" style="display:none" onclick="activateLicense(true)">Вернуть PRO на этот компьютер</button>
             <button type="button" class="btn-secondary" onclick="refreshLicense()">Проверить сейчас</button>
             <button type="button" class="btn-secondary" id="licensePortalBtn" onclick="openBillingPortal()">Управлять подпиской</button>
             <button type="button" class="btn-danger" onclick="deactivateLicense()">Отключить на этом ПК</button>
@@ -5826,7 +5827,9 @@ function applyLicense(lic) {
 function renderLicenseCard(lic) {
   const state = document.getElementById('licenseState');
   const lines = [];
-  if (lic.pending_downgrade) {
+  if (lic.pending_downgrade && lic.moved) {
+    lines.push('<b class="pro-word">PRO</b> — ключ перенесён на другой компьютер. Здесь PRO работает до конца эфира.');
+  } else if (lic.pending_downgrade) {
     lines.push('<b class="pro-word">PRO</b> — подписка закончилась, но PRO работает до конца эфира. После эфира включится бесплатная версия.');
   } else if (lic.pro && lic.expires_at == null) {
     lines.push('<b class="pro-word">PRO</b> — навсегда. Спасибо за поддержку!');
@@ -5839,7 +5842,7 @@ function renderLicenseCard(lic) {
     lines.push('<b>' + T('Бесплатная версия') + '</b> ' + T('— до {0} триггеров подарков, картинка, видео или звук — у {1} из них, {2} подключение OBS. Остальное — в PRO.', l.gift_triggers, l.media_triggers, l.obs_targets));
   }
   state.innerHTML = lines.join('');
-  if (lic.last_error) {
+  if (lic.last_error && !(lic.pending_downgrade && lic.moved)) {
     const err = document.createElement('div');
     err.className = 'license-err';
     err.textContent = (lic.pro ? 'Последняя проверка ключа не удалась: ' : '') + lic.last_error;
@@ -5847,6 +5850,7 @@ function renderLicenseCard(lic) {
   }
   document.getElementById('licenseActivateRow').style.display = lic.has_key && lic.pro ? 'none' : '';
   document.getElementById('licenseActiveRow').style.display = lic.has_key ? '' : 'none';
+  document.getElementById('licenseTakeBtn').style.display = lic.moved ? '' : 'none';
   document.getElementById('licenseKeyMasked').textContent = lic.key_masked || '';
   document.getElementById('licensePortalBtn').style.display = lic.has_key && lic.kind === 'subscription' ? '' : 'none';
   document.querySelectorAll('.licenseBuyBtn').forEach(b => {
@@ -6002,16 +6006,16 @@ async function licenseRequest(path, body) {
   return data;
 }
 
-async function activateLicense() {
+async function activateLicense(again) {  // again = the key this computer had before
   const input = document.getElementById('licenseKey');
-  const key = input.value.trim();
-  if (!key) { showLicenseMsg('Вставьте ключ лицензии.', true); return; }
+  const key = again === true ? '' : input.value.trim();
+  if (!key && again !== true) { showLicenseMsg('Вставьте ключ лицензии.', true); return; }
   showLicenseMsg('Проверяю ключ…');
   try {
     const lic = await licenseRequest('/api/license/activate', {key: key});
     input.value = '';
     applyLicense(lic);
-    showLicenseMsg(lic.pro ? 'Готово, PRO включён. Спасибо за поддержку!' : 'Ключ принят, но PRO по нему не активен.', !lic.pro);
+    showLicenseMsg(lic.pro && lic.moved_here ? 'Готово, PRO включён. На прежнем компьютере он отключится сам в течение 12 часов.' : lic.pro ? 'Готово, PRO включён. Спасибо за поддержку!' : 'Ключ принят, но PRO по нему не активен.', !lic.pro);
   } catch (e) {
     showLicenseMsg(e.message, true);
   }
