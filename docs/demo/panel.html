@@ -836,7 +836,7 @@
     background: #7a1530; border: 1px solid #ff6b86; color: #fff; font-weight: 600; font-size: 14.5px; box-shadow: 0 12px 40px rgba(0,0,0,.55); max-width: calc(100vw - 24px); box-sizing: border-box; }
   .blur-banner button { flex: none; min-height: 36px; padding: 0 16px; border: 0; border-radius: 10px; background: #fff; color: #7a1530; font-weight: 700; }
   .act .trigger-ticker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .act .tk-note { flex: 1 1 100%; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--dim2); }
+  .act .tk-note.bad { color: #ffb86b; } .act .tk-note { flex: 1 1 100%; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--dim2); }
   /* ===== «Studio 2»: trigger list, live desk, overlay canvas, tutorial ===== */
   svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   :root { --dim2: #a7aebd; }
@@ -1793,6 +1793,8 @@
             <tr><td>1 подключение OBS</td><td class="pro-col">Несколько OBS и профили</td></tr>
             <tr><td>Шкала лайков, топ зрителей, лента чата в программе</td><td class="pro-col">Twitch, Kick, YouTube, донаты и оверлей общего чата</td></tr>
             <tr><td>«Алерты» с картинкой, видео или звуком на 3 триггера</td><td class="pro-col">Медиа и звуки без лимита</td></tr>
+            <tr><td>Пульт с телефона в своей Wi-Fi сети</td><td class="pro-col">Пульт через интернет по постоянной ссылке</td></tr>
+            <tr><td>—</td><td class="pro-col">Blur и бегущая строка</td></tr>
             <tr><td>—</td><td class="pro-col">Эффекты на время: запрет клавиши, мышь, голос робота, бурундука и эхо</td></tr>
           </table>
         </div>
@@ -1867,7 +1869,7 @@
             <label class="checkbox-row"><input type="checkbox" id="remoteInternet" onchange="remoteToggleInternet(this)"><span>Открыть пульт через интернет</span></label>
             <span id="remoteTunnelStatus" class="hint"></span>
           </div>
-          <div class="hint">Временный адрес *.trycloudflare.com: работает, пока включено, и меняется при каждом включении. Через интернет открывается только пульт — панель и настройки остаются на этом ПК. При первом включении программа один раз скачает cloudflared (56 МБ).</div>
+          <div class="hint">Ссылки постоянные: после перезапуска программы они остаются прежними, а доступ включается сам. Работают, пока программа запущена. Через интернет открывается только пульт, панель и настройки остаются на этом компьютере. При первом включении программа один раз скачает cloudflared (56 МБ).</div>
           <div id="remoteNetBox" hidden>
             <div class="poll-url-row"><span>Ваш пульт через интернет:</span><code id="remoteOwnerNet"></code><button type="button" class="btn-secondary" onclick="copyPollLink(this, (remoteInfo || {owner: {}}).owner.internet || '')">Копировать</button></div>
             <div id="qrInternet"></div>
@@ -5103,6 +5105,7 @@ async function loadRemote(qr) {
 function remoteTunnelText(t) {
   if (t.phase === 'downloading') return T('скачиваю cloudflared… {0}%', t.progress || 0);
   if (t.phase === 'starting') return T('подключаюсь…');
+  if (t.phase === 'on' && t.address === 'error') return T('включено, но до сервера Triggera не достучаться: пока действует временная ссылка');
   if (t.phase === 'on') return T('включено — ссылки «через интернет» работают');
   if (t.phase === 'error') return T(t.error || 'ошибка') + (t.reason ? ' (' + t.reason + ')' : '');
   return T('выключено');
@@ -5116,7 +5119,7 @@ function renderRemote(data) {
   document.getElementById('remotePanelUrl').textContent = o.panel;
   const t = data.tunnel;
   const box = document.getElementById('remoteInternet');
-  box.checked = t.phase === 'downloading' || t.phase === 'starting' || t.phase === 'on';
+  box.checked = !!t.wanted;
   box.disabled = !data.pro || !data.enabled;
   const status = document.getElementById('remoteTunnelStatus');
   status.textContent = data.pro ? remoteTunnelText(t) : T('доступно в PRO');
@@ -5137,6 +5140,8 @@ function renderRemote(data) {
   clearTimeout(remotePollTimer);
   if (t.phase === 'downloading' || t.phase === 'starting') {
     remotePollTimer = setTimeout(() => loadRemote(false), 1000);
+  } else if (t.wanted && (t.phase === 'error' || t.address === 'wait' || t.address === 'error')) {
+    remotePollTimer = setTimeout(() => loadRemote(remoteNetQrFor !== o.internet), 3000);
   } else if (o.internet && remoteNetQrFor !== o.internet) {
     loadRemote(true);
   }
@@ -6502,7 +6507,8 @@ function tpChips(ed) {
   if (note) out.push('<span class="tp-chip pro" title="' + escHtml(note) + '"><span>' + (note.length > 14 ? T('Лимит FREE') : escHtml(note)) + '</span></span>');
   if (actWorks(ed, 'alert')) out.push('<span class="tp-chip" title="' + T('Показывает алерт на оверлее') + '">' + icon('alert') + '<span>' + T('Алерт') + '</span></span>');
   if (actWorks(ed, 'sound')) out.push('<span class="tp-chip">' + icon('sound') + userText(soundDisplayName(ed.effects.dataset.soundFile)) + '</span>');
-  if (actWorks(ed, 'ticker')) out.push('<span class="tp-chip">' + icon('ticker') + '<span>' + T('Бегущая строка') + '</span></span>');
+  if (actWorks(ed, 'ticker') && tkLocked()) out.push('<span class="tp-chip pro" title="' + escHtml(T('Бегущая строка работает только в PRO.')) + '">' + icon('ticker') + '<span>PRO</span></span>');
+  else if (actWorks(ed, 'ticker')) out.push('<span class="tp-chip">' + icon('ticker') + '<span>' + T('Бегущая строка') + '</span></span>');
   if (actWorks(ed, 'effect') && fxLocked()) out.push('<span class="tp-chip pro" title="' + escHtml(T('Эффекты на время работают только в PRO.')) + '">' + icon('effect') + '<span>PRO</span></span>');
   else if (actWorks(ed, 'effect')) out.push('<span class="tp-chip">' + icon('effect') + userText(fxTitle(fxOf(ed.effects))) + '</span>');
   if (actWorks(ed, 'keys')) out.push('<span class="tp-chip">' + icon('keys') + userText(ed.keys.value.trim() || ed.back.value.trim()) + '</span>');
@@ -6652,6 +6658,12 @@ function tpSyncAlert(ed) {
   if (tokens.dataset.for !== want.join()) {
     tokens.dataset.for = want.join();
     tokens.innerHTML = want.map(t => '<button type="button" data-token="' + t + '" title="' + escHtml(T('Вставить в текст: {0}', '{' + t + '}')) + '"><span>+ ' + T(ALERT_TOKEN_NAMES[t]) + '</span></button>').join('');
+  }
+  const note = ed.effects.querySelector('.tk-note'), locked = tkLocked();
+  if (note.dataset.locked !== String(locked)) {
+    note.dataset.locked = String(locked);
+    note.textContent = locked ? T('Бегущая строка работает только в PRO. Настройки сохранятся и заработают после покупки.') : T('Едет в основном оверлее. Скорость и цвета настраиваются в «Виджеты» → «Бегущая строка».');
+    note.classList.toggle('bad', locked);
   }
   const line = ed.effects.querySelector('.tk-tokens'), all = ALERT_KIND_TOKENS[kind] || [];
   if (line.dataset.for !== all.join()) {
@@ -6823,7 +6835,7 @@ function effectsMarkup() {
       </select><span class="trigger-sound-msg"></span></div>`) + actHtml('ticker', 'Бегущая строка', `<div class="trigger-ticker">
       ${fldHtml('Текст', '<input type="text" class="tk-text" maxlength="200">')}<div class="al-tokens tk-tokens"></div>
       ${fldHtml('Сколько секунд идёт', '<input type="number" class="tk-sec" min="3" max="600">')}
-      <p class="tk-note">Едет в основном оверлее. Скорость и цвета настраиваются в «Виджеты» → «Бегущая строка».</p>
+      <p class="tk-note"></p>
     </div>`) + actHtml('effect', 'Эффект на время', `<div class="trigger-fx">
       ${fldHtml('Что произойдёт', '<select class="fx-kind">' + FX_KINDS.map(k => '<option value="' + k[0] + '">' + k[1] + '</option>').join('') + '</select>')}
       ${fldHtml('Какая клавиша', '<div class="keys-line"><input type="text" class="fx-key" maxlength="20" placeholder="например, space"><button type="button" class="btn-secondary fx-record">Записать</button></div>', 'fx-f-key')}
@@ -6850,6 +6862,7 @@ function fxOf(box) {
   return {kind: q('.fx-kind').value, key: fxKeyOf(q('.fx-key').value), raw: q('.fx-raw').checked, seconds: isNaN(sec) ? 60 : Math.max(3, Math.min(600, sec)), label: q('.fx-label').value.trim()};
 }
 
+const tkLocked = () => planFree() && license.pro_blocks.includes('ticker');
 function tkOf(box) {
   const text = box.querySelector('.tk-text'), sec = text ? parseInt(box.querySelector('.tk-sec').value, 10) : 15;
   return {text: text ? text.value.trim() : '', seconds: isNaN(sec) ? 15 : Math.max(3, Math.min(600, sec))};
@@ -7368,7 +7381,7 @@ async function tpTestRun(node) {
   const row = document.querySelector('.tp-row[data-id="' + node._tpId + '"]');
   if (row) { row.classList.remove('run'); void row.offsetWidth; row.classList.add('run'); setTimeout(() => row.classList.remove('run'), 3000); }
   if (TP.sel === node) { document.getElementById('tpBody').scrollTo({top: 0, behavior: 'smooth'}); tpRenderStage(true); }
-  if (!data.actions.length) toast(actWorks(ed, 'effect') && fxLocked() ? 'Эффекты на время работают только в PRO.' : 'У этого триггера пока не выбрано ни одного действия');
+  if (!data.actions.length) toast(actWorks(ed, 'effect') && fxLocked() ? 'Эффекты на время работают только в PRO.' : actWorks(ed, 'ticker') && tkLocked() ? 'Бегущая строка работает только в PRO.' : 'У этого триггера пока не выбрано ни одного действия');
   else if (data.actions.includes('ticker') && !data.ticker) toast('Бегущая строка не открыта в OBS или LIVE Studio, поэтому зрители её не увидят');
   else if (data.actions.includes('alert') && !data.overlay) toast('Сработал. Оверлей не открыт в OBS или LIVE Studio, поэтому алерт виден только здесь');
   else toast(T('Тест: {0}', name));
@@ -7727,7 +7740,7 @@ function deskRenderQuick() {
   const polls = has('polls') ? Array.from(document.querySelectorAll('#pollRows .poll-card')).map(r => [r.dataset.pollId, r.querySelector('.poll-question').value.trim() || T('Без вопроса')]) : [];
   const wheels = has('wheel') ? Array.from(document.querySelectorAll('#wheelRows .wheel-card')).map(r => [r.dataset.wheelId, r.querySelector('.wheel-title').value.trim() || T('Колесо удачи')]) : [];
   const tests = tpNodes().map(edOf).filter(e => TP_ACTIONS.some(a => actWorks(e, a))).map(e => [String(tpId(e.node)), tpTitle(e)]);
-  const blur = has('blur') && d.blur && (d.blur.on || d.blur.overlays || byIdOf('blurHotkey').value.trim()) ? d.blur : null;
+  const blur = has('blur') && !(planFree() && license.pro_blocks.includes('blur')) && d.blur && (d.blur.on || d.blur.overlays || byIdOf('blurHotkey').value.trim()) ? d.blur : null;
   const pollOn = d.poll && d.poll.phase !== 'idle', sub = d.subathon || {}, subOn = has('subathon') && sub.enabled;
   const sig = JSON.stringify([has('tts'), !!blur, polls, pollOn, wheels, subOn, sub.phase, tests]);
   if (box._sig !== sig && !box.contains(document.activeElement && document.activeElement.tagName === 'SELECT' ? document.activeElement : null)) {
@@ -8020,7 +8033,7 @@ function cvLeave() { Object.keys(CV.els).forEach(k => { CV.els[k].remove(); dele
 
 function cvNote(i) {
   if (i.key === 'likes_gauge' && !document.getElementById('randomGiftEnabled').checked) return T('Появится на эфире, когда включён «Розыгрыш по лайкам» в триггерах.');
-  if (planFree() && (i.key === 'chat' || i.key === 'timer' || (i.key === 'effects' && license.pro_effects))) return T('Функция PRO: в бесплатной версии зрители её не увидят.');
+  if (planFree() && (i.key === 'chat' || i.key === 'timer' || (i.key === 'ticker' && tkLocked()) || (i.key === 'effects' && license.pro_effects))) return T('Функция PRO: в бесплатной версии зрители её не увидят.');
   if (i.key === 'goal' && !document.querySelector('#goalRows .goal-card')) return T('Пока нет ни одной цели, здесь показан пример.');
   if (i.key === 'wheel') return T('На эфире видно, только пока колесо крутится.');
   if (i.key === 'ticker') return T('На эфире видно, только пока строка идёт. Текст и расписание: «Виджеты» → «Бегущая строка».');

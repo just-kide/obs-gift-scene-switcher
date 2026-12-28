@@ -385,6 +385,9 @@ async function tick() {
     if (e.status === 403) { inflight = false; fatal(e.message); return; }
     failures++;
     if (failures > 1) $('dot').classList.remove('on');
+    // Over the internet the address changes when the program is restarted:
+    // the permanent link's page waits for the new one and opens it.
+    if (failures >= 6 && state && state.link) { stopped = true; location.replace(state.link + '.' + KEY); return; }
   }
   inflight = false;
   tickTimer = setTimeout(tick, document.hidden ? 5000 : 1500);

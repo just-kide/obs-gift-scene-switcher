@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /demo/
+Disallow: /r/
 
 Sitemap: https://triggera.stream/sitemap.xml
