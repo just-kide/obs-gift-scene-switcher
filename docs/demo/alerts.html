@@ -404,10 +404,12 @@ function fitAlertText(el, size, maxWidth) {
 // Alerts overlay: add this page to TikTok LIVE Studio as a "Link" source
 // (or to OBS as a Browser source), stretched over the whole screen. Media
 // is placed by % of this page, exactly as in the panel's placement popup.
-const APP_VERSION = '1.0.13';
+const APP_VERSION = '1.0.14';
 const clientId = 'ov' + Math.random().toString(36).slice(2, 10);
 const post = (path, body) => fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).catch(() => {});
-const beat = () => post('/api/overlay/beat', {client: clientId});
+// The size goes along: the panel warns when this source is neither 9:16 nor 16:9.
+const host = /TikTokLIVEStudio/i.test(navigator.userAgent) ? 'studio' : window.obsstudio ? 'obs' : '';
+const beat = () => post('/api/overlay/beat', {client: clientId, w: window.innerWidth, h: window.innerHeight, host: host});
 
 // Shows the alert once its builder pictures (gift, avatar) have loaded --
 // at most `ms` later, so a slow picture never holds the alert back.

@@ -1069,6 +1069,7 @@
   /* overlay canvas */
   .cv { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 400px; }
   .cv-main { display: flex; flex-direction: column; gap: 14px; min-height: 0; min-width: 0; padding: 24px clamp(16px, 2.4vw, 34px) 20px; }
+  .ov-size-hint { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 12px; background: rgba(255,176,32,0.1); border: 1px solid rgba(255,176,32,0.4); color: var(--text); font-size: 13.5px; line-height: 1.5; } .ov-size-hint b { color: #ffd27a; } .ov-side .ov-size-hint, .tut .ov-size-hint { margin: 10px 0; }
   .cv-top { display: flex; align-items: center; gap: 16px; } .cv-top > div { flex: 1; min-width: 0; }
   .cv-link { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 10px 10px 16px; border-radius: 12px; background: var(--surface); } .cv-link-l { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dim2); } .cv-link code { flex: 1 1 200px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--text); }
   .cv-stage-wrap { flex: 1; min-height: 260px; display: grid; place-items: center; }
@@ -1184,7 +1185,7 @@
       <button class="rail-item" type="button" data-page="tts" title="Озвучка"><span class="rail-icon c-cyan"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></span><span class="rail-label">Озвучка</span></button>
       <button class="rail-item" type="button" data-page="overlays" title="Оверлеи"><span class="rail-icon c-blue"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="rail-label">Оверлеи</span></button>
       <button class="rail-item" type="button" data-page="setup" title="Настройка"><span class="rail-icon c-green"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="rail-label">Настройка</span></button>
-      <div class="rail-version" title="Версия программы">v1.0.13</div>
+      <div class="rail-version" title="Версия программы">v1.0.14</div>
     </aside>
     <aside class="subnav">
       <div class="subnav-head" id="subnavHead">Старт</div>
@@ -1601,8 +1602,9 @@
               <div><h1 class="page-title">Холст оверлея</h1><div class="tp-sub">Всё, что видят зрители поверх эфира. Двигайте элементы мышкой, оверлей обновится сразу.</div></div>
               <span class="badge overlay-alive off" title="Сколько копий оверлея сейчас открыто (LIVE Studio, OBS)">не подключён</span>
             </div>
-            <div class="cv-link"><span class="cv-link-l">Ссылка для OBS или LIVE Studio<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template><b>OBS:</b> источник «Браузер», вставьте ссылку и растяните на весь экран.<br><b>TikTok LIVE Studio:</b> «Добавить источник» → «Ссылка», включите «Включить звук» и «Сделать постоянно активным», растяните слой на весь экран. Запускайте Triggera раньше LIVE Studio.</template></span></span>
+            <div class="cv-link"><span class="cv-link-l">Ссылка для OBS или LIVE Studio<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template><b>OBS:</b> источник «Браузер», вставьте ссылку и растяните на весь экран.<br><b>TikTok LIVE Studio:</b> «Добавить источник» → «Ссылка». Включите «Включить звук», «Сделать постоянно активным» и «Свое разрешение», впишите 1080 и 1920 (для горизонтального эфира 1920 и 1080) и нажмите «По размеру». Запускайте Triggera раньше LIVE Studio.</template></span></span>
               <code id="cvUrl"></code><button type="button" class="btn-primary" id="cvCopy">Копировать</button><button type="button" class="btn-secondary" id="cvOpen">Открыть</button></div>
+            <div class="ov-size-hint" style="display:none"></div>
             <div class="cv-stage-wrap" id="cvStageWrap"><div class="cv-stage" id="cvStage" data-no-i18n></div></div>
           </div>
           <aside class="cv-side" id="cvSide">
@@ -1628,12 +1630,7 @@
           <h2 style="margin-top:0">TikTok</h2>
           <label>Имя пользователя TikTok (без @)</label>
           <input type="text" id="tiktokUsername">
-          <label>Источник подключения<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Если программа уже слушает эфир, она сама переподключится через новый источник.</template></span></label>
-          <div class="segmented">
-            <label><input type="radio" name="tiktokSource" value="euler" onchange="updateTiktokSourceVisibility()"><span>Euler Stream<small>бесплатно</small></span></label>
-            <label><input type="radio" name="tiktokSource" value="tiktools" onchange="updateTiktokSourceVisibility()"><span>tik.tools<small>по ключу</small></span></label>
-          </div>
-          <div id="tiktokKeyHint" class="voice-status" style="display:none"></div>
+          <div id="tiktokNote" class="voice-status" style="display:none"></div>
           <div style="margin-top:10px">
             <button class="btn-primary" onclick="startTikTok()">Запустить прослушивание</button>
             <button class="btn-danger" onclick="stopTikTok()">Остановить</button>
@@ -1753,11 +1750,6 @@
         </div>
         <div class="card" id="keysCard">
           <h2 style="margin-top:0">Ключи<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Все ключи доступа в одном месте. Хранятся только в настройках на этом компьютере и попадают в «Экспорт настроек», поэтому не передавайте свой экспорт другим людям.</template></span></h2>
-          <div class="keys-group">TikTok LIVE</div>
-          <label>tik.tools API-ключ (нужен для источника tik.tools)<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Платный сервис <a href="https://tik.tools" target="_blank" rel="noopener">tik.tools</a> — без ключа не заработает (пробный ключ действует 7 дней). Ключ — в личном кабинете <a href="https://tik.tools/dashboard" target="_blank" rel="noopener">tik.tools/dashboard</a>.</template></span></label>
-          <input type="password" id="tiktokApiKey" placeholder="ключ из tik.tools/dashboard" autocomplete="off" oninput="updateTiktokSourceVisibility()">
-          <label>Euler Stream API-ключ (необязательно, работает и без него)<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Бесплатно, через сервис <a href="https://www.eulerstream.com" target="_blank" rel="noopener">Euler Stream</a>. Без ключа есть ограничение на число подключений с одного компьютера, и TikTok изредка отклоняет подключение — программа тогда сама пробует снова. Свой ключ тоже бесплатный и даёт отдельную квоту: зарегистрируйтесь на eulerstream.com, скопируйте ключ из личного кабинета и вставьте сюда.</template></span></label>
-          <input type="password" id="eulerApiKey" placeholder="можно оставить пустым — работает и без ключа" autocomplete="off">
           <div data-needs-block="twitch">
             <div class="keys-group">Twitch</div>
             <label>Client ID приложения Twitch (только для фоллоу и наград за баллы)<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Без него работают чат, Bits, подписки и рейды. Client ID нужен только для фоллоу и наград за баллы канала. Как получить (один раз, около 3 минут):<br>1. Включите двухфакторную аутентификацию в Twitch: <a href="https://www.twitch.tv/settings/security" target="_blank" rel="noopener">Настройки → Безопасность</a>. Без неё Twitch не даст создать приложение.<br>2. Откройте <a href="https://dev.twitch.tv/console/apps/create" target="_blank" rel="noopener">dev.twitch.tv/console/apps/create</a> и войдите своим аккаунтом Twitch.<br>3. Name — любое уникальное имя, например «gift-switcher-вашник». OAuth Redirect URLs — <code>http://localhost</code>. Category — «Application Integration». Client Type — <b>Public</b>.<br>4. Нажмите «Create», затем «Manage» у созданного приложения и скопируйте Client ID.<br>5. Вставьте сюда, затем в карточке Twitch нажмите «Войти через Twitch».<br>Client ID — не секрет, но вход (токен) хранится только на этом компьютере и в экспорт настроек не попадает.</template></span></label>
@@ -1768,7 +1760,7 @@
           <input type="password" id="ttsGoogleApiKey" placeholder="вставьте ключ (начинается с AIza…)" autocomplete="off" onchange="loadVoiceCatalog(true)">
           <label>…или путь к JSON-ключу сервисного аккаунта<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Для опытных: вместо API-ключа можно указать путь к JSON-файлу ключа сервисного аккаунта Google Cloud. Если заполнены оба поля, используется API-ключ.</template></span></label>
           <input type="text" id="ttsGoogleCredentialsPath" placeholder="напр. C:/keys/google_tts_key.json">
-          <label>ElevenLabs API-ключ<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Ключ — на сайте <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io</a> → Settings → API Keys: создайте ключ, скопируйте и вставьте сюда. Хранится в настройках программы, как ключи tik.tools и Euler, — не передавайте другим людям свой экспорт настроек.</template></span></label>
+          <label>ElevenLabs API-ключ<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Ключ — на сайте <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io</a> → Settings → API Keys: создайте ключ, скопируйте и вставьте сюда. Хранится в настройках программы — не передавайте другим людям свой экспорт настроек.</template></span></label>
           <input type="password" id="ttsElevenLabsApiKey" placeholder="вставьте ключ ElevenLabs" autocomplete="off">
         </div>
         <div class="card" data-block="obs" data-block-locked>
@@ -1873,6 +1865,7 @@
             <div class="ov-el-row" data-el="nick"><input type="checkbox" class="ov-el-on" title="Показывать на оверлее"><button type="button" class="ov-el-name">🏷 Ник зрителя</button></div>
             <div class="ov-el-row" data-el="text"><input type="checkbox" class="ov-el-on" title="Показывать на оверлее"><button type="button" class="ov-el-name">✏️ Свой текст</button></div>
           </div>
+          <div class="ov-size-hint" style="display:none"></div>
           <div id="ovPosFields" class="ov-pos-fields">
           <label>Быстрое положение (перетащите элемент мышкой, уголок — размер)</label>
           <div class="ov-presets">
@@ -4407,11 +4400,6 @@ async function loadConfig() {
   }
   document.getElementById('defaultScene').value = cfg.default_scene;
   document.getElementById('tiktokUsername').value = cfg.tiktok_username || '';
-  document.getElementById('tiktokApiKey').value = cfg.tiktok_api_key || '';
-  document.getElementById('eulerApiKey').value = cfg.euler_api_key || '';
-  const sourceRadio = document.querySelector('input[name="tiktokSource"][value="' + (cfg.tiktok_source || 'tiktools') + '"]');
-  if (sourceRadio) sourceRadio.checked = true;
-  updateTiktokSourceVisibility();
   document.getElementById('masterGift').value = (cfg.master_gift || {}).gift || '';
   document.getElementById('masterPauseSeconds').value = (cfg.master_gift || {}).pause_seconds || 60;
   document.getElementById('masterType').value = (cfg.master_gift || {}).type || 'none';
@@ -4665,9 +4653,6 @@ function buildConfigBody() {
       })(),
     },
     tiktok_username: document.getElementById('tiktokUsername').value.trim().replace(/^@/, ''),
-    tiktok_api_key: document.getElementById('tiktokApiKey').value.trim(),
-    tiktok_source: selectedTiktokSource(),
-    euler_api_key: document.getElementById('eulerApiKey').value.trim(),
     master_gift: {
       enabled: !document.querySelector('[data-tp=guard]').dataset.disabled,
       gift: document.getElementById('masterGift').value.trim(),
@@ -4788,11 +4773,6 @@ async function importConfigFile(event) {
   event.target.value = '';
 }
 
-function selectedTiktokSource() {
-  const checked = document.querySelector('input[name="tiktokSource"]:checked');
-  return checked ? checked.value : 'tiktools';
-}
-
 // Link to the "Ключи" card (Настройка), used by hints next to features
 // whose key lives there.
 function keysLink(text) {
@@ -4803,33 +4783,9 @@ function keysLink(text) {
   return a;
 }
 
-function updateTiktokSourceVisibility() {
-  const hint = document.getElementById('tiktokKeyHint');
-  const needsKey = selectedTiktokSource() === 'tiktools' && !document.getElementById('tiktokApiKey').value.trim();
-  hint.innerHTML = '';
-  if (needsKey) {
-    hint.append('Для tik.tools нужен API-ключ: ');
-    hint.appendChild(keysLink());
-  }
-  hint.style.display = needsKey ? '' : 'none';
-}
-
 async function startTikTok() {
   const username = document.getElementById('tiktokUsername').value.trim();
   if (!username) { alert(T('Укажите имя пользователя TikTok')); return; }
-  if (selectedTiktokSource() === 'tiktools' && !document.getElementById('tiktokApiKey').value.trim()) {
-    goToCard(document.getElementById('keysCard'));
-    document.getElementById('tiktokApiKey').focus();
-    return;
-  }
-  // Picking a source and pressing "Подключиться" right away should use it,
-  // not the last saved one.
-  const saved = window.__lastCfg || {};
-  if (selectedTiktokSource() !== (saved.tiktok_source || 'tiktools')
-      || document.getElementById('eulerApiKey').value.trim() !== (saved.euler_api_key || '')
-      || document.getElementById('tiktokApiKey').value.trim() !== (saved.tiktok_api_key || '')) {
-    await saveConfig();
-  }
   await fetch('/api/tiktok/start', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username}) });
   refreshStatus();
 }
@@ -4900,10 +4856,12 @@ async function refreshStatus() {
   const res = await fetch('/api/status');
   const data = await res.json();
   const badge = document.getElementById('tiktokStatus');
-  badge.textContent = data.tiktok_running
-    ? T('слушает @{0} · {1}', data.tiktok_username, (data.tiktok_source === 'euler' ? 'Euler' : 'tik.tools'))
-    : 'остановлено';
-  badge.className = 'badge ' + (data.tiktok_running ? 'on' : 'off');
+  badge.textContent = !data.tiktok_running ? 'остановлено'
+    : data.tiktok_note ? T('Пробует подключиться') : T('слушает @{0}', data.tiktok_username);
+  badge.className = 'badge ' + (data.tiktok_running && !data.tiktok_note ? 'on' : 'off');
+  const note = document.getElementById('tiktokNote');
+  note.textContent = data.tiktok_note || '';
+  note.style.display = data.tiktok_note ? '' : 'none';
   updateConnectionUi(data);
   updateLiveUi(data.live || {});
   renderDesk(data);
@@ -4915,6 +4873,7 @@ async function refreshStatus() {
   document.getElementById('likesCount').textContent = data.likes_total || 0;
   document.getElementById('queueBadge').textContent = T('В очереди: {0}', data.queue_size || 0);
   overlayAlive = data.overlay_alive || 0;
+  showOverlaySize(data.overlay_size);
   document.querySelectorAll('.overlay-alive').forEach(el => {
     el.textContent = overlayAlive ? (overlayAlive > 1 ? T('подключён ({0})', overlayAlive) : T('подключён')) : T('не подключён');
     el.className = 'badge overlay-alive ' + (overlayAlive ? 'on' : 'off');
@@ -6137,8 +6096,9 @@ function updateConnectionUi(data) {
   document.getElementById('accountName').textContent = name ? '@' + name : '—';
   document.getElementById('accountAvatar').textContent = name ? name.charAt(0).toUpperCase() : '?';
   const status = document.getElementById('accountStatus');
-  status.textContent = tiktokRunning ? T('Слушает эфир · {0}', (data.tiktok_source === 'euler' ? 'Euler' : 'tik.tools')) : T('Отключено');
-  status.classList.toggle('on', tiktokRunning);
+  status.textContent = !tiktokRunning ? T('Отключено') : T(data.tiktok_note ? 'Пробует подключиться' : 'Слушает эфир');
+  status.title = data.tiktok_note || '';
+  status.classList.toggle('on', tiktokRunning && !data.tiktok_note);
 }
 
 function toggleConnection() {
@@ -7439,6 +7399,26 @@ async function deskPoll() {
   deskRenderQueue(); deskRenderStatus();
 }
 
+// The overlay is open in LIVE Studio or OBS, but its window is neither 9:16 nor 16:9
+// (a new source is 800x600 there): what to change, wherever places are being chosen.
+let overlaySize = null;
+function showOverlaySize(size) {
+  overlaySize = size || null;
+  document.querySelectorAll('.ov-size-hint').forEach(el => {
+    const key = size ? size.host + size.width + 'x' + size.height : '';
+    if (el.dataset.key === key) return;
+    el.dataset.key = key;
+    el.style.display = size ? '' : 'none';
+    if (!size) { el.textContent = ''; return; }
+    const title = document.createElement('b'), text = document.createElement('span');
+    title.textContent = T('Оверлей открыт с размером {0}×{1}, поэтому алерты стоят не там, где на макете.', size.width, size.height);
+    text.textContent = size.host === 'studio'
+      ? T('В LIVE Studio выберите слой «Ссылка» и нажмите шестерёнку. Включите «Свое разрешение», впишите 1080 и 1920 (для горизонтального эфира 1920 и 1080) и нажмите «По размеру».')
+      : T('В OBS откройте свойства источника «Браузер» и впишите ширину 1080 и высоту 1920 (для горизонтального эфира 1920 и 1080).');
+    el.replaceChildren(title, text);
+  });
+}
+
 function deskStatusHtml(cls, text, key) { return '<button type="button" class="st ' + cls + '" data-st="' + key + '"><i></i><span data-no-i18n>' + escHtml(text) + '</span></button>'; }
 
 function deskRenderStatus() {
@@ -7455,7 +7435,8 @@ function deskRenderStatus() {
   });
   if (!others) html += '<button type="button" class="st" data-st="more">' + icon('plus') + '<span>Twitch, YouTube, донаты</span></button>';
   ((deskData || {}).obs || []).forEach(o => { html += deskStatusHtml(o.connected ? 'ok' : '', o.connected ? o.name : T('{0}: нет связи', o.name), 'obs'); });
-  html += deskStatusHtml(d.overlay_alive ? 'ok' : '', d.overlay_alive ? T('Оверлей открыт') : T('Оверлей не открыт'), 'overlay');
+  const size = d.overlay_size;
+  html += deskStatusHtml(size ? 'bad' : d.overlay_alive ? 'ok' : '', size ? T('Размер оверлея {0}×{1}', size.width, size.height) : d.overlay_alive ? T('Оверлей открыт') : T('Оверлей не открыт'), 'overlay');
   const voice = (deskData || {}).voice || {};
   if (voice.on) {
     const link = voice.link || {}, works = voice.state === 'on' && (voice.mode === 'device' || link.sound), soon = voice.state === 'starting' || (voice.state === 'on' && link.open && !link.silent);
@@ -7937,8 +7918,9 @@ const TUT_STEPS = [
   {title: 'Откройте оверлей в программе для эфира', draw(box) {
     const url = (lanBase || location.origin).replace(/[/]+$/, '') + '/alerts.html', studio = streamPlatform === 'studio';
     box.innerHTML = '<p>Оверлей — прозрачный слой, на котором появляются алерты. Добавьте его один раз.</p><div class="tut-url"><code data-no-i18n>' + escHtml(url) + '</code><button type="button" class="btn-primary">Копировать</button></div><ol class="tut-steps">' +
-      (studio ? '<li>В LIVE Studio нажмите «Добавить источник» → «Ссылка» и вставьте адрес.</li><li>Включите «Включить звук» и «Сделать постоянно активным».</li><li>Растяните слой на весь экран.</li>'
-        : '<li>В OBS добавьте источник «Браузер» и вставьте адрес.</li><li>Задайте ширину 1080 и высоту 1920 для вертикального эфира или 1920 и 1080 для горизонтального.</li><li>Растяните источник на весь экран.</li>') + '</ol><div class="tut-ok" id="tutAlive"></div>';
+      (studio ? '<li>В LIVE Studio нажмите «Добавить источник» → «Ссылка» и вставьте адрес.</li><li>Включите «Включить звук» и «Сделать постоянно активным».</li><li>Включите «Свое разрешение» и впишите 1080 и 1920. Для горизонтального эфира 1920 и 1080.</li><li>Нажмите «По размеру», чтобы слой занял весь экран.</li>'
+        : '<li>В OBS добавьте источник «Браузер» и вставьте адрес.</li><li>Задайте ширину 1080 и высоту 1920 для вертикального эфира или 1920 и 1080 для горизонтального.</li><li>Растяните источник на весь экран.</li>') + '</ol><div class="tut-ok" id="tutAlive"></div><div class="ov-size-hint" style="display:none"></div>';
+    showOverlaySize(overlaySize);
     box.querySelector('button').addEventListener('click', async e => { const ok = await copyText(url); e.target.textContent = ok ? 'Скопировано' : 'Не удалось'; });
     const show = () => { const el = document.getElementById('tutAlive'); if (!el) return; el.classList.toggle('ok', !!overlayAlive); el.textContent = overlayAlive ? T('Оверлей открыт, всё работает.') : T('Жду, когда оверлей откроется. Это можно сделать и позже.'); };
     show();
