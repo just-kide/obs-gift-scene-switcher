@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=55214986"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=ca446a40"></script>
 <meta charset="utf-8">
 <title>Triggera</title>
 <style>
@@ -249,7 +249,7 @@
   body.studio-nohotkeys #followKeys, body.studio-nohotkeys #shareKeys,
   body.studio-nohotkeys #randomGiftExtraKeys, body.studio-nohotkeys #randomGiftExtraKeysHold,
   body.studio-nohotkeys #masterKeys, body.studio-nohotkeys #timerKeys, body.studio-nohotkeys #timerKeysBack,
-  body.studio-nohotkeys button[onclick="recordHotkey(this)"], body.studio-nohotkeys .hotkey-label { display: none !important; }
+  body.studio-nohotkeys .hotkey-label { display: none !important; }
   body.platform-studio .like-trigger-duration { display: none !important; }
   /* Sound + overlay media of the fixed trigger cards (Подписался, Защита...) and like rows. */
   .trigger-effects { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 12px 0 4px; }
@@ -825,6 +825,18 @@
   .topbar.tb-tightest .search input[type=text] { padding-right: 10px; }
   .topbar.tb-nosearch .search { display: none; }
 
+  .fld textarea { font: inherit; font-size: 14px; line-height: 1.5; width: 100%; max-width: none; margin: 0; box-sizing: border-box; resize: vertical; min-height: 78px; }
+  .fld-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; align-items: end; } .fld-3 .fld { margin: 0; }
+  .fld input[type=color] { width: 100%; height: 38px; padding: 4px; margin: 0; box-sizing: border-box; cursor: pointer; }
+  .widget-preview-ticker { height: 72px; } .widget-preview-blur { height: 300px; max-width: 170px; margin-top: 12px; }
+  #tickerCard > .checkbox-row { margin-top: 14px; }
+  .blur-keys { max-width: 460px; margin-top: 6px; }
+  #blurHotkeyErr:empty { display: none; }
+  .blur-banner { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 400; display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 18px; border-radius: 14px;
+    background: #7a1530; border: 1px solid #ff6b86; color: #fff; font-weight: 600; font-size: 14.5px; box-shadow: 0 12px 40px rgba(0,0,0,.55); max-width: calc(100vw - 24px); box-sizing: border-box; }
+  .blur-banner button { flex: none; min-height: 36px; padding: 0 16px; border: 0; border-radius: 10px; background: #fff; color: #7a1530; font-weight: 700; }
+  .act .trigger-ticker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .act .tk-note { flex: 1 1 100%; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--dim2); }
   /* ===== «Studio 2»: trigger list, live desk, overlay canvas, tutorial ===== */
   svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   :root { --dim2: #a7aebd; }
@@ -1025,7 +1037,7 @@
   #giftPicker { width: min(820px, calc(100vw - 32px)); height: min(700px, calc(100dvh - 48px)); overflow: hidden; }
   #giftPicker[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
   .gp-tools { padding: 0 22px 14px; display: flex; gap: 10px; flex-wrap: wrap; } .gp-tools .tp-find { max-width: none; }
-  .gp-grid { overflow-y: auto; padding: 0 22px 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; align-content: start; }
+  .gp-grid { overflow-y: auto; padding: 0 22px 22px; display: grid; grid-auto-rows: max-content; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; align-content: start; }
   .gp-h { grid-column: 1 / -1; margin: 10px 0 2px; font-size: 13px; font-weight: 600; color: var(--dim2); } .gp-h:first-child { margin-top: 0; }
   .gp { display: grid; justify-items: center; gap: 2px; min-height: 0; padding: 12px 8px 10px; border-radius: 14px; background: var(--surface-2); border: 1px solid transparent; text-align: center; min-width: 0; font-weight: 400; content-visibility: auto; contain-intrinsic-size: 112px 128px; }
   .gp:hover { background: var(--surface-3); border-color: var(--accent); }
@@ -1173,7 +1185,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 7.7 7 6a2.3 2.3 0 0 1 4.2-1.3L12 9l.8-4.3A2.3 2.3 0 0 1 17 6c0 1.7-2 3-5 3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.500 10.500h7M8.500 14h4.500"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.500 15.500 3.500 9.500A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.800c0 6-8.500 11-8.500 11z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c.6-4 3.300-6 7-6s6.400 2 7 6M19 8v6M16 11h6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-5 0-8 1.500-10 5 0-6 3-10 10-10z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.200c-.6-.9-1.700-1.200-3-1.200-1.700 0-3 .7-3 2s1.300 1.800 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.4-3-1.300"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15.500l5-4.500 4 3.500 3-2.500 6 5"/><circle cx="15.500" cy="8.800" r="1.200"/></symbol><symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.500 14h9"/></symbol><symbol id="i-obs" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.200"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18.500 5v14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M4 9l4.500-4.500M4 9l4.500 4.500"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.800 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.500V5h14v1.500M12 5v14M9.500 19h5"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol><symbol id="i-effect" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5.500 8 9s-8 4-8 9M16 3c0 5-8 5.500-8 9s8 4 8 9"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 12.500V4.500h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.200"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700h.01"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 7.7 7 6a2.3 2.3 0 0 1 4.2-1.3L12 9l.8-4.3A2.3 2.3 0 0 1 17 6c0 1.7-2 3-5 3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.500 10.500h7M8.500 14h4.500"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.500 15.500 3.500 9.500A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.800c0 6-8.500 11-8.500 11z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c.6-4 3.300-6 7-6s6.400 2 7 6M19 8v6M16 11h6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-5 0-8 1.500-10 5 0-6 3-10 10-10z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.200c-.6-.9-1.700-1.200-3-1.200-1.700 0-3 .7-3 2s1.300 1.800 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.4-3-1.300"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15.500l5-4.500 4 3.500 3-2.500 6 5"/><circle cx="15.500" cy="8.800" r="1.200"/></symbol><symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.500 14h9"/></symbol><symbol id="i-obs" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.200"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18.500 5v14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M4 9l4.500-4.500M4 9l4.500 4.500"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.800 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.500V5h14v1.500M12 5v14M9.500 19h5"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol><symbol id="i-effect" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5.500 8 9s-8 4-8 9M16 3c0 5-8 5.500-8 9s8 4 8 9"/></symbol><symbol id="i-ticker" viewBox="0 0 24 24"><rect x="2.500" y="7" width="19" height="10" rx="2.500"/><path d="M6.500 12h7M11 9.500l2.500 2.500-2.500 2.500M17 12h.01"/></symbol><symbol id="i-blur" viewBox="0 0 24 24"><path d="M12 3.500c4 4.300 6 7.300 6 10a6 6 0 0 1-12 0c0-2.700 2-5.700 6-10z"/><path d="M9.500 14a2.600 2.600 0 0 0 2.500 2.600"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 12.500V4.500h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.200"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700h.01"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol></defs></svg>
   <div class="app">
     <aside class="rail">
       <div class="rail-logo" title="Triggera"><svg class="tg-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="12" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="18" r="8" fill="#fff"/></svg></div>
@@ -1185,7 +1197,7 @@
       <button class="rail-item" type="button" data-page="tts" title="Озвучка"><span class="rail-icon c-cyan"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></span><span class="rail-label">Озвучка</span></button>
       <button class="rail-item" type="button" data-page="overlays" title="Оверлеи"><span class="rail-icon c-blue"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="rail-label">Оверлеи</span></button>
       <button class="rail-item" type="button" data-page="setup" title="Настройка"><span class="rail-icon c-green"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="rail-label">Настройка</span></button>
-      <div class="rail-version" title="Версия программы">v1.0.14</div>
+      <div class="rail-version" title="Версия программы">v1.0.15</div>
     </aside>
     <aside class="subnav">
       <div class="subnav-head" id="subnavHead">Старт</div>
@@ -1373,7 +1385,7 @@
         </div>
       </section>
       <section class="page" data-page="widgets" data-title="Виджеты">
-        <div class="page-head"><h1 class="page-title">Виджеты</h1><span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Цель эфира, сабатон-таймер и колесо удачи — оверлеи для OBS («Браузер») или LIVE Studio («Ссылка»). Прогресс целей и время таймера сохраняются, даже если перезапустить программу.</template></span></div>
+        <div class="page-head"><h1 class="page-title">Виджеты</h1><span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Цель эфира, сабатон-таймер, колесо удачи, бегущая строка и Blur — оверлеи для OBS («Браузер») или LIVE Studio («Ссылка»). Прогресс целей и время таймера сохраняются, даже если перезапустить программу.</template></span></div>
         <div class="card" data-block="goals" id="goalsCard">
           <h2 style="margin-top:0">Цель эфира<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Шкала до цели на оверлее. Считает монеты TikTok, лайки, фоллоу, подписки, один подарок или донаты в гривнах (Donatello, Donatik, Super Chat YouTube). Когда цель достигнута, запускается выбранный триггер. С «Следующая цель +» шкала сразу продолжает до новой цели.<br>Бесплатно — 1 цель. Несколько целей и цель по донатам — PRO.</template></span></h2>
           <div class="poll-live-row"><span class="voice-status" id="goalOverlayAlive"></span></div>
@@ -1460,6 +1472,51 @@
           </div>
           <div id="wheelRows"></div>
           <button type="button" class="btn-secondary" onclick="addWheel()">+ добавить колесо</button>
+        </div>
+        <div class="card" data-block="ticker" id="tickerCard">
+          <h2 style="margin-top:0">Бегущая строка<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Текст едет по экрану справа налево. Его показывает расписание, кнопка или триггер: откройте триггер и включите «Бегущая строка». Строка от триггера показывается вне очереди, а ваш текст потом продолжится.</template></span></h2>
+          <div class="poll-live-row">
+            <span class="badge off" id="tkStatus">не идёт</span>
+            <button type="button" class="btn-primary" id="tkShow">Показать сейчас</button>
+            <button type="button" class="btn-secondary" id="tkHide" style="display:none">Убрать</button>
+            <span class="voice-status" id="tkAlive"></span>
+          </div>
+          <iframe class="poll-preview widget-preview-ticker" id="tkPreview" title="Предпросмотр бегущей строки"></iframe>
+          <p class="hint">Строка уже есть в основном оверлее. Место и ширина меняются на странице «Оверлеи».</p>
+          <div class="fld "><span class="fld-l">Текст<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Каждая фраза с новой строки. Все фразы проедут по очереди.</template></span></span><textarea id="tkText" rows="3" maxlength="2000"></textarea></div>
+          <label class="checkbox-row"><input type="checkbox" id="tkOn"><span>Показывать по расписанию</span></label>
+          <div class="fld-2 tk-when"><div class="fld "><span class="fld-l">Когда показывать</span><select id="tkMode"><option value="every">Раз в несколько минут</option><option value="times">В указанное время</option><option value="always">Постоянно</option></select></div>
+            <div class="fld tk-f-every"><span class="fld-l">Раз в сколько минут</span><input type="number" id="tkEvery" min="1" max="1440"></div>
+            <div class="fld tk-f-times"><span class="fld-l">Время показа</span><input type="text" id="tkTimes" maxlength="200" placeholder="20:30, 21:00"></div></div>
+          <div class="fld-2"><div class="fld tk-f-seconds"><span class="fld-l">Сколько секунд идёт<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Строка проезжает целое число раз, поэтому длинный текст может идти чуть дольше.</template></span></span><input type="number" id="tkSeconds" min="3" max="600"></div>
+            <div class="fld "><span class="fld-l">Скорость</span><select id="tkSpeed"><option value="slow">Медленно</option><option value="normal">Обычно</option><option value="fast">Быстро</option></select></div></div>
+          <div class="fld-3"><div class="fld "><span class="fld-l">Цвет текста</span><input type="color" id="tkColor"></div>
+            <div class="fld "><span class="fld-l">Цвет фона</span><input type="color" id="tkBack"></div>
+            <div class="fld "><span class="fld-l">Плотность фона, %</span><input type="number" id="tkOpacity" min="0" max="100" step="5"></div></div>
+          <details class="vc-more"><summary>Добавить отдельным слоем</summary>
+            <p class="hint">Нужно, если строка должна лежать на своём слое в LIVE Studio или OBS. Тогда уберите её из основного оверлея на странице «Оверлеи», иначе она будет видна дважды.</p>
+            <div class="poll-url-row"><code id="tkUrl"></code>
+              <button type="button" class="btn-secondary" id="tkCopy">Копировать</button></div>
+            <div class="fld "><span class="fld-l">Место на слое</span><select id="tkPosition"><option value="bottom">Снизу</option><option value="top">Сверху</option></select></div></details>
+        </div>
+        <div class="card" data-block="blur" id="blurCard">
+          <h2 style="margin-top:0">Blur<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Отдельный слой поверх всего эфира. Пока Blur выключен, слой прозрачный. После запуска программы Blur всегда выключен.</template></span></h2>
+          <p class="hint vc-lead">Одним нажатием размывает для зрителей весь эфир. У вас на мониторе всё остаётся как обычно. Звук Blur не выключает.</p>
+          <ol class="vc-steps">
+            <li><div><b>Добавьте слой Blur</b><span class="vc-state" id="blurLink"></span>
+              <div class="vc-row"><button type="button" class="btn-primary" id="blurCopy">Скопировать ссылку</button></div>
+              <p class="hint">LIVE Studio: «Добавить источник» → «Ссылка», вставьте адрес, включите «Сделать постоянно активным» и «Свое разрешение» 1080 на 1920, нажмите «По размеру». OBS: источник «Браузер» размером с эфир.</p>
+              <p class="hint">Поставьте этот слой выше всех остальных.</p></div></li>
+            <li><div><b>Запишите сочетание клавиш</b>
+              <div class="keys-line blur-keys"><input type="text" id="blurHotkey" maxlength="40" placeholder="например, ctrl+shift+b"><button type="button" class="btn-secondary" onclick="recordHotkey(this)">Записать</button></div>
+              <p class="hint">Первое нажатие включает Blur, второе выключает. Работает в игре и когда программа свёрнута.</p>
+              <p class="hint vc-status bad" id="blurHotkeyErr"></p></div></li>
+            <li><div><b>Проверьте</b>
+              <div class="vc-row"><button type="button" class="btn-secondary" id="blurToggle">Включить Blur</button><span class="badge off" id="blurStatus">выключен</span></div>
+              <iframe class="poll-preview widget-preview-blur" id="blurPreview" title="Предпросмотр Blur"></iframe></div></li>
+          </ol>
+          <div class="fld-2"><div class="fld "><span class="fld-l">Что видят зрители<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>«Размытый экран» показывает ваш монитор так размыто, что прочитать ничего нельзя. Картинка остаётся на этом компьютере. Если игра не даёт себя снять, появится матовое стекло.</template></span></span><select id="blurStyle"><option value="screen">Размытый экран</option><option value="glass">Матовое стекло</option></select></div>
+            <div class="fld blur-f-monitor"><span class="fld-l">Какой монитор</span><select id="blurMonitor" data-no-i18n></select></div></div>
         </div>
       </section>
       <section class="page" data-page="tts" data-title="Озвучка">
@@ -2046,6 +2103,7 @@ const WIDGET_DEFAULTS = {
   goal: {enabled: false, x: 50, y: 14, width: 90},
   timer: {enabled: false, x: 50, y: 26, width: 60},
   wheel: {enabled: false, x: 50, y: 56, width: 70},
+  ticker: {enabled: true, x: 50, y: 24, width: 100},
 };
 
 // Overlay pages that can be added to the alerts overlay («В основной
@@ -2057,6 +2115,7 @@ const EMBED_WIDGETS = {
   goal: {name: 'Цель эфира', path: 'goal.html', w: 700, h: 200, grow: true},  // several goals: grows downwards
   timer: {name: 'Сабатон-таймер', path: 'timer.html', w: 600, h: 260},
   wheel: {name: 'Колесо удачи', path: 'wheel.html', w: 600, h: 700},
+  ticker: {name: 'Бегущая строка', path: 'ticker.html', w: 1000, h: 90},
 };
 
 function crownSvgMarkup(color) {
@@ -3191,6 +3250,7 @@ function wheelHide() {
 }
 
 function updateWidgetsUi(data) {
+  updateLayersUi(data);
   const errors = (data.poll || {}).hotkey_errors || {};
   const setErr = (el, err) => { if (el && el.textContent !== (err ? T(err) : '')) el.textContent = err ? T(err) : ''; };
   const goals = data.goals || [];
@@ -4207,6 +4267,7 @@ function setupEffectsIn(box, cfg, prefix) {
   const volume = cfg[prefix + 'sound_volume'];
   setupTriggerSound(box, {file: cfg[prefix + 'sound_file'] || '', volume: volume != null ? volume : 100, target: cfg[prefix + 'sound_target'] || 'pc'}, tpChanged);
   setupTriggerOverlay(box, cfg[prefix + 'overlay'] || {}, tpChanged);
+  setupTriggerTicker(box, cfg[prefix + 'ticker'] || {});
   setupTriggerFx(box, cfg[prefix + 'effect'] || {});
 }
 
@@ -4229,6 +4290,7 @@ function readEffectsOf(box, prefix) {
   out[prefix + 'sound_volume'] = isNaN(volume) ? 100 : volume;
   out[prefix + 'sound_target'] = box.querySelector('.trigger-sound-target').value === 'overlay' ? 'overlay' : 'pc';
   out[prefix + 'overlay'] = overlaySettingsOf(box);
+  out[prefix + 'ticker'] = tkOf(box);
   out[prefix + 'effect'] = fxOf(box);
   return out;
 }
@@ -4435,6 +4497,8 @@ async function loadConfig() {
   renderPolls(cfg.polls || []);
   renderGoals(cfg.goals || []);
   renderSubathon(cfg.subathon || {});
+  renderTicker(cfg.ticker);
+  renderBlur(cfg.blur);
   renderWheels(cfg.wheels || []);
   document.getElementById('chatTriggerRows').innerHTML = '';
   for (const t of cfg.chat_triggers || []) {
@@ -4613,6 +4677,8 @@ function buildConfigBody() {
     polls: readPolls(),
     goals: readGoals(),
     subathon: readSubathon(),
+    ticker: readTicker(),
+    blur: readBlur(),
     wheels: readWheels(),
     twitch_client_id: document.getElementById('twitchClientId').value.trim(),
     live_autoconnect: LIVE_PLATFORM_KEYS.filter(p => { const box = document.getElementById(p + 'Autoconnect'); return box && box.checked; }),
@@ -5505,6 +5571,8 @@ const OVERLAYS = [
   {name: 'Цель эфира', path: '/goal.html', w: 700, h: 200, block: 'goals', embed: 'goal'},
   {name: 'Сабатон-таймер', path: '/timer.html', w: 600, h: 260, block: 'subathon', embed: 'timer'},
   {name: 'Колесо удачи', path: '/wheel.html', w: 600, h: 700, block: 'wheel', embed: 'wheel'},
+  {name: 'Бегущая строка', path: '/ticker.html', w: 1000, h: 90, block: 'ticker', embed: 'ticker'},
+  {name: 'Blur', path: '/blur.html', w: 405, h: 720, block: 'blur'},
 ];
 
 // --- Unified chat («Чат» page, see chat_hub.py) ---
@@ -6269,7 +6337,7 @@ function isTyping() {
   if (!el || !el.matches('input, textarea') || ['checkbox', 'radio', 'range', 'file', 'button', 'search'].includes(el.type)) return false;
   if (el.value === el._focusValue) return false;
   if (el.type === 'color') return Date.now() - lastInputAt < 900;
-  return el.type === 'number' || !el.closest('.tp-panel, #pollRows, #goalRows, #wheelRows') || Date.now() - lastInputAt < 1300;
+  return el.type === 'number' || !el.closest('.tp-panel, #pollRows, #goalRows, #wheelRows, #tickerCard') || Date.now() - lastInputAt < 1300;
 }
 
 function autosaveTick() {
@@ -6332,7 +6400,7 @@ const TP_FIXED = {
   share: {pre: 'share', on: 'shareEnabled', duration: 'shareDuration'},
   idle: {pre: 'timer', on: 'timerEnabled', back: 'timerKeysBack'},
 };
-const TP_ACTIONS = ['alert', 'sound', 'effect', 'keys', 'obs'];
+const TP_ACTIONS = ['alert', 'sound', 'ticker', 'effect', 'keys', 'obs'];
 
 // Where a trigger's fields are: a card of its own list, or a fixed card with ids.
 function edOf(node) {
@@ -6355,6 +6423,7 @@ const offActions = node => TP_ACTIONS.filter(a => offOf(node).has(a));
 function actAllowed(key) {
   if (key === 'obs') return streamPlatform !== 'studio';
   if (key === 'keys') return streamPlatform !== 'studio' || studioHotkeys;
+  if (key === 'ticker') return !disabledBlocks.has('ticker');
   return true;
 }
 
@@ -6362,6 +6431,7 @@ function actAllowed(key) {
 function actHas(ed, key) {
   if (key === 'alert') return overlayVisualOf(ed.effects);
   if (key === 'sound') return !!ed.effects.dataset.soundFile;
+  if (key === 'ticker') return !!tkOf(ed.effects).text;
   if (key === 'effect') return fxWorks(fxOf(ed.effects));
   if (key === 'keys') return !!(ed.keys.value.trim() || (ed.back && ed.back.value.trim()));
   return ed.type.value !== 'none' && !!ed.value.value.trim() && (ed.type.value !== 'obs_source' || !!ed.source.value.trim());
@@ -6432,6 +6502,7 @@ function tpChips(ed) {
   if (note) out.push('<span class="tp-chip pro" title="' + escHtml(note) + '"><span>' + (note.length > 14 ? T('Лимит FREE') : escHtml(note)) + '</span></span>');
   if (actWorks(ed, 'alert')) out.push('<span class="tp-chip" title="' + T('Показывает алерт на оверлее') + '">' + icon('alert') + '<span>' + T('Алерт') + '</span></span>');
   if (actWorks(ed, 'sound')) out.push('<span class="tp-chip">' + icon('sound') + userText(soundDisplayName(ed.effects.dataset.soundFile)) + '</span>');
+  if (actWorks(ed, 'ticker')) out.push('<span class="tp-chip">' + icon('ticker') + '<span>' + T('Бегущая строка') + '</span></span>');
   if (actWorks(ed, 'effect') && fxLocked()) out.push('<span class="tp-chip pro" title="' + escHtml(T('Эффекты на время работают только в PRO.')) + '">' + icon('effect') + '<span>PRO</span></span>');
   else if (actWorks(ed, 'effect')) out.push('<span class="tp-chip">' + icon('effect') + userText(fxTitle(fxOf(ed.effects))) + '</span>');
   if (actWorks(ed, 'keys')) out.push('<span class="tp-chip">' + icon('keys') + userText(ed.keys.value.trim() || ed.back.value.trim()) + '</span>');
@@ -6582,6 +6653,11 @@ function tpSyncAlert(ed) {
     tokens.dataset.for = want.join();
     tokens.innerHTML = want.map(t => '<button type="button" data-token="' + t + '" title="' + escHtml(T('Вставить в текст: {0}', '{' + t + '}')) + '"><span>+ ' + T(ALERT_TOKEN_NAMES[t]) + '</span></button>').join('');
   }
+  const line = ed.effects.querySelector('.tk-tokens'), all = ALERT_KIND_TOKENS[kind] || [];
+  if (line.dataset.for !== all.join()) {
+    line.dataset.for = all.join();
+    line.innerHTML = all.map(t => '<button type="button" data-token="' + t + '" title="' + escHtml(T('Вставить в текст: {0}', '{' + t + '}')) + '"><span>+ ' + T(ALERT_TOKEN_NAMES[t]) + '</span></button>').join('');
+  }
   dur.closest('.fld').style.display = ed.effects.dataset.hold ? 'none' : '';
   if (document.activeElement !== dur) dur.value = st.duration > 0 ? st.duration : '';
   dur.placeholder = isVideoFile(st.media) ? T('до конца видео') : '5';
@@ -6602,6 +6678,14 @@ function tpEnableBlock(st, key, kind) {
   if (key === 'text' && !st.blocks.text.text) st.blocks.text.text = defaultAlertText(kind);
 }
 
+function tkDefault(ed) {
+  if (ed.kind === 'gift') return T('{nick} отправляет {gift} x{count}');
+  if (ed.kind === 'chat') return '{nick}: {message}';
+  if (ed.kind === 'platform') return '{nick}: ' + tpDefaultTitle(ed);
+  if (ed.kind === 'follow' || ed.kind === 'share') return tpTitle(ed) + ': {nick}';
+  return tpTitle(ed);
+}
+
 function tpToggleAct(node, key) {
   const ed = edOf(node), off = offOf(node);
   node._open = node._open || new Set();
@@ -6613,6 +6697,7 @@ function tpToggleAct(node, key) {
     off.delete(key);
     node._open.add(key);
     if (key === 'obs' && ed.type.value === 'none') ed.type.value = 'obs_scene';
+    if (key === 'ticker' && !tkOf(ed.effects).text) ed.effects.querySelector('.tk-text').value = tkDefault(ed);
     if (key === 'alert' && !overlayVisualOf(ed.effects)) {
       const st = overlaySettingsOf(ed.effects), kind = alertKindOf(ed.effects);
       (kind === 'gift' ? ['gift', 'text'] : kind === 'static' ? ['text'] : ['avatar', 'text']).forEach(k => tpEnableBlock(st, k, kind));
@@ -6735,7 +6820,11 @@ function effectsMarkup() {
       <label class="trigger-sound-vol"><span>Громкость</span> <input type="range" class="trigger-sound-volume" min="0" max="100" step="5"><span class="trigger-sound-vol-value"></span></label>
       <select class="trigger-sound-target" aria-label="Где играть звук" title="На этом ПК — в эфир звук попадёт через «Аудио с рабочего стола». В оверлее — сразу в звук LIVE Studio или OBS. Если оверлей не подключён, звук играет на ПК.">
         <option value="pc">Играть на этом компьютере</option><option value="overlay">Играть в оверлее, сразу в эфир</option>
-      </select><span class="trigger-sound-msg"></span></div>`) + actHtml('effect', 'Эффект на время', `<div class="trigger-fx">
+      </select><span class="trigger-sound-msg"></span></div>`) + actHtml('ticker', 'Бегущая строка', `<div class="trigger-ticker">
+      ${fldHtml('Текст', '<input type="text" class="tk-text" maxlength="200">')}<div class="al-tokens tk-tokens"></div>
+      ${fldHtml('Сколько секунд идёт', '<input type="number" class="tk-sec" min="3" max="600">')}
+      <p class="tk-note">Едет в основном оверлее. Скорость и цвета настраиваются в «Виджеты» → «Бегущая строка».</p>
+    </div>`) + actHtml('effect', 'Эффект на время', `<div class="trigger-fx">
       ${fldHtml('Что произойдёт', '<select class="fx-kind">' + FX_KINDS.map(k => '<option value="' + k[0] + '">' + k[1] + '</option>').join('') + '</select>')}
       ${fldHtml('Какая клавиша', '<div class="keys-line"><input type="text" class="fx-key" maxlength="20" placeholder="например, space"><button type="button" class="btn-secondary fx-record">Записать</button></div>', 'fx-f-key')}
       <label class="beh fx-f-raw"><span><b>Для шутеров</b><small>Для игр, которые не замечают скорость мыши в Windows. Программа подмешивает своё движение к вашему.</small></span><input type="checkbox" class="fx-raw"></label>
@@ -6759,6 +6848,15 @@ function fxOf(box) {
   if (!box.querySelector('.trigger-fx')) return {kind: '', key: '', raw: false, seconds: 60, label: ''};  // not drawn yet
   const q = s => box.querySelector('.trigger-fx ' + s), sec = parseInt(q('.fx-sec').value, 10);
   return {kind: q('.fx-kind').value, key: fxKeyOf(q('.fx-key').value), raw: q('.fx-raw').checked, seconds: isNaN(sec) ? 60 : Math.max(3, Math.min(600, sec)), label: q('.fx-label').value.trim()};
+}
+
+function tkOf(box) {
+  const text = box.querySelector('.tk-text'), sec = text ? parseInt(box.querySelector('.tk-sec').value, 10) : 15;
+  return {text: text ? text.value.trim() : '', seconds: isNaN(sec) ? 15 : Math.max(3, Math.min(600, sec))};
+}
+function setupTriggerTicker(box, t) {
+  box.querySelector('.tk-text').value = t.text || '';
+  box.querySelector('.tk-sec').value = t.seconds || 15;
 }
 
 function setupTriggerFx(box, e) {
@@ -6885,6 +6983,123 @@ on_air: link.sound || !byLink ? ((byLink ? link.delay_ms : st.delay_ms) ? T('Г�
   tried.textContent = !fresh ? '' : c.check === 'playing' ? T('Играю…') : c.check === 'done' ? '' : c.check === 'error' ? (c.error === 'no_mic' ? say.no_mic : say.error) : T('Говорите…');
 }
 
+// ===== «Бегущая строка» and «Blur» ===========================================
+const byIdOf = id => document.getElementById(id);
+const TK_COLOR = '#ffffff', TK_BACK = '#0d0e15';  // = the usual look, saved as ""
+const TK_SPEEDS = {slow: 12, normal: 18, fast: 28};  // widgets.TICKER_SPEEDS
+
+function readTicker() {
+  const color = (id, usual) => byIdOf(id).value === usual ? '' : byIdOf(id).value;
+  return {enabled: byIdOf('tkOn').checked, text: byIdOf('tkText').value, mode: byIdOf('tkMode').value, every_minutes: numVal(byIdOf('tkEvery'), 10, 1, 1440),
+    times: byIdOf('tkTimes').value.trim(), seconds: numVal(byIdOf('tkSeconds'), 20, 3, 600), speed: byIdOf('tkSpeed').value, position: byIdOf('tkPosition').value,
+    color: color('tkColor', TK_COLOR), background: color('tkBack', TK_BACK), opacity: numVal(byIdOf('tkOpacity'), 80, 0, 100)};
+}
+function tkLook() { const t = readTicker(); return {speed: TK_SPEEDS[t.speed], color: t.color, background: t.background, opacity: t.opacity, position: t.position}; }
+
+function renderTicker(t) {
+  t = t || {};
+  byIdOf('tkOn').checked = !!t.enabled;
+  byIdOf('tkText').placeholder = T('например, Розыгрыш в 21:00! Подпишитесь, чтобы не пропустить');
+  if (document.activeElement !== byIdOf('tkText')) byIdOf('tkText').value = t.text || '';
+  byIdOf('tkMode').value = t.mode || 'every';
+  byIdOf('tkEvery').value = t.every_minutes || 10;
+  byIdOf('tkTimes').value = t.times || '';
+  byIdOf('tkSeconds').value = t.seconds || 20;
+  byIdOf('tkSpeed').value = t.speed || 'normal';
+  byIdOf('tkPosition').value = t.position || 'bottom';
+  byIdOf('tkColor').value = t.color || TK_COLOR;
+  byIdOf('tkBack').value = t.background || TK_BACK;
+  byIdOf('tkOpacity').value = t.opacity != null ? t.opacity : 80;
+  byIdOf('tkUrl').textContent = widgetLink('/ticker.html');
+  if (!byIdOf('tkPreview').getAttribute('src')) byIdOf('tkPreview').setAttribute('src', 'ticker.html?preview=1');
+  tickerSync();
+}
+
+function tickerSync() {
+  const mode = byIdOf('tkMode').value, on = byIdOf('tkOn').checked;
+  document.querySelector('.tk-when').style.display = on ? '' : 'none';
+  document.querySelector('.tk-f-every').style.display = mode === 'every' ? '' : 'none';
+  document.querySelector('.tk-f-times').style.display = mode === 'times' ? '' : 'none';
+  document.querySelector('.tk-f-seconds').style.display = on && mode === 'always' ? 'none' : '';
+}
+
+function readBlur() { return {hotkey: byIdOf('blurHotkey').value.trim(), style: byIdOf('blurStyle').value, monitor: numVal(byIdOf('blurMonitor'), 0, 0, 16)}; }
+
+let blurMonitors = null;
+function renderBlur(b) {
+  b = b || {};
+  byIdOf('blurHotkey').value = b.hotkey || '';
+  byIdOf('blurStyle').value = b.style || 'screen';
+  const pick = byIdOf('blurMonitor'), want = String(b.monitor || 0);
+  if (!pick.options.length || pick.value !== want) { if (![...pick.options].some(o => o.value === want)) pick.add(new Option(T('Монитор {0}', Number(want) + 1), want)); pick.value = want; }
+  if (!byIdOf('blurPreview').getAttribute('src')) byIdOf('blurPreview').setAttribute('src', 'blur.html?preview=1');
+  if (!blurMonitors) {
+    blurMonitors = [];
+    fetch('/api/blur/monitors').then(r => r.json()).then(d => {
+      blurMonitors = d.monitors || [];
+      const now = pick.value;
+      pick.replaceChildren(...blurMonitors.map((m, i) => new Option(T('Монитор {0}', i + 1) + ' (' + m.width + '×' + m.height + ')', i)));
+      pick.value = blurMonitors[Number(now)] ? now : '0';
+      blurSync();
+    }).catch(() => { blurMonitors = null; });
+  }
+  blurSync();
+}
+function blurSync() {
+  document.querySelector('.blur-f-monitor').style.display = byIdOf('blurStyle').value === 'screen' && (blurMonitors || []).length > 1 ? '' : 'none';
+}
+
+async function blurSet(on) {
+  const d = await deskPost('/api/blur/' + (on ? 'on' : 'off'));
+  if (d) blurShow(d);
+  refreshStatus();
+}
+
+function blurShow(b) {
+  const set = (id, text, cls) => { const el = byIdOf(id); if (el.textContent !== text) el.textContent = text; if (cls != null && el.className !== cls) el.className = cls; };
+  set('blurToggle', b.on ? T('Выключить Blur') : T('Включить Blur'));
+  set('blurStatus', b.on ? T('включён') : T('выключен'), 'badge ' + (b.on ? 'warn' : 'off'));
+  set('blurLink', b.overlays ? T('Слой открыт') : T('Слой ещё не открыт'), 'vc-state' + (b.overlays ? ' ok' : ''));
+  // Seen on every page: a forgotten Blur = a stream nobody can watch.
+  let banner = byIdOf('blurBanner');
+  if (!b.on) { if (banner) banner.remove(); return; }
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'blurBanner'; banner.className = 'blur-banner'; banner.setAttribute('role', 'alert');
+    const text = document.createElement('span'), off = document.createElement('button');
+    off.type = 'button'; off.textContent = T('Выключить'); off.addEventListener('click', () => blurSet(false));
+    banner.append(text, off);
+    document.body.appendChild(banner);
+  }
+  const say = b.overlays ? T('Blur включён: зрители не видят эфир.') : T('Blur включён, но его слой не открыт в LIVE Studio или OBS. Зрители всё видят!');
+  if (banner.firstChild.textContent !== say) banner.firstChild.textContent = say;
+}
+
+function updateLayersUi(data) {
+  const t = data.ticker || {}, badge = byIdOf('tkStatus'), text = t.text ? T('идёт') + (t.waiting ? ' · ' + T('в очереди: {0}', t.waiting) : '') : T('не идёт');
+  if (badge.textContent !== text) badge.textContent = text;
+  badge.className = 'badge ' + (t.text ? 'on' : 'off');
+  byIdOf('tkHide').style.display = t.text ? '' : 'none';
+  byIdOf('tkAlive').textContent = overlayAliveText(t.overlays || 0);
+  const err = ((data.poll || {}).hotkey_errors || {}).blur, box = byIdOf('blurHotkeyErr');
+  if (box.textContent !== (err ? T(err) : '')) box.textContent = err ? T(err) : '';
+  blurShow(data.blur || {});
+}
+
+function setupLayers() {
+  byIdOf('tickerCard').addEventListener('input', tickerSync);
+  byIdOf('tickerCard').addEventListener('change', tickerSync);
+  byIdOf('blurCard').addEventListener('change', blurSync);
+  byIdOf('tkShow').addEventListener('click', async () => {
+    if (!byIdOf('tkText').value.trim()) { toast('Сначала впишите текст бегущей строки'); byIdOf('tkText').focus(); return; }
+    await saveConfig(); widgetPost('/api/ticker/show');
+  });
+  byIdOf('tkHide').addEventListener('click', () => widgetPost('/api/ticker/hide'));
+  byIdOf('tkCopy').addEventListener('click', e => copyPollLink(e.currentTarget, widgetLink('/ticker.html')));
+  byIdOf('blurCopy').addEventListener('click', async () => toast(await copyText(widgetLink('/blur.html')) ? 'Ссылка скопирована' : 'Не удалось скопировать'));
+  byIdOf('blurToggle').addEventListener('click', () => blurSet(byIdOf('blurStatus').classList.contains('off')));
+}
+
 function setupVoice() {
   const byId = id => document.getElementById(id);
   byId('vcInput').setAttribute('aria-label', T('Выберите свой микрофон'));
@@ -6953,8 +7168,7 @@ function tpAddRow(kind, t) {
     box.innerHTML = '<div class="gift-pick"></div><input type="hidden" class="trigger-gift">';
     q('.trigger-gift').value = t.gift || '';
     row.dataset.giftIds = (t.gift_ids || []).join(',');
-    row.classList.toggle('trigger-universal', t.gift === UNIVERSAL_GIFT);
-    if (t.gift === UNIVERSAL_GIFT) q('.trigger-in-random-pool').closest('.beh').style.display = 'none';
+    tpSetUniversal(row, t.gift === UNIVERSAL_GIFT);
   } else {
     if (!like) ['.trigger-combo', '.trigger-in-random-pool'].forEach(s => { q(s).closest('.beh').style.display = 'none'; });
     if (kind === 'chat') setupChatFields(row, box, t);
@@ -7072,6 +7286,7 @@ function readTriggerAction(row) {
     sound_volume: isNaN(volume) ? 100 : volume,
     sound_target: row.querySelector('.trigger-sound-target').value === 'overlay' ? 'overlay' : 'pc',
     overlay: overlaySettingsOf(row),
+    ticker: tkOf(row),
     effect: fxOf(row),
     remote_id: row.dataset.remoteId || '',
     created_by: row.dataset.createdBy || '',
@@ -7107,6 +7322,11 @@ function tpConfigOf(node) {
   if (kind === 'gift') return Object.assign({gift: node.querySelector('.trigger-gift').value.trim(), gift_ids: giftIdsOf(node), in_random_pool: node.querySelector('.trigger-in-random-pool').checked}, readTriggerAction(node));
   if (kind === 'like') return Object.assign({likes: node.querySelector('.like-trigger-likes').value}, readTriggerAction(node));
   return Object.assign({}, kind === 'chat' ? chatFieldsOf(node) : platformFieldsOf(node), readTriggerAction(node));
+}
+
+function tpSetUniversal(row, on) {
+  row.classList.toggle('trigger-universal', on);
+  row.querySelector('.trigger-in-random-pool').closest('.beh').style.display = on ? 'none' : '';
 }
 
 function tpDuplicate(node) {
@@ -7149,12 +7369,13 @@ async function tpTestRun(node) {
   if (row) { row.classList.remove('run'); void row.offsetWidth; row.classList.add('run'); setTimeout(() => row.classList.remove('run'), 3000); }
   if (TP.sel === node) { document.getElementById('tpBody').scrollTo({top: 0, behavior: 'smooth'}); tpRenderStage(true); }
   if (!data.actions.length) toast(actWorks(ed, 'effect') && fxLocked() ? 'Эффекты на время работают только в PRO.' : 'У этого триггера пока не выбрано ни одного действия');
+  else if (data.actions.includes('ticker') && !data.ticker) toast('Бегущая строка не открыта в OBS или LIVE Studio, поэтому зрители её не увидят');
   else if (data.actions.includes('alert') && !data.overlay) toast('Сработал. Оверлей не открыт в OBS или LIVE Studio, поэтому алерт виден только здесь');
   else toast(T('Тест: {0}', name));
 }
 
 // --- «Какой подарок?» ---
-let gpDone = null, gpNew = false, gpPrice = 'any';
+let gpDone = null, gpNew = false, gpAny = false, gpPrice = 'any';
 const GP_PRICES = [['any', 'Все'], ['low', 'До 100'], ['mid', '100–999'], ['high', 'От 1000']];
 let giftsLoading = null;
 function loadGifts() {
@@ -7188,7 +7409,7 @@ function renderGiftPicker() {
       '<b data-no-i18n title="' + escHtml(g.name) + '">' + escHtml(g.name) + '</b><small data-no-i18n>' + escHtml(taken ? T('уже есть') : g.coins ? coinsText(g.coins) : ' ') + '</small></button>';
   };
   let html = '';
-  if (gpNew && !q && gpPrice === 'any' && !universalTriggerCard()) html += '<button type="button" class="gp" data-list="any">' + icon('star') + '<b>Все остальные</b><small>без своего триггера</small></button>';
+  if (gpAny && !q && gpPrice === 'any') html += '<button type="button" class="gp" data-list="any">' + icon('star') + '<b>Все остальные</b><small>' + (universalTriggerCard() ? 'уже есть' : 'без своего триггера') + '</small></button>';
   const seen = TP.seen.filter(fits), all = TP.gifts.filter(fits);
   if (seen.length) html += '<div class="gp-h">Дарили на ваших эфирах</div>' + seen.slice(0, 60).map(g => tile(g, 'seen')).join('') + '<div class="gp-h">Все подарки TikTok</div>';
   html += all.map(g => tile(g, 'all')).join('');
@@ -7197,8 +7418,9 @@ function renderGiftPicker() {
   document.getElementById('gpGrid').innerHTML = html;
 }
 
-function openGiftPicker(done, title, isNew) {
-  gpDone = done; gpNew = !!isNew; gpPrice = 'any';
+// `any`: «Все остальные» can be chosen too.
+function openGiftPicker(done, title, isNew, any) {
+  gpDone = done; gpNew = !!isNew; gpAny = !!(isNew || any); gpPrice = 'any';
   document.getElementById('gpTitle').textContent = title || 'Какой подарок?';
   document.getElementById('gpQ').value = '';
   loadGifts();
@@ -7233,10 +7455,19 @@ function openMenu(from, items) {
   menuEl.firstElementChild.focus();
 }
 
+// One trigger for every gift that has none of its own.
+function tpNewUniversal() {
+  const has = universalTriggerCard();
+  if (!has) { tpNew('gift', {gift: UNIVERSAL_GIFT, gift_ids: []}); return; }
+  TP.filter = 'all'; tpRender(); tpSelect(has, true);
+  toast('Триггер на все остальные подарки уже есть, вот он');
+}
+
 function tpAddMenu(from) {
   const off = id => document.getElementById(id).classList.contains('block-off');
   const items = [];
-  if (!off('giftTriggersCard')) items.push({icon: 'gift', title: 'Подарок', text: 'Выбрать из каталога TikTok', run: () => openGiftPicker(g => tpNew('gift', {gift: g.name, gift_ids: g.ids}), '', true)});
+  if (!off('giftTriggersCard')) items.push({icon: 'gift', title: 'Подарок', text: 'Выбрать из каталога TikTok', run: () => openGiftPicker(g => tpNew('gift', {gift: g.name, gift_ids: g.ids}), '', true)},
+    {icon: 'star', title: 'Все остальные подарки', text: 'Любой подарок, для которого нет своего триггера', run: tpNewUniversal});
   if (!off('chatTriggersCard')) items.push({icon: 'chat', title: 'Слово в чате', text: 'Например, «привет» или «!танец»', run: () => tpNew('chat', {}).querySelector('.chat-words').focus()});
   if (!off('likeTriggersCard')) items.push({icon: 'heart', title: 'Лайки', text: 'Когда эфир набрал нужное число', run: () => tpNew('like', {likes: 1000})});
   if (!off('platformTriggersCard')) items.push({icon: 'coin', title: 'Донат или событие', text: 'Donatello, Donatik, Twitch, Kick, YouTube', run: () => {
@@ -7294,13 +7525,14 @@ function setupTriggersPage() {
         (guard ? byId('masterGift') : node.querySelector('.trigger-gift')).value = g.name;
         node.dataset.giftIds = (g.ids || []).join(',');
         if (guard) delete node.dataset.disabled;
+        else tpSetUniversal(node, g.name === UNIVERSAL_GIFT);
         tpChanged(); applyPlanLocks(); saveConfig();
-      });
+      }, '', false, !guard);
       return;
     }
     const token = e.target.closest('[data-token]');
     if (token) {
-      const input = token.closest('.trigger-overlay').querySelector('.al-text'), v = '{' + token.dataset.token + '}';
+      const input = token.closest('.act-b').querySelector('.al-text, .tk-text'), v = '{' + token.dataset.token + '}';
       const a = input.selectionStart != null ? input.selectionStart : input.value.length, b = input.selectionEnd != null ? input.selectionEnd : a;
       input.value = (input.value.slice(0, a) + v + input.value.slice(b)).slice(0, 200);
       input.focus();
@@ -7333,6 +7565,7 @@ function setupTriggersPage() {
     if (!b) return;
     const list = b.dataset.list, src = list === 'any' ? {name: UNIVERSAL_GIFT, ids: []} : list === 'own' ? {name: byId('gpQ').value.trim(), ids: []} : (list === 'seen' ? TP.seen : TP.gifts)[Number(b.dataset.i)];
     byId('giftPicker').close();
+    if (list === 'any' && universalTriggerCard() && (gpNew || universalTriggerCard() !== TP.sel)) { tpNewUniversal(); return; }
     const taken = gpNew && list !== 'any' && giftTaken(src);
     if (taken) { TP.filter = 'all'; tpRender(); tpSelect(taken, true); toast('Для этого подарка уже есть триггер, вот он'); return; }
     if (gpDone) gpDone({name: src.name, ids: (src.ids || []).slice()});
@@ -7437,6 +7670,7 @@ function deskRenderStatus() {
   ((deskData || {}).obs || []).forEach(o => { html += deskStatusHtml(o.connected ? 'ok' : '', o.connected ? o.name : T('{0}: нет связи', o.name), 'obs'); });
   const size = d.overlay_size;
   html += deskStatusHtml(size ? 'bad' : d.overlay_alive ? 'ok' : '', size ? T('Размер оверлея {0}×{1}', size.width, size.height) : d.overlay_alive ? T('Оверлей открыт') : T('Оверлей не открыт'), 'overlay');
+  if (d.blur && d.blur.on) html += deskStatusHtml('bad', T('Blur включён'), 'blur');
   const voice = (deskData || {}).voice || {};
   if (voice.on) {
     const link = voice.link || {}, works = voice.state === 'on' && (voice.mode === 'device' || link.sound), soon = voice.state === 'starting' || (voice.state === 'on' && link.open && !link.silent);
@@ -7493,12 +7727,14 @@ function deskRenderQuick() {
   const polls = has('polls') ? Array.from(document.querySelectorAll('#pollRows .poll-card')).map(r => [r.dataset.pollId, r.querySelector('.poll-question').value.trim() || T('Без вопроса')]) : [];
   const wheels = has('wheel') ? Array.from(document.querySelectorAll('#wheelRows .wheel-card')).map(r => [r.dataset.wheelId, r.querySelector('.wheel-title').value.trim() || T('Колесо удачи')]) : [];
   const tests = tpNodes().map(edOf).filter(e => TP_ACTIONS.some(a => actWorks(e, a))).map(e => [String(tpId(e.node)), tpTitle(e)]);
+  const blur = has('blur') && d.blur && (d.blur.on || d.blur.overlays || byIdOf('blurHotkey').value.trim()) ? d.blur : null;
   const pollOn = d.poll && d.poll.phase !== 'idle', sub = d.subathon || {}, subOn = has('subathon') && sub.enabled;
-  const sig = JSON.stringify([has('tts'), polls, pollOn, wheels, subOn, sub.phase, tests]);
+  const sig = JSON.stringify([has('tts'), !!blur, polls, pollOn, wheels, subOn, sub.phase, tests]);
   if (box._sig !== sig && !box.contains(document.activeElement && document.activeElement.tagName === 'SELECT' ? document.activeElement : null)) {
     box._sig = sig;
     let html = '';
     if (has('tts')) html += row('mic', 'Озвучка чата', '', '<button type="button" class="sw" role="switch" data-q="tts" aria-label="Озвучка чата"></button>').replace('class="qa"', 'class="qa" data-r="tts"');
+    if (blur) html += row('blur', 'Blur', '', '<button type="button" class="sw" role="switch" data-q="blur" aria-label="Blur"></button>').replace('class="qa"', 'class="qa" data-r="blur"');
     if (polls.length) html += row('poll', 'Голосование', '', pollOn ? '<button type="button" class="btn-secondary" data-q="poll-stop">Завершить</button><button type="button" class="btn-secondary" data-q="poll-hide">Скрыть</button>' : '<select data-s="poll" aria-label="Голосование" data-no-i18n>' + deskOptions(polls) + '</select><button type="button" class="btn-secondary" data-q="poll">Начать</button>').replace('class="qa"', 'class="qa" data-r="poll"');
     if (wheels.length) html += row('target', 'Колесо удачи', '', '<select data-s="wheel" aria-label="Колесо удачи" data-no-i18n>' + deskOptions(wheels) + '</select><button type="button" class="btn-secondary" data-q="wheel">Крутить</button>');
     if (subOn) html += row('clock', 'Сабатон-таймер', '', '<button type="button" class="btn-secondary" data-q="sub-add">+5 мин</button><button type="button" class="btn-secondary" data-q="sub">' + (sub.phase === 'running' ? 'Пауза' : 'Старт') + '</button>').replace('class="qa"', 'class="qa" data-r="sub"');
@@ -7509,6 +7745,8 @@ function deskRenderQuick() {
   const small = (r, text) => { const el = box.querySelector('[data-r="' + r + '"] small'); if (el && el.textContent !== text) el.textContent = text; };
   const tts = box.querySelector('[data-q=tts]');
   if (tts) { tts.setAttribute('aria-checked', String(!!d.tts_enabled)); small('tts', d.tts_enabled ? (d.comment_tts_queue ? T('В очереди: {0}', d.comment_tts_queue) : T('Включена')) : T('Выключена')); }
+  const blurSw = box.querySelector('[data-q=blur]');
+  if (blurSw && blur) { blurSw.setAttribute('aria-checked', String(blur.on)); small('blur', blur.on ? T('Зрители не видят эфир') : blur.overlays ? T('Выключен') : T('Слой не открыт в LIVE Studio или OBS')); }
   if (pollOn) small('poll', (d.poll.question || '') + (d.poll.remaining != null ? ' · ' + fmtClock(d.poll.remaining) : ''));
   if (subOn) small('sub', fmtClock(sub.remaining || 0));
 }
@@ -7578,6 +7816,7 @@ function setupDesk() {
     const k = b.dataset.st;
     if (k === 'overlay') { showPage('overlays'); return; }
     if (k === 'voice') { goToCard(byId('voiceCard')); return; }
+    if (k === 'blur') { goToCard(byId('blurCard')); return; }
     if (k === 'obs') { goToCard(byId('obsTargetRows').closest('.card')); return; }
     if (k === 'more') { goToCard(byId('twitchCard')); return; }
     const running = k === 'tiktok' ? tiktokRunning : !!((deskStatus.live || {})[k] || {}).running;
@@ -7593,6 +7832,7 @@ function setupDesk() {
     else if (q === 'poll') { await saveConfig(); await deskPost('/api/poll/start', {id: pick('poll')}); }
     else if (q === 'poll-stop') await deskPost('/api/poll/stop');
     else if (q === 'poll-hide') await deskPost('/api/poll/hide');
+    else if (q === 'blur') blurSet(!(deskStatus.blur || {}).on);
     else if (q === 'wheel') { await saveConfig(); await deskPost('/api/wheel/spin?by=panel&id=' + encodeURIComponent(pick('wheel'))); }
     else if (q === 'sub') await deskPost('/api/subathon/toggle');
     else if (q === 'sub-add') await deskPost('/api/subathon/add?seconds=300');
@@ -7608,15 +7848,18 @@ const CV_ITEMS = [
   {key: 'goal', name: 'Цель эфира', block: 'goals', page: 'goalsCard'}, {key: 'likes_gauge', name: 'Шкала лайков'}, {key: 'top_likers', name: 'Топ по лайкам'},
   {key: 'effects', name: 'Эффекты'}, {key: 'chat', name: 'Чат', block: 'chat', page: 'chatOverlayCard'}, {key: 'poll', name: 'Голосование', block: 'polls', page: 'pollsCard'},
   {key: 'timer', name: 'Сабатон-таймер', block: 'subathon', page: 'subathonCard'}, {key: 'wheel', name: 'Колесо удачи', block: 'wheel', page: 'wheelsCard'},
+  {key: 'ticker', name: 'Бегущая строка', block: 'ticker', page: 'tickerCard'},
 ];
 const CV_LAYOUT = {
-  '9:16': {likes_gauge: [50, 4.5, 78], goal: [50, 15, 90], timer: [50, 29, 54], top_likers: [85, 48, 26], chat: [27, 67, 50], effects: [50, 92, 60], poll: [50, 44, 84], wheel: [50, 54, 72]},
-  '16:9': {likes_gauge: [50, 6, 40], goal: [50, 22, 40], timer: [86, 13, 24], top_likers: [92, 52, 13], chat: [13, 64, 22], effects: [50, 92, 30], poll: [50, 58, 44], wheel: [50, 56, 34]},
+  '9:16': {likes_gauge: [50, 4.5, 78], goal: [50, 15, 90], timer: [50, 29, 54], top_likers: [85, 48, 26], chat: [27, 67, 50], effects: [50, 92, 60], poll: [50, 44, 84], wheel: [50, 54, 72], ticker: [50, 24, 100]},
+  '16:9': {likes_gauge: [50, 6, 40], goal: [50, 22, 40], timer: [86, 13, 24], top_likers: [92, 52, 13], chat: [13, 64, 22], effects: [50, 92, 30], poll: [50, 58, 44], wheel: [50, 56, 34], ticker: [50, 96, 100]},
 };
 const CV = {sel: null, els: {}, drag: null, alert: '', layer: []};
 const cvOn = key => !!(overlayWidgets[key] || {}).enabled;
-// «Эффекты» are on from the start, but an example appears only for those who use them.
-const cvDrawn = key => cvOn(key) && (key !== 'effects' || CV.sel === key || tpNodes().map(edOf).some(e => actWorks(e, 'effect')));
+// «Эффекты» and the ticker are on from the start, but an example appears only for those who use them.
+const cvUses = {effects: () => tpNodes().map(edOf).some(e => actWorks(e, 'effect')),
+  ticker: () => (byIdOf('tkOn').checked && !!byIdOf('tkText').value.trim()) || tpNodes().map(edOf).some(e => actWorks(e, 'ticker'))};
+const cvDrawn = key => cvOn(key) && (!cvUses[key] || CV.sel === key || cvUses[key]());
 const cvItems = () => CV_ITEMS.filter(i => !i.block || !disabledBlocks.has(i.block));
 
 // The widgets on the canvas are the real overlay pages; instead of the live
@@ -7632,6 +7875,7 @@ function cvDemo(url) {
     const opt = (label, number, votes, percent) => ({label, number, words: [], gift: '', gift_votes: 0, votes, percent});
     return [{type: 'state', seq: 1, phase: 'open', demo: true, id: 'demo', question: T('Во что играем дальше?'), image: '', options: [opt('Minecraft', 1, 48, 48), opt('Roblox', 2, 34, 34), opt('GTA', 3, 18, 18)], total: 100, voters: 73, remaining: null, duration: 0, winners: [], results_seconds: 0}];
   }
+  if (url.includes('w=ticker')) return [Object.assign(tkLook(), {type: 'state', now: {id: 1, own: true, left: null, text: byIdOf('tkText').value.split(String.fromCharCode(10)).filter(s => s.trim()).join('   •   ') || T('Здесь поедет ваш текст')}})];
   if (url.includes('w=timer')) return [{type: 'state', seq: 1, phase: 'running', remaining: 5025, title: T('Стрим продлится ещё'), last_add: null, enabled: true}];
   if (url.includes('w=wheel')) {
     const names = [T('Танец'), T('Песня'), T('Загадка'), T('Отжимания'), T('Шутка'), T('Приз')];
@@ -7640,10 +7884,52 @@ function cvDemo(url) {
   const own = readGoals()[0] || {};
   return [{type: 'state', seq: 1, goals: [{id: 'demo', title: own.title || T('На новый микрофон'), kind: own.kind || 'coins', gift: '', value: Math.round((own.target || 1000) * 0.64), target: own.target || 1000, percent: 64, reached: false, laps: 0}]}];
 }
+function createOverlayBus() {
+  return {
+    subs: [],
+    source: null,
+    timer: null,
+    open(url, win) {
+      const sub = {url, win, target: {onmessage: null, onerror: null, onopen: null, readyState: 1}};
+      sub.target.close = () => {
+        const n = this.subs.length;
+        this.subs = this.subs.filter(s => s !== sub);
+        if (this.subs.length !== n) this.restart();
+      };
+      this.subs.push(sub);
+      this.restart();
+      return sub.target;
+    },
+    prune() {
+      const n = this.subs.length;
+      this.subs = this.subs.filter(s => { try { return !s.win || !s.win.closed; } catch (err) { return false; } });
+      if (this.subs.length !== n) this.restart();
+    },
+    restart() {
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.connect(), 80);
+    },
+    connect() {
+      if (this.source) { this.source.close(); this.source = null; }
+      const subs = this.subs.slice();
+      if (!subs.length) return;
+      const src = new EventSource('/api/overlay/bus?' + subs.map(s => 's=' + encodeURIComponent(s.url)).join('&'));
+      src.onmessage = (e) => {
+        let msg;
+        try { msg = JSON.parse(e.data); } catch (err) { return; }
+        const sub = subs[msg.u];
+        if (!sub || this.subs.indexOf(sub) < 0 || typeof sub.target.onmessage !== 'function') return;
+        try { sub.target.onmessage({data: JSON.stringify(msg.m)}); } catch (err) {}
+      };
+      this.source = src;
+    },
+  };
+}
+const previewBus = createOverlayBus();  // the live previews on the other pages
 window.overlayBus = {
   open(url, win) {
     const mine = Object.values(CV.els).some(el => el._frame && el._frame.contentWindow === win);
-    if (!mine) return new EventSource(url);  // the previews on other pages stay live
+    if (!mine) return previewBus.open(url, win);
     const target = {onmessage: null, onerror: null, onopen: null, readyState: 1, close() {}};
     setTimeout(() => cvDemo(url).forEach(m => { if (target.onmessage) target.onmessage({data: JSON.stringify(m)}); }), 0);
     return target;
@@ -7737,6 +8023,7 @@ function cvNote(i) {
   if (planFree() && (i.key === 'chat' || i.key === 'timer' || (i.key === 'effects' && license.pro_effects))) return T('Функция PRO: в бесплатной версии зрители её не увидят.');
   if (i.key === 'goal' && !document.querySelector('#goalRows .goal-card')) return T('Пока нет ни одной цели, здесь показан пример.');
   if (i.key === 'wheel') return T('На эфире видно, только пока колесо крутится.');
+  if (i.key === 'ticker') return T('На эфире видно, только пока строка идёт. Текст и расписание: «Виджеты» → «Бегущая строка».');
   if (i.key === 'effects') return T('Отсчёт эффектов из триггеров. На эфире видно, только пока эффект действует.');
   if (i.key === 'poll') return T('На эфире видно, только пока идёт голосование.');
   return '';
@@ -8114,6 +8401,7 @@ setupOverlayEditor();
 setupTriggersPage();
 setupDesk();
 setupVoice();
+setupLayers();
 setupCanvas();
 setupTutorial();
 setupAutosave();

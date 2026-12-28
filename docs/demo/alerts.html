@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=55214986"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=ca446a40"></script>
 <meta charset="utf-8">
 <title>Алерты</title>
 <style>
@@ -174,6 +174,7 @@ const WIDGET_DEFAULTS = {
   goal: {enabled: false, x: 50, y: 14, width: 90},
   timer: {enabled: false, x: 50, y: 26, width: 60},
   wheel: {enabled: false, x: 50, y: 56, width: 70},
+  ticker: {enabled: true, x: 50, y: 24, width: 100},
 };
 
 // Overlay pages that can be added to the alerts overlay («В основной
@@ -185,6 +186,7 @@ const EMBED_WIDGETS = {
   goal: {name: 'Цель эфира', path: 'goal.html', w: 700, h: 200, grow: true},  // several goals: grows downwards
   timer: {name: 'Сабатон-таймер', path: 'timer.html', w: 600, h: 260},
   wheel: {name: 'Колесо удачи', path: 'wheel.html', w: 600, h: 700},
+  ticker: {name: 'Бегущая строка', path: 'ticker.html', w: 1000, h: 90},
 };
 
 function crownSvgMarkup(color) {
@@ -404,7 +406,7 @@ function fitAlertText(el, size, maxWidth) {
 // Alerts overlay: add this page to TikTok LIVE Studio as a "Link" source
 // (or to OBS as a Browser source), stretched over the whole screen. Media
 // is placed by % of this page, exactly as in the panel's placement popup.
-const APP_VERSION = '1.0.14';
+const APP_VERSION = '1.0.15';
 const clientId = 'ov' + Math.random().toString(36).slice(2, 10);
 const post = (path, body) => fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).catch(() => {});
 // The size goes along: the panel warns when this source is neither 9:16 nor 16:9.
@@ -602,45 +604,48 @@ let widgetPoll = null;
 // and share this one stream (overlayEvents() in those pages):
 // /api/overlay/bus relays each frame's own stream, so a browser source
 // with every widget still holds just 2 connections (this + the alerts).
-const overlayBus = {
-  subs: [],
-  source: null,
-  timer: null,
-  open(url, win) {
-    const sub = {url, win, target: {onmessage: null, onerror: null, onopen: null, readyState: 1}};
-    sub.target.close = () => {
+function createOverlayBus() {
+  return {
+    subs: [],
+    source: null,
+    timer: null,
+    open(url, win) {
+      const sub = {url, win, target: {onmessage: null, onerror: null, onopen: null, readyState: 1}};
+      sub.target.close = () => {
+        const n = this.subs.length;
+        this.subs = this.subs.filter(s => s !== sub);
+        if (this.subs.length !== n) this.restart();
+      };
+      this.subs.push(sub);
+      this.restart();
+      return sub.target;
+    },
+    prune() {
       const n = this.subs.length;
-      this.subs = this.subs.filter(s => s !== sub);
+      this.subs = this.subs.filter(s => { try { return !s.win || !s.win.closed; } catch (err) { return false; } });
       if (this.subs.length !== n) this.restart();
-    };
-    this.subs.push(sub);
-    this.restart();
-    return sub.target;
-  },
-  prune() {
-    const n = this.subs.length;
-    this.subs = this.subs.filter(s => { try { return !s.win || !s.win.closed; } catch (err) { return false; } });
-    if (this.subs.length !== n) this.restart();
-  },
-  restart() {
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.connect(), 80);
-  },
-  connect() {
-    if (this.source) { this.source.close(); this.source = null; }
-    const subs = this.subs.slice();
-    if (!subs.length) return;
-    const src = new EventSource('/api/overlay/bus?' + subs.map(s => 's=' + encodeURIComponent(s.url)).join('&'));
-    src.onmessage = (e) => {
-      let msg;
-      try { msg = JSON.parse(e.data); } catch (err) { return; }
-      const sub = subs[msg.u];
-      if (!sub || this.subs.indexOf(sub) < 0 || typeof sub.target.onmessage !== 'function') return;
-      try { sub.target.onmessage({data: JSON.stringify(msg.m)}); } catch (err) {}
-    };
-    this.source = src;
-  },
-};
+    },
+    restart() {
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.connect(), 80);
+    },
+    connect() {
+      if (this.source) { this.source.close(); this.source = null; }
+      const subs = this.subs.slice();
+      if (!subs.length) return;
+      const src = new EventSource('/api/overlay/bus?' + subs.map(s => 's=' + encodeURIComponent(s.url)).join('&'));
+      src.onmessage = (e) => {
+        let msg;
+        try { msg = JSON.parse(e.data); } catch (err) { return; }
+        const sub = subs[msg.u];
+        if (!sub || this.subs.indexOf(sub) < 0 || typeof sub.target.onmessage !== 'function') return;
+        try { sub.target.onmessage({data: JSON.stringify(msg.m)}); } catch (err) {}
+      };
+      this.source = src;
+    },
+  };
+}
+const overlayBus = createOverlayBus();
 window.overlayBus = overlayBus;
 
 // Each added page runs in a frame at its own size (as a separate OBS

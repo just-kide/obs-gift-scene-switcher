@@ -49,6 +49,8 @@
     if (kind === 'goals') return [goalState()];
     if (kind === 'timer') return [timerState()];
     if (kind === 'wheel') return [wheelState()];
+    if (kind === 'ticker') return [tickerState()];
+    if (kind === 'blur') return [{type: 'state', on: blurOn, frame: ''}];
     return [{type: 'hello', version: DATA.version}, {type: 'effects', items: effectList()}, {type: 'widgets', widgets: cfg.overlay_widgets}];
   }
   // «alerts.html?only=top_likers,likes_gauge»: a frame with these widgets alone, large and in the middle.
@@ -132,10 +134,40 @@
     send('overlay', {type: 'effects', items: effectList()});
     hook('effect', {kind: e.kind, key: e.key, seconds: effects[id].total});
   }
+  // «Бегущая строка»: a trigger's line goes first, then the visitor's own text on its schedule.
+  var ticker = {now: null, queue: [], timer: 0, due: 0}, blurOn = false;
+  function tickerText() { return String((cfg.ticker || {}).text || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).join('   •   '); }
+  function tickerSpeed() { return {slow: 12, normal: 18, fast: 28}[(cfg.ticker || {}).speed] || 18; }
+  function tickerState() {
+    var t = cfg.ticker || {}, n = ticker.now;
+    return {type: 'state', now: n ? {id: n.id, text: n.text, own: n.own, left: n.until ? Math.max(0, n.until - now()) : null} : null, speed: tickerSpeed(), color: t.color || '', background: t.background || '', opacity: t.opacity == null ? 80 : t.opacity, position: t.position || 'bottom'};
+  }
+  function tickerRun(text, seconds, own) {
+    clearTimeout(ticker.timer);
+    var sec = seconds == null ? null : Math.max(+seconds || 0, (100 + 2.6 * text.length) / tickerSpeed());
+    ticker.now = {id: ++ids, text: text, own: own, until: sec == null ? 0 : now() + sec};
+    send('ticker', tickerState());
+    if (sec != null) ticker.timer = setTimeout(function () { ticker.now = null; send('ticker', tickerState()); tickerNext(); }, sec * 1000);
+  }
+  function tickerNext() {
+    var t = cfg.ticker || {};
+    if (ticker.queue.length) { if (!ticker.now || ticker.now.own) { var j = ticker.queue.shift(); tickerRun(j[0], j[1], false); } return; }
+    if (ticker.now || !t.enabled || !tickerText()) return;
+    if (t.mode === 'always') tickerRun(tickerText(), null, true);
+    else if (t.mode !== 'times' && now() >= ticker.due) { ticker.due = now() + (t.every_minutes || 10) * 60; tickerRun(tickerText(), t.seconds || 20, true); }
+  }
+  function tickerConfig(was) {
+    var t = cfg.ticker || {}, key = function (x) { x = x || {}; return JSON.stringify([x.enabled, x.mode, x.every_minutes, x.text]); };
+    if (key(was) !== key(t)) { ticker.due = 0; if (ticker.now && ticker.now.own) { clearTimeout(ticker.timer); ticker.now = null; } }
+    send('ticker', tickerState()); tickerNext();
+  }
+  setInterval(function () { tickerNext(); }, 1000);
+  function lineOf(t) { return off(t, 'ticker') ? '' : String((t.ticker || {}).text || '').trim(); }
   function brief(j) {
     var actions = [];
     if (alertOf(j.t, j.ctx)) actions.push('alert');
     if (j.t.sound_file && !off(j.t, 'sound')) actions.push('sound');
+    if (lineOf(j.t)) actions.push('ticker');
     if (effectOf(j.t)) actions.push('effect');
     if (keysOf(j.t)) actions.push('keys');
     if (sceneOf(j.t)) actions.push('obs');
@@ -159,6 +191,7 @@
     j.show = alert ? alert.duration + 0.5 : 0; j.wait = Math.max(j.show, scene ? +j.t.duration_seconds || 5 : 0, 0.4);
     if (alert) send('overlay', Object.assign({type: 'alert', id: 'a' + j.id}, alert));
     hook('run', {title: j.title, nick: j.ctx.nick, actions: brief(j).actions, short: j.short});
+    if (lineOf(j.t)) { ticker.queue.push([fill(lineOf(j.t), j.ctx), (j.t.ticker || {}).seconds]); tickerNext(); }
     if (effectOf(j.t)) startEffect(effectOf(j.t), j.short);
     if (scene) hook('scene', scene);
     if (keys) hook('keys', keys);
@@ -305,17 +338,18 @@
       top_likers: tops.slice().sort(function (a, b) { return b.likes - a.likes; }).slice(0, top), top_likers_count: top,
       poll: {phase: p.phase, demo: false, overlays: 0, id: p.id, question: p.question, total: p.total, remaining: p.remaining == null ? null : Math.round(p.remaining), hotkey_errors: {}},
       goals: goalState().goals, subathon: {phase: timer.phase, remaining: Math.round(timeLeft()), enabled: true, overlays: 0},
-      wheel: {phase: wheel.phase, queue: 0, overlays: 0, id: (wheel.w || {}).id, title: (wheel.w || {}).title, result: wheel.phase === 'result' ? wheel.w.sectors[wheel.result].label : undefined}});
+      wheel: {phase: wheel.phase, queue: 0, overlays: 0, id: (wheel.w || {}).id, title: (wheel.w || {}).title, result: wheel.phase === 'result' ? wheel.w.sectors[wheel.result].label : undefined},
+      ticker: {text: ticker.now ? ticker.now.text : '', waiting: ticker.queue.length, overlays: 1}, blur: {on: blurOn, overlays: 1}});
   }
   function sample(gift) { var g = giftOf(gift && gift !== '*' ? gift : 'Rose') || {name: gift, img: ''}; return {nick: YOU.nick, avatar: YOU.avatar, gift: g.name, gift_image: g.img, count: 3, amount: '100', message: TX.chat[0]}; }
   function test(kind, index) {
     var section = {gift: 'triggers', chat: 'chat_triggers', like: 'like_triggers', platform: 'platform_triggers', follow: 'follow_trigger', share: 'share_trigger', guard: 'master_gift', idle: 'inactivity_timer', random: 'random_gift_trigger'}[kind];
     var t = Array.isArray(cfg[section]) ? cfg[section][index] : cfg[section]; if (!t) return null;
-    if (kind === 'random') t = {type: t.extra_type, scene: t.extra_scene, source: t.extra_source, keys: t.extra_keys, overlay: t.extra_overlay, effect: t.extra_effect, sound_file: t.extra_sound_file, off_actions: t.extra_off_actions, duration_seconds: t.extra_duration_seconds};
+    if (kind === 'random') t = {type: t.extra_type, scene: t.extra_scene, source: t.extra_source, keys: t.extra_keys, overlay: t.extra_overlay, effect: t.extra_effect, ticker: t.extra_ticker, sound_file: t.extra_sound_file, off_actions: t.extra_off_actions, duration_seconds: t.extra_duration_seconds};
     var ctx = sample(t.gift); if (kind !== 'gift' && kind !== 'guard') { delete ctx.gift; delete ctx.gift_image; } if (kind === 'like') ctx.count = t.likes;
     var acts = brief({t: t, ctx: ctx, id: 0, title: ''}).actions;
     if (acts.length) { quiet = now() + 14; if (cur) skip(); cur = null; run(t, t.display_name || (t.gift && t.gift !== '*' ? t.gift : TX.test), ctx, true); }
-    return {actions: acts, overlay: 1, title: t.display_name || t.gift || ''};
+    return {actions: acts, overlay: 1, ticker: 1, title: t.display_name || t.gift || ''};
   }
   // --- The phone remote: ?k=mod is a moderator, ?k=super may create new things ----------
   var made = [];
@@ -380,7 +414,7 @@
     if (typeof options.body === 'string') { try { body = JSON.parse(options.body); } catch (e) {} }
     var ok = function (x, headers) { return {status: 200, body: x == null ? {status: 'ok'} : x, headers: headers || {}}; };
     if (path === '/api/config') {
-      if (post) { var was = JSON.stringify(cfg.overlay_widgets), before = clone(cfg); Object.assign(cfg, body); rev++; hook('config', {before: before, now: cfg}); if (JSON.stringify(cfg.overlay_widgets) !== was) widgetsChanged(); refresh(); }
+      if (post) { var was = JSON.stringify(cfg.overlay_widgets), before = clone(cfg); Object.assign(cfg, body); rev++; hook('config', {before: before, now: cfg}); if (JSON.stringify(cfg.overlay_widgets) !== was) widgetsChanged(); tickerConfig(before.ticker); refresh(); }
       return ok(cfg, {'X-Config-Rev': String(rev)});
     }
     if (path === '/api/status') return ok(status());
@@ -424,6 +458,10 @@
       return ok(status().subathon);
     }
     if ((m = /^\/api\/goals\/(\w+)$/.exec(path))) { progress[body.id] = m[1] === 'add' ? (progress[body.id] || 0) + (+body.value || 0) : m[1] === 'set' ? +body.value || 0 : 0; send('goals', goalState()); return ok({goals: goalState().goals}); }
+    if (path === '/api/ticker/show') { if (tickerText()) tickerRun(tickerText(), (cfg.ticker || {}).seconds || 20, true); return ok(status().ticker); }
+    if (path === '/api/ticker/hide') { clearTimeout(ticker.timer); ticker.now = null; ticker.queue = []; ticker.due = now() + 600; send('ticker', tickerState()); return ok(status().ticker); }
+    if (path === '/api/blur/monitors') return ok({monitors: [{width: 1920, height: 1080, primary: true}]});
+    if ((m = /^\/api\/blur\/(on|off|toggle)$/.exec(path))) { blurOn = m[1] === 'toggle' ? !blurOn : m[1] === 'on'; send('blur', {type: 'state', on: blurOn, frame: ''}); return ok(status().blur); }
     if (path === '/api/tiktok/start') { live = true; if (body.username) cfg.tiktok_username = body.username; return ok(); }
     if (path === '/api/tiktok/stop') { live = false; return ok(); }
     if (path === '/api/tts/unmute' || path === '/api/tts/mute-now') { ttsOn = path === '/api/tts/unmute'; return ok(); }

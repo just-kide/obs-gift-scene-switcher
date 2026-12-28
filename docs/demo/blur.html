@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><script src="server.js?v=ca446a40"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blur</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif; }
+  body.preview { background: #0b0c10; }
+  /* Solid under everything: nothing of the stream may shine through. */
+  #cover { position: fixed; inset: 0; overflow: hidden; background: #23283a; visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility 0s .25s; }
+  #cover.on { visibility: visible; opacity: 1; transition: none; }  /* hides at once */
+  #glass { position: absolute; inset: -25%; filter: blur(5vmax);
+    background: radial-gradient(circle at 25% 30%, #5b6ea8 0 18%, transparent 42%), radial-gradient(circle at 75% 25%, #8a6bb8 0 14%, transparent 40%),
+      radial-gradient(circle at 65% 75%, #3f7f97 0 18%, transparent 44%), radial-gradient(circle at 30% 80%, #a26c86 0 12%, transparent 38%), #2b3147; }
+  #cover.on #glass { animation: drift 26s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translate(-6%, -4%) scale(1); } to { transform: translate(6%, 5%) scale(1.15); } }
+  #screen { position: absolute; inset: -8%; width: 116%; height: 116%; filter: blur(2.6vmax) saturate(1.1); opacity: 0; }
+  #screen.live { opacity: 1; }
+  #idle { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; color: #9aa0aa; font-size: 14px; }
+  body.preview #idle { display: flex; }
+</style>
+</head>
+<body>
+<div id="idle">Blur выключен. Зрители видят эфир как обычно.</div>
+<div id="cover"><div id="glass"></div><canvas id="screen"></canvas></div>
+<script>
+// Added to the alerts overlay («В основной оверлей» on the Overlays page)
+// this page runs there in a frame and shares the overlay's single event
+// stream: a browser keeps at most 6 connections per server, and one stream
+// per widget would use them all up. Opened on its own it connects as usual.
+function overlayEvents(url) {
+  try {
+    const bus = window.parent !== window && window.parent.overlayBus;
+    if (bus) {
+      const events = bus.open(url, window);
+      window.addEventListener('pagehide', () => events.close());
+      return events;
+    }
+  } catch (err) {}
+  return new EventSource(url);
+}
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+document.body.classList.toggle('preview', PREVIEW);
+function listen(widget, onMessage) {
+  const events = overlayEvents('/api/widgets/events?w=' + widget + '&role=' + (PREVIEW ? 'preview' : 'overlay'));
+  events.onmessage = (e) => {
+    let msg;
+    try { msg = JSON.parse(e.data); } catch (err) { return; }
+    // After an app update the page reloads itself once to get the new code.
+    if (msg.version && msg.version !== '1.0.15') {
+      let tried = false;
+      try { tried = sessionStorage.getItem(widget + 'Reload') === msg.version; sessionStorage.setItem(widget + 'Reload', msg.version); } catch (err) {}
+      if (!tried) { location.reload(); return; }
+    }
+    onMessage(msg);
+  };
+}
+const cover = document.getElementById('cover'), canvas = document.getElementById('screen'), g = canvas.getContext('2d');
+let on = false, picture = null, fresh = true;
+
+function size() {
+  const wide = innerWidth > innerHeight, k = Math.min(innerWidth, innerHeight) / Math.max(innerWidth, innerHeight, 1);
+  const a = 128, b = Math.max(16, Math.round(128 * k)), w = wide ? a : b, h = wide ? b : a;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; fresh = true; }
+}
+
+// The monitor fills the layer and is cut at the sides, like a game on a
+// vertical stream; every new frame melts into the one before.
+function draw() {
+  if (!on) return;
+  if (picture) {
+    const k = Math.max(canvas.width / picture.width, canvas.height / picture.height), w = picture.width * k, h = picture.height * k;
+    g.globalAlpha = fresh ? 1 : 0.2;
+    fresh = false;
+    g.drawImage(picture, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+  }
+  requestAnimationFrame(draw);
+}
+
+function setFrame(url) {
+  if (!url) { canvas.classList.remove('live'); picture = null; fresh = true; return; }
+  const img = new Image();
+  img.onload = () => { if (!on) return; picture = img; canvas.classList.add('live'); };
+  img.src = url;
+}
+
+function setOn(value) {
+  if (value === on) return;
+  on = value;
+  cover.classList.toggle('on', on);
+  if (on) { size(); fresh = true; requestAnimationFrame(draw); }
+  else setTimeout(() => { if (!on) setFrame(''); }, 300);
+}
+addEventListener('resize', size);
+// A lost connection changes nothing: what was hidden stays hidden.
+listen('blur', msg => {
+  if (msg.type === 'state') { setOn(!!msg.on); if (msg.on) setFrame(msg.frame); }
+  if (msg.type === 'frame' && on) setFrame(msg.frame);
+});
+</script>
+</body>
+</html>

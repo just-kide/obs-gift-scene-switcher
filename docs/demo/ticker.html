@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><script src="server.js?v=ca446a40"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бегущая строка</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif; --h: min(9vw, 100vh); }
+  body.preview { background: #0b0c10; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--h); overflow: hidden; opacity: 0; transform: translateY(12%);
+         background: var(--bg, rgba(13,14,21,0.8)); transition: opacity .35s ease, transform .35s ease; }
+  #bar.show { opacity: 1; transform: none; }
+  /* A layer of its own is usually as big as the whole stream: a strip at its edge. */
+  body.big #bar { bottom: 6vh; }
+  body.big.top #bar { bottom: auto; top: 6vh; }
+  #line { position: absolute; left: 0; top: 0; line-height: var(--h); white-space: pre; font-size: calc(var(--h) * 0.5); font-weight: 700;
+          color: var(--fg, #fff); text-shadow: 0 0.06em 0.18em rgba(0,0,0,0.6); will-change: transform; }
+  #idle { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; color: #9aa0aa; font-size: 14px; }
+  body.preview.idle #idle { display: flex; }
+
+  [data-theme="minimal"] body:not(.own-bg) #bar { background: none; }
+  [data-theme="minimal"] #line { font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.6); }
+  [data-theme="neon"] #line { font-family: Bahnschrift, "Segoe UI", sans-serif; text-shadow: 0 0 0.25em #22e6ff, 0 0 0.8em #ff2bd6; }
+  [data-theme="neon"] #bar { box-shadow: inset 0 calc(var(--h) * 0.05) 0 #22e6ff, inset 0 calc(var(--h) * -0.05) 0 #ff2bd6; }
+  [data-theme="neon"] body:not(.own-bg) #bar { background: rgba(8,4,24,0.84); }
+  [data-theme="game"] #line { font-family: "Arial Black", Impact, sans-serif; font-size: calc(var(--h) * 0.44); text-shadow: 0.07em 0.07em 0 #000; }
+  [data-theme="game"] body:not(.own-fg) #line { color: #ffd23f; }
+  [data-theme="game"] body:not(.own-bg) #bar { background: #2b1a4a; }
+  [data-theme="game"] #bar { box-shadow: inset 0 calc(var(--h) * 0.07) 0 #ffd23f, inset 0 calc(var(--h) * -0.07) 0 #ffd23f; }
+</style>
+</head>
+<body class="idle">
+<div id="bar"><div id="line"></div></div>
+<div id="idle">Бегущая строка сейчас не идёт.</div>
+<script>
+// Added to the alerts overlay («В основной оверлей» on the Overlays page)
+// this page runs there in a frame and shares the overlay's single event
+// stream: a browser keeps at most 6 connections per server, and one stream
+// per widget would use them all up. Opened on its own it connects as usual.
+function overlayEvents(url) {
+  try {
+    const bus = window.parent !== window && window.parent.overlayBus;
+    if (bus) {
+      const events = bus.open(url, window);
+      window.addEventListener('pagehide', () => events.close());
+      return events;
+    }
+  } catch (err) {}
+  return new EventSource(url);
+}
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+document.body.classList.toggle('preview', PREVIEW);
+function listen(widget, onMessage) {
+  const events = overlayEvents('/api/widgets/events?w=' + widget + '&role=' + (PREVIEW ? 'preview' : 'overlay'));
+  events.onmessage = (e) => {
+    let msg;
+    try { msg = JSON.parse(e.data); } catch (err) { return; }
+    // After an app update the page reloads itself once to get the new code.
+    if (msg.version && msg.version !== '1.0.15') {
+      let tried = false;
+      try { tried = sessionStorage.getItem(widget + 'Reload') === msg.version; sessionStorage.setItem(widget + 'Reload', msg.version); } catch (err) {}
+      if (!tried) { location.reload(); return; }
+    }
+    onMessage(msg);
+  };
+}
+const bar = document.getElementById('bar'), line = document.getElementById('line');
+let st = null, shown = 0, anim = null, endsAt = 0;
+
+function size() {
+  document.body.classList.toggle('big', innerHeight > innerWidth * 0.3);
+}
+
+// The line enters on the right and leaves on the left a whole number of
+// times in the seconds it has, so it never vanishes in the middle.
+function run(left, speed) {
+  if (anim) anim.cancel();
+  const W = bar.clientWidth || 1, w = line.scrollWidth, natural = (W + w) / (W * speed / 100);
+  let seconds = natural, times = Infinity, skip = 0;
+  if (left !== null) {
+    times = Math.max(1, Math.round(left / natural));
+    seconds = left / times;
+    if (seconds < natural * 0.7) { seconds = natural; skip = natural - left; }  // opened in the middle of it
+  }
+  anim = line.animate([{transform: 'translateX(' + W + 'px)'}, {transform: 'translateX(' + (-w) + 'px)'}],
+    {duration: seconds * 1000, iterations: times, easing: 'linear', fill: 'both'});
+  if (skip) anim.currentTime = skip * 1000;
+}
+
+function rgba(hex, opacity) {
+  const n = parseInt((hex || '#0d0e15').slice(1), 16);
+  return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + opacity / 100 + ')';
+}
+
+function look(s) {
+  const own = s.background || s.opacity !== 80;  // untouched: the overlay's look decides
+  if (own) document.body.style.setProperty('--bg', rgba(s.background, s.opacity)); else document.body.style.removeProperty('--bg');
+  document.body.classList.toggle('own-bg', !!own);
+  if (s.color) document.body.style.setProperty('--fg', s.color); else document.body.style.removeProperty('--fg');
+  document.body.classList.toggle('own-fg', !!s.color);
+  document.body.classList.toggle('top', s.position === 'top');
+}
+
+function render(s) {
+  const again = st && st.speed !== s.speed;
+  st = s;
+  look(s);
+  const now = s.now;
+  document.body.classList.toggle('idle', !now);
+  bar.classList.toggle('show', !!now);
+  if (!now) { shown = 0; setTimeout(() => { if (!shown && anim) { anim.cancel(); anim = null; line.textContent = ''; } }, 400); return; }
+  if (line.textContent !== now.text) line.textContent = now.text;
+  if (now.id !== shown || again) {
+    shown = now.id;
+    endsAt = now.left === null ? 0 : performance.now() + now.left * 1000;
+    size();
+    run(now.left, s.speed);
+  }
+}
+
+addEventListener('resize', () => {
+  size();
+  if (shown && st) run(endsAt ? Math.max(0.1, (endsAt - performance.now()) / 1000) : null, st.speed);
+});
+size();
+listen('ticker', msg => { if (msg.type === 'state') render(msg); });
+</script>
+</body>
+</html>
