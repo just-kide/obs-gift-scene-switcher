@@ -497,9 +497,64 @@
     });
   }
 
+  // --- A film from YouTube: our picture first, the player only after a click --------------------------
+  const tube = (link, stage, changed) => {
+    let frame = null, state = null;
+    addEventListener('message', e => {
+      if (!frame || e.source !== frame.contentWindow) return;
+      let d; try { d = JSON.parse(e.data); } catch (_) { return; }
+      const s = d && d.info && d.info.playerState;
+      if (typeof s === 'number' && s !== state) { state = s; changed(s); }
+    });
+    const drop = () => { if (frame) frame.remove(); frame = state = null; };
+    const say = m => frame.contentWindow.postMessage(JSON.stringify(m), '*');
+    return {
+      play(id) {
+        drop(); // a new frame every time: a changed address would fill the browser's Back button
+        frame = document.createElement('iframe'); frame.title = 'YouTube'; frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen = true; frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&hl=' + document.documentElement.lang + '&origin=' + encodeURIComponent(location.origin);
+        const f = frame; f.addEventListener('load', () => { if (f === frame) say({event: 'listening', id: 1, channel: 'widget'}); });
+        link.hidden = true; stage.classList.remove('cover'); stage.append(frame); frame.focus({preventScroll: true});
+      },
+      pause() { say({event: 'command', func: 'pauseVideo', args: []}); },
+      reset() { drop(); link.hidden = false; stage.classList.add('cover'); },
+      get playing() { return state === 1 || state === 3; }
+    };
+  };
+  // --- Home: the promo film ------------------------------------------------------------------------
+  if ($('promo') && $('promo').dataset.yt) {
+    const link = $('promo'), player = tube(link, $('promoStage'), s => { if (s === 0) player.reset(); }), start = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); player.play(link.dataset.yt); };
+    player.reset(); link.addEventListener('click', start); $('promoPlay').addEventListener('click', start);
+  } else if ($('promo')) {
+    const film = $('promo'), stage = $('promoStage'), cover = on => { stage.classList.toggle('cover', on); film.controls = !on; };
+    const start = () => { cover(false); const p = film.play(); if (p) p.catch(() => {}); };
+    cover(true);
+    $('promoPlay').addEventListener('click', () => { start(); film.focus({preventScroll: true}); });
+    film.addEventListener('click', () => { if (stage.classList.contains('cover')) start(); });
+    film.addEventListener('ended', () => { film.load(); cover(true); });
+  }
   // --- Help: guides and video lessons ---------------------------------------------------------------
   if ($('guides')) { const list = all('.tabs button'), panes = all('.guide'); tabs(list, b => { mark(list, b); panes.forEach(p => { p.hidden = p.dataset.g !== b.dataset.g; }); }); }
-  if ($('video')) {
+  if ($('video') && $('video').dataset.yt) {
+    // The same with YouTube's player.
+    const link = $('video'), stage = $('vidStage'), lessons = all('#vidList a'), current = () => lessons.find(a => a.getAttribute('aria-current'));
+    const lesson = a => { lessons.forEach(x => { if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); }); link.href = a.href; link.dataset.yt = a.dataset.yt; link.firstElementChild.src = a.dataset.poster; };
+    const player = tube(link, stage, s => {
+      stage.parentNode.classList.toggle('playing', s === 1 || s === 3);
+      if (s !== 0) return;
+      const next = lessons[lessons.indexOf(current()) + 1];
+      lesson(next || lessons[0]); if (next) player.play(next.dataset.yt); else player.reset();
+    });
+    const start = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); player.play(current().dataset.yt); };
+    player.reset(); link.addEventListener('click', start); $('vidPlay').addEventListener('click', start);
+    lessons.forEach(a => a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (a === current() && player.playing) { player.pause(); return; }
+      lesson(a); player.play(a.dataset.yt);
+      const top = stage.getBoundingClientRect().top - 84; if (top < 0) scrollBy({top: top, behavior: 'smooth'});
+    }));
+  } else if ($('video')) {
     // One player, the list picks what it plays, the next one follows by itself.
     const video = $('video'), stage = $('vidStage'), lessons = all('#vidList a');
     const lesson = a => { lessons.forEach(x => { if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); }); video.poster = a.dataset.poster; video.src = a.href; };
