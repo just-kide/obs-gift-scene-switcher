@@ -294,6 +294,7 @@ h1 .tag { font-size: .3em; padding: .3em .7em; border-radius: 9px; }
 .ev-body { position: relative; display: grid; align-content: center; justify-items: start; padding: 26px 30px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg-2); min-height: 100%; }
 .ev-body p { margin-top: 12px; color: var(--dim); max-width: 54ch; text-wrap: pretty; } .ev-body [data-ev][hidden] { display: none; } .ev-body [data-ev] { animation: say .45s var(--out); } .ev-body .btn { margin-top: 22px; }
 .ev-body h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.explorer.few .ev-list { align-content: start; }
 .patch { margin-top: 34px; } .patch-src { display: grid; justify-items: center; } .patch-src b { font-size: 24px; font-weight: 400; line-height: 1; }
 .patch-cells { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding-top: 56px; }
 .patch-cells::before { content: ""; position: absolute; left: 10%; right: 10%; top: 26px; height: 3px; border-radius: 3px; background: #342f47; } .patch-cells::after { content: ""; position: absolute; left: 50%; top: 0; width: 3px; height: 28px; margin-left: -1.5px; background: #342f47; }
@@ -427,6 +428,8 @@ html[data-lang="en"] [data-set="en"], html[data-lang="uk"] [data-set="uk"], html
   .styles button, .tabs button { padding-inline: 13px; } .lang-menu summary span { display: none; } .legal-lang button { padding: 7px 9px; font-size: 13px; }
 }
 @media (max-width: 520px) { .stage .viewer { grid-template-columns: minmax(0, 1fr); justify-items: center; } .stage .phone-spot { width: min(62vw, 250px); } .acts { width: 100%; } .acts-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vid-play { min-height: 44px; padding: 8px 18px 8px 13px; font-size: 16px; } }
+@media (max-width: 560px) { .explorer.few .ev-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .explorer.few .ev-list b { width: auto; }
+  .plat, .plat thead th { font-size: 13.5px; } .plat th, .plat td { padding: 11px 3px; } .plat tbody th { width: 30%; hyphens: auto; overflow-wrap: anywhere; } .plat i.yes, .plat i.no { zoom: .82; } }
 @media (max-width: 370px) { .sc-remote { grid-template-columns: auto 8px auto; gap: 6px; } .rad { visibility: hidden; } .ev-list { grid-template-columns: minmax(0, 1fr); } }
 @media (hover: none) { .aim { cursor: default; } }
 @media (prefers-reduced-motion: reduce) {

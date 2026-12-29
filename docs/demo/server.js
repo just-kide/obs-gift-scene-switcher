@@ -633,6 +633,9 @@
     else if (kind === 'follow') follow(v);
     else if (kind === 'donation') { say('donatello', v.nick, '💸 200 ₴: ' + TX.chat[1], 'event'); platformRun('donation', v, {amount: '200', message: TX.chat[1]}); }
     else if (kind === 'platform') { say('twitch', v.nick, '💎 Bits 500', 'event'); platformRun('bits', v, {amount: '500'}); }
+    else if (kind === 'twitch') happen('platform');
+    else if (kind === 'kick') { say('kick', v.nick, '🎁 Kicks (100)', 'event'); platformRun('kicks', v, {amount: '100'}); }
+    else if (kind === 'youtube') { say('youtube', v.nick, '💰 Super Chat ≈ 250 ₴', 'event'); platformRun('superchat', v, {amount: '250'}); }
     else if (kind === 'silence') { var t = cfg.inactivity_timer || {}; run(t, TX.test, {}); }
   }
 

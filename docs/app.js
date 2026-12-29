@@ -220,10 +220,10 @@
 
   // --- Triggers -------------------------------------------------------------------------
   if ($('explorer')) {
-    const list = all('.ev-list button'), bodies = all('.ev-body [data-ev]'); let now = 'gift';
+    const list = all('.ev-list button'), bodies = all('.ev-body [data-ev]'); let now = list[0].dataset.ev;
     tabs(list, (b, fire) => { now = b.dataset.ev; mark(list, b); bodies.forEach(x => { x.hidden = x.dataset.ev !== now; }); if (fire) S.happen(now); });
     $('evAgain').addEventListener('click', () => S.happen(now));
-    setTimeout(() => { if (!acted && !calm) S.happen('gift'); }, 2600);
+    setTimeout(() => { if (!acted && !calm) S.happen(now); }, 2600);
   }
   if ($('patch')) {
     const cells = all('.cell'), run = $('patchRun');

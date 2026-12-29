@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=9d8a3d30"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=61ebb5e1"></script>
 <meta charset="utf-8">
 <title>Triggera</title>
 <style>
@@ -1215,7 +1215,7 @@
       <button class="rail-item" type="button" data-page="tts" title="Озвучка"><span class="rail-icon c-cyan"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></span><span class="rail-label">Озвучка</span></button>
       <button class="rail-item" type="button" data-page="overlays" title="Оверлеи"><span class="rail-icon c-blue"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="rail-label">Оверлеи</span></button>
       <button class="rail-item" type="button" data-page="setup" title="Настройка"><span class="rail-icon c-green"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="rail-label">Настройка</span></button>
-      <div class="rail-version" title="Версия программы">v1.0.16</div>
+      <div class="rail-version" title="Версия программы">v1.0.17</div>
     </aside>
     <aside class="subnav">
       <div class="subnav-head" id="subnavHead">Старт</div>
@@ -7287,7 +7287,8 @@ function updateLayersUi(data) {
   badge.className = 'badge ' + (t.text ? 'on' : 'off');
   byIdOf('tkHide').style.display = t.text ? '' : 'none';
   byIdOf('tkAlive').textContent = overlayAliveText(t.overlays || 0);
-  const err = ((data.poll || {}).hotkey_errors || {}).blur, box = byIdOf('blurHotkeyErr');
+  const keys = data.poll || {}, box = byIdOf('blurHotkeyErr');
+  const err = (keys.hotkey_errors || {}).blur || (keys.hotkey_warning === 'admin' ? 'Игра запущена от имени администратора и может не пропускать сочетания клавиш. Запустите Triggera тоже от имени администратора.' : '');
   if (box.textContent !== (err ? T(err) : '')) box.textContent = err ? T(err) : '';
   blurShow(data.blur || {});
 }
