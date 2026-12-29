@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=61ebb5e1"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=f3bc7d71"></script>
 <meta charset="utf-8">
 <title>Triggera</title>
 <style>
@@ -495,6 +495,15 @@
   [data-theme="game"] .w-top-name, [data-theme="game"] .w-top-likes { font-family: 'Arial Black', Impact, sans-serif; text-shadow: 0.8cqw 0.8cqw 0 #000; }
   [data-theme="game"] .w-top-name { font-size: 7cqw; color: #ffd23f; }
   [data-theme="game"] .w-top-likes { font-size: 9cqw; }
+  [data-theme="custom"] .w-gauge { box-sizing: border-box; background: var(--o-bg); border: calc(var(--o-bw) * 0.16cqw) solid var(--o-line); border-radius: calc(var(--o-r) * 0.0625cqw); box-shadow: 0 1cqw 4cqw var(--o-sh), 0 0 4cqw var(--o-gl); }
+  [data-theme="custom"] .w-gauge.vertical { border-width: calc(var(--o-bw) * 1.2cqw); border-radius: calc(var(--o-r) * 0.5cqw); }
+  [data-theme="custom"] .w-gauge-fill { background: linear-gradient(90deg, var(--o-a), var(--o-b)); }
+  [data-theme="custom"] .w-gauge.vertical .w-gauge-fill { background: linear-gradient(0deg, var(--o-a), var(--o-b)); }
+  [data-theme="custom"] :is(.w-gauge-label, .w-top-name, .w-top-likes, .w-fx-row, .w-fx-row span, .w-fx-row b) { color: var(--o-text); font-family: var(--o-font); text-shadow: 0 0.05em 0.3em var(--o-ts); }
+  [data-theme="custom"] .w-top-avatar { border-color: var(--o-a); border-radius: calc(var(--o-r) * 0.5%); box-shadow: 0 0 5cqw var(--o-gl); }
+  [data-theme="custom"] .w-top-likes b { color: var(--o-a); }
+  [data-theme="custom"] .w-fx-row { background: var(--o-bg); border: calc(var(--o-bw) * 0.12cqw) solid var(--o-line); border-radius: calc(var(--o-r) * 0.06cqw); box-shadow: 0 1cqw 4cqw var(--o-sh), 0 0 4cqw var(--o-gl); }
+  [data-theme="custom"] .w-fx-row i { background: linear-gradient(90deg, var(--o-a), var(--o-b)); opacity: 0.75; }
 
 
   /* ===================================================================
@@ -835,7 +844,7 @@
   .blur-banner { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 400; display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 18px; border-radius: 14px;
     background: #7a1530; border: 1px solid #ff6b86; color: #fff; font-weight: 600; font-size: 14.5px; box-shadow: 0 12px 40px rgba(0,0,0,.55); max-width: calc(100vw - 24px); box-sizing: border-box; }
   .blur-banner button { flex: none; min-height: 36px; padding: 0 16px; border: 0; border-radius: 10px; background: #fff; color: #7a1530; font-weight: 700; }
-  .act .trigger-ticker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .act .trigger-ticker, .act .trigger-speech { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .act .tk-note.bad { color: #ffb86b; } .act .tk-note { flex: 1 1 100%; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--dim2); }
   /* ===== «Studio 2»: trigger list, live desk, overlay canvas, tutorial ===== */
   svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -1101,6 +1110,14 @@
   .cv-sw[data-theme=minimal] { background: #3b4050; } .cv-sw[data-theme=minimal] b { height: 4px; background: linear-gradient(90deg, #fff 70%, rgba(255,255,255,0.3) 70%); }
   .cv-sw[data-theme=neon] { background: #080418; box-shadow: inset 0 0 0 1.500px #22e6ff, 0 0 12px rgba(34,230,255,0.35); } .cv-sw[data-theme=neon] b { background: linear-gradient(90deg, #22e6ff, #ff2bd6 70%, #1c1440 70%); }
   .cv-sw[data-theme=game] { background: #2b1a4a; box-shadow: inset 0 0 0 3px #ffd23f; } .cv-sw[data-theme=game] i, .cv-sw[data-theme=game] b { border-radius: 2px; } .cv-sw[data-theme=game] b { background: linear-gradient(90deg, #5ee03a 70%, #44306e 70%); }
+  .cv-theme[data-theme-id=custom] { grid-column: 1 / -1; display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; text-align: left; padding-bottom: 8px; } .cv-theme[data-theme-id=custom] .cv-sw { grid-row: 1 / 3; margin: 0; } .cv-theme[data-theme-id=custom] strong { align-self: end; } .cv-theme[data-theme-id=custom] small { align-self: start; grid-column: 2; }
+  .cv-theme .tp-chip { grid-row: 1 / 3; grid-column: 3; }
+  .cv-sw[data-theme=custom] { background: linear-gradient(var(--o-bg), var(--o-bg)), #3b4050; box-shadow: inset 0 0 0 calc(var(--o-bw) * 0.5px) var(--o-line), 0 0 12px var(--o-gl); border-radius: calc(var(--o-r) * 0.2px); } .cv-sw[data-theme=custom] i { background: var(--o-text); } .cv-sw[data-theme=custom] b { background: linear-gradient(90deg, var(--o-a), var(--o-b) 70%, var(--o-dim) 70%); border-radius: calc(var(--o-r) * 0.05px); }
+  .look-ed[hidden] { display: none; } .look-ed { margin-top: 8px; padding: 14px; border-radius: 12px; background: var(--surface); } .cv-item .look-ed { padding: 12px 0 0; background: none; }
+  .look-ed .fld { margin: 0 0 12px; } .look-ed .look-from { display: flex; flex-wrap: wrap; gap: 6px; } .look-ed .look-from button { min-height: 30px; height: 30px; padding: 0 11px; font-size: 13px; }
+  .look-ed .look-c { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; margin-bottom: 14px; } .look-ed .look-c label { margin: 0; display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 13px; color: var(--dim); cursor: pointer; } .look-ed input[type=color] { flex: none; width: 38px; height: 30px; padding: 2px; margin: 0; border-radius: 8px; cursor: pointer; }
+  .look-ed .look-r { margin-top: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; margin-bottom: 12px; font-size: 13px; color: var(--dim); } .look-ed .look-r input { grid-column: 1 / -1; width: 100%; max-width: none; margin: 0; } .look-ed .look-r b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .look-ed .cv-note { margin: 0 0 12px; }
   .cv-arrange { width: 100%; margin-top: 8px; }
   .cv-item { border-radius: 12px; background: var(--surface); margin-bottom: 6px; border: 1px solid transparent; } .cv-item.sel { border-color: var(--accent); }
   .cv-item-h { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; } .cv-item-h > button:first-child { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; background: none; border: 0; text-align: left; font-size: 14px; }
@@ -1203,7 +1220,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 7.7 7 6a2.3 2.3 0 0 1 4.2-1.3L12 9l.8-4.3A2.3 2.3 0 0 1 17 6c0 1.7-2 3-5 3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.500 10.500h7M8.500 14h4.500"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.500 15.500 3.500 9.500A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.800c0 6-8.500 11-8.500 11z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c.6-4 3.300-6 7-6s6.400 2 7 6M19 8v6M16 11h6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-5 0-8 1.500-10 5 0-6 3-10 10-10z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.200c-.6-.9-1.700-1.200-3-1.200-1.700 0-3 .7-3 2s1.300 1.800 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.4-3-1.300"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15.500l5-4.500 4 3.500 3-2.500 6 5"/><circle cx="15.500" cy="8.800" r="1.200"/></symbol><symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.500 14h9"/></symbol><symbol id="i-obs" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.200"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18.500 5v14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M4 9l4.500-4.500M4 9l4.500 4.500"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.800 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.500V5h14v1.500M12 5v14M9.500 19h5"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol><symbol id="i-effect" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5.500 8 9s-8 4-8 9M16 3c0 5-8 5.500-8 9s8 4 8 9"/></symbol><symbol id="i-ticker" viewBox="0 0 24 24"><rect x="2.500" y="7" width="19" height="10" rx="2.500"/><path d="M6.500 12h7M11 9.500l2.500 2.500-2.500 2.500M17 12h.01"/></symbol><symbol id="i-blur" viewBox="0 0 24 24"><path d="M12 3.500c4 4.300 6 7.300 6 10a6 6 0 0 1-12 0c0-2.700 2-5.700 6-10z"/><path d="M9.500 14a2.600 2.600 0 0 0 2.500 2.600"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 12.500V4.500h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.200"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700h.01"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 7.7 7 6a2.3 2.3 0 0 1 4.2-1.3L12 9l.8-4.3A2.3 2.3 0 0 1 17 6c0 1.7-2 3-5 3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.500 10.500h7M8.500 14h4.500"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.500 15.500 3.500 9.500A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.800c0 6-8.500 11-8.500 11z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c.6-4 3.300-6 7-6s6.400 2 7 6M19 8v6M16 11h6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-5 0-8 1.500-10 5 0-6 3-10 10-10z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.200c-.6-.9-1.700-1.200-3-1.200-1.700 0-3 .7-3 2s1.300 1.800 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.4-3-1.300"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15.500l5-4.500 4 3.500 3-2.500 6 5"/><circle cx="15.500" cy="8.800" r="1.200"/></symbol><symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.500 14h9"/></symbol><symbol id="i-obs" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.200"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18.500 5v14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M4 9l4.500-4.500M4 9l4.500 4.500"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.800 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.500V5h14v1.500M12 5v14M9.500 19h5"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol><symbol id="i-effect" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5.500 8 9s-8 4-8 9M16 3c0 5-8 5.500-8 9s8 4 8 9"/></symbol><symbol id="i-ticker" viewBox="0 0 24 24"><rect x="2.500" y="7" width="19" height="10" rx="2.500"/><path d="M6.500 12h7M11 9.500l2.500 2.500-2.500 2.500M17 12h.01"/></symbol><symbol id="i-speech" viewBox="0 0 24 24"><path d="M20.500 11.500a7.500 7 0 0 1-11 6.200L4 19.500l1.600-4.400a7 7 0 1 1 14.900-3.600z"/><path d="M9.500 10v3M12.500 8.800v5.400M15.500 10v3"/></symbol><symbol id="i-blur" viewBox="0 0 24 24"><path d="M12 3.500c4 4.300 6 7.300 6 10a6 6 0 0 1-12 0c0-2.700 2-5.700 6-10z"/><path d="M9.500 14a2.600 2.600 0 0 0 2.500 2.600"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 12.500V4.500h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.200"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700h.01"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol></defs></svg>
   <div class="app">
     <aside class="rail">
       <div class="rail-logo" title="Triggera"><svg class="tg-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="12" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="18" r="8" fill="#fff"/></svg></div>
@@ -1215,7 +1232,7 @@
       <button class="rail-item" type="button" data-page="tts" title="Озвучка"><span class="rail-icon c-cyan"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></span><span class="rail-label">Озвучка</span></button>
       <button class="rail-item" type="button" data-page="overlays" title="Оверлеи"><span class="rail-icon c-blue"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="rail-label">Оверлеи</span></button>
       <button class="rail-item" type="button" data-page="setup" title="Настройка"><span class="rail-icon c-green"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="rail-label">Настройка</span></button>
-      <div class="rail-version" title="Версия программы">v1.0.17</div>
+      <div class="rail-version" title="Версия программы">v1.0.18</div>
     </aside>
     <aside class="subnav">
       <div class="subnav-head" id="subnavHead">Старт</div>
@@ -1720,7 +1737,8 @@
           <aside class="cv-side" id="cvSide">
             <div class="cv-aspect tp-tabs" role="group" aria-label="Формат экрана" id="cvAspect"><button type="button" data-a="9:16">Вертикальный 9:16</button><button type="button" data-a="16:9">Горизонтальный 16:9</button></div>
             <h3>Стиль</h3>
-            <div class="cv-themes" id="cvThemes"><button type="button" class="cv-theme" data-theme-id="" aria-pressed="false"><span class="cv-sw" data-theme=""><i></i><b></b></span><strong>Стекло</strong><small>как сейчас</small></button><button type="button" class="cv-theme" data-theme-id="minimal" aria-pressed="false"><span class="cv-sw" data-theme="minimal"><i></i><b></b></span><strong>Минимализм</strong><small>без подложек</small></button><button type="button" class="cv-theme" data-theme-id="neon" aria-pressed="false"><span class="cv-sw" data-theme="neon"><i></i><b></b></span><strong>Неон</strong><small>свечение</small></button><button type="button" class="cv-theme" data-theme-id="game" aria-pressed="false"><span class="cv-sw" data-theme="game"><i></i><b></b></span><strong>Игровой</strong><small>крупные рамки</small></button></div>
+            <div class="cv-themes" id="cvThemes"><button type="button" class="cv-theme" data-theme-id="" aria-pressed="false"><span class="cv-sw" data-theme-sw="" data-theme=""><i></i><b></b></span><strong>Стекло</strong><small>как сейчас</small></button><button type="button" class="cv-theme" data-theme-id="minimal" aria-pressed="false"><span class="cv-sw" data-theme-sw="minimal" data-theme="minimal"><i></i><b></b></span><strong>Минимализм</strong><small>без подложек</small></button><button type="button" class="cv-theme" data-theme-id="neon" aria-pressed="false"><span class="cv-sw" data-theme-sw="neon" data-theme="neon"><i></i><b></b></span><strong>Неон</strong><small>свечение</small></button><button type="button" class="cv-theme" data-theme-id="game" aria-pressed="false"><span class="cv-sw" data-theme-sw="game" data-theme="game"><i></i><b></b></span><strong>Игровой</strong><small>крупные рамки</small></button><button type="button" class="cv-theme" data-theme-id="custom" aria-pressed="false"><span class="cv-sw" data-theme-sw="custom" data-theme="custom"><i></i><b></b></span><strong>Свой</strong><small>цвета, шрифт, рамка</small></button></div>
+            <div class="look-ed" id="cvStyle" data-look="" hidden></div>
             <button type="button" class="btn-secondary cv-arrange" id="cvArrange">Расставить автоматически</button>
             <h3>Элементы</h3>
             <div id="cvItems"></div>
@@ -2145,6 +2163,21 @@ void main() {
   return {el: canvas, stop() { stopped = true; cancelAnimationFrame(raf); }, update(o) { params = chromaKeyParams(o); apply(); }};
 }
 
+
+var LOOK_FONTS = {"": "'Segoe UI', Inter, system-ui, sans-serif", "bahnschrift": "Bahnschrift, 'Segoe UI', sans-serif", "arialblack": "'Arial Black', 'Segoe UI', sans-serif", "impact": "Impact, 'Arial Black', sans-serif", "comic": "'Comic Sans MS', 'Segoe Print', cursive", "print": "'Segoe Print', 'Comic Sans MS', cursive", "georgia": "Georgia, 'Times New Roman', serif", "mono": "Consolas, 'Courier New', monospace"}, LOOK_START = {"font": "", "text": "#ffffff", "accent": "#8b5cf6", "accent2": "#ec4899", "background": "#0d0e15", "opacity": 86, "border": "#ffffff", "border_width": 0, "radius": 48, "glow": "shadow", "text_shadow": true};
+function overlayLook(widgets, key) {
+  var own = ((widgets || {})[key] || {}).look;
+  return own && own.theme != null && own.theme !== 'same' ? own : {theme: (widgets || {}).theme || '', style: (widgets || {}).style};
+}
+function setLook(el, look) {
+  var theme = (look || {}).theme || '', s = Object.assign({}, LOOK_START, (look || {}).style || {});
+  var rgba = function (hex, a) { var n = parseInt(String(hex).slice(1), 16) || 0; return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
+  if (theme) el.dataset.theme = theme; else delete el.dataset.theme;
+  var v = {font: LOOK_FONTS[s.font] || LOOK_FONTS[''], text: s.text, dim: rgba(s.text, 0.16), a: s.accent, b: s.accent2, bg: rgba(s.background, s.opacity / 100), solid: s.background,
+    line: s.border, bw: s.border_width, r: s.radius, sh: s.glow === 'shadow' ? 'rgba(0,0,0,0.5)' : 'transparent', gl: s.glow === 'glow' ? s.accent : 'transparent',
+    ts: s.text_shadow ? 'rgba(0,0,0,0.85)' : 'transparent'};
+  Object.keys(v).forEach(function (k) { if (theme === 'custom') el.style.setProperty('--o-' + k, String(v[k])); else el.style.removeProperty('--o-' + k); });
+}
 // Overlay widgets: the likes gauge (progress of the random gift by likes)
 // and top likers, shared by the alerts overlay and the panel's placement
 // preview so both look exactly the same.
@@ -4323,6 +4356,7 @@ function setupEffectsIn(box, cfg, prefix) {
   const volume = cfg[prefix + 'sound_volume'];
   setupTriggerSound(box, {file: cfg[prefix + 'sound_file'] || '', volume: volume != null ? volume : 100, target: cfg[prefix + 'sound_target'] || 'pc'}, tpChanged);
   setupTriggerOverlay(box, cfg[prefix + 'overlay'] || {}, tpChanged);
+  setupTriggerSpeech(box, cfg[prefix + 'speech'] || {});
   setupTriggerTicker(box, cfg[prefix + 'ticker'] || {});
   setupTriggerFx(box, cfg[prefix + 'effect'] || {});
 }
@@ -4346,6 +4380,7 @@ function readEffectsOf(box, prefix) {
   out[prefix + 'sound_volume'] = isNaN(volume) ? 100 : volume;
   out[prefix + 'sound_target'] = box.querySelector('.trigger-sound-target').value === 'overlay' ? 'overlay' : 'pc';
   out[prefix + 'overlay'] = overlaySettingsOf(box);
+  out[prefix + 'speech'] = spOf(box);
   out[prefix + 'ticker'] = tkOf(box);
   out[prefix + 'effect'] = fxOf(box);
   return out;
@@ -5993,7 +6028,7 @@ function applyPlanLocks() {
         note = T('не работает: в бесплатной версии до {0} триггеров', limits.gift_triggers); off = true;
       } else {
         kept++;
-        if (actWorks(edOf(row), 'sound') || actWorks(edOf(row), 'alert')) {
+        if (['sound', 'alert', 'speech'].some(a => actWorks(edOf(row), a))) {
           media++;
           if (media > limits.media_triggers) note = T('медиа и звук не работают: бесплатно — у {0} триггеров', limits.media_triggers);
         }
@@ -6456,7 +6491,7 @@ const TP_FIXED = {
   share: {pre: 'share', on: 'shareEnabled', duration: 'shareDuration'},
   idle: {pre: 'timer', on: 'timerEnabled', back: 'timerKeysBack'},
 };
-const TP_ACTIONS = ['alert', 'sound', 'ticker', 'effect', 'keys', 'obs'];
+const TP_ACTIONS = ['alert', 'sound', 'speech', 'ticker', 'effect', 'keys', 'obs'];
 
 // Where a trigger's fields are: a card of its own list, or a fixed card with ids.
 function edOf(node) {
@@ -6480,6 +6515,7 @@ function actAllowed(key) {
   if (key === 'obs') return streamPlatform !== 'studio';
   if (key === 'keys') return streamPlatform !== 'studio' || studioHotkeys;
   if (key === 'ticker') return !disabledBlocks.has('ticker');
+  if (key === 'speech') return !disabledBlocks.has('tts');
   return true;
 }
 
@@ -6487,6 +6523,7 @@ function actAllowed(key) {
 function actHas(ed, key) {
   if (key === 'alert') return overlayVisualOf(ed.effects);
   if (key === 'sound') return !!ed.effects.dataset.soundFile;
+  if (key === 'speech') return spOf(ed.effects).on;
   if (key === 'ticker') return !!tkOf(ed.effects).text;
   if (key === 'effect') return fxWorks(fxOf(ed.effects));
   if (key === 'keys') return !!(ed.keys.value.trim() || (ed.back && ed.back.value.trim()));
@@ -6558,6 +6595,7 @@ function tpChips(ed) {
   if (note) out.push('<span class="tp-chip pro" title="' + escHtml(note) + '"><span>' + (note.length > 14 ? T('Лимит FREE') : escHtml(note)) + '</span></span>');
   if (actWorks(ed, 'alert')) out.push('<span class="tp-chip" title="' + T('Показывает алерт на оверлее') + '">' + icon('alert') + '<span>' + T('Алерт') + '</span></span>');
   if (actWorks(ed, 'sound')) out.push('<span class="tp-chip">' + icon('sound') + userText(soundDisplayName(ed.effects.dataset.soundFile)) + '</span>');
+  if (actWorks(ed, 'speech')) out.push('<span class="tp-chip" title="' + escHtml(spOf(ed.effects).text || spDefault(ed)) + '">' + icon('speech') + '<span>' + T('Озвучка') + '</span></span>');
   if (actWorks(ed, 'ticker') && tkLocked()) out.push('<span class="tp-chip pro" title="' + escHtml(T('Бегущая строка работает только в PRO.')) + '">' + icon('ticker') + '<span>PRO</span></span>');
   else if (actWorks(ed, 'ticker')) out.push('<span class="tp-chip">' + icon('ticker') + '<span>' + T('Бегущая строка') + '</span></span>');
   if (actWorks(ed, 'effect') && fxLocked()) out.push('<span class="tp-chip pro" title="' + escHtml(T('Эффекты на время работают только в PRO.')) + '">' + icon('effect') + '<span>PRO</span></span>');
@@ -6710,7 +6748,7 @@ function tpSyncAlert(ed) {
     tokens.dataset.for = want.join();
     tokens.innerHTML = want.map(t => '<button type="button" data-token="' + t + '" title="' + escHtml(T('Вставить в текст: {0}', '{' + t + '}')) + '"><span>+ ' + T(ALERT_TOKEN_NAMES[t]) + '</span></button>').join('');
   }
-  const note = ed.effects.querySelector('.tk-note'), locked = tkLocked();
+  const note = ed.effects.querySelector('.trigger-ticker .tk-note'), locked = tkLocked();
   if (note.dataset.locked !== String(locked)) {
     note.dataset.locked = String(locked);
     note.textContent = locked ? T('Бегущая строка работает только в PRO. Настройки сохранятся и заработают после покупки.') : T('Едет в основном оверлее. Скорость и цвета настраиваются в «Виджеты» → «Бегущая строка».');
@@ -6721,6 +6759,11 @@ function tpSyncAlert(ed) {
     line.dataset.for = all.join();
     line.innerHTML = all.map(t => '<button type="button" data-token="' + t + '" title="' + escHtml(T('Вставить в текст: {0}', '{' + t + '}')) + '"><span>+ ' + T(ALERT_TOKEN_NAMES[t]) + '</span></button>').join('');
   }
+  const say = ed.effects.querySelector('.sp-tokens'), quiet = ttsSilenced ? T('Озвучка сейчас выключена, поэтому триггеры тоже молчат. Включите её на странице «Эфир».') : T('Оставьте пустым, чтобы прочитать ник и текст алерта. Голос и громкость настраиваются в разделе «Озвучка». Работает, даже если чтение чата выключено.');
+  if (say.dataset.for !== all.join()) { say.dataset.for = all.join(); say.innerHTML = line.innerHTML; }
+  ed.effects.querySelector('.sp-text').placeholder = spDefault(ed);
+  const said = ed.effects.querySelector('.sp-note');
+  if (said.textContent !== quiet) { said.textContent = quiet; said.classList.toggle('bad', ttsSilenced); }
   dur.closest('.fld').style.display = ed.effects.dataset.hold ? 'none' : '';
   if (document.activeElement !== dur) dur.value = st.duration > 0 ? st.duration : '';
   dur.placeholder = isVideoFile(st.media) ? T('до конца видео') : '5';
@@ -6749,10 +6792,19 @@ function tkDefault(ed) {
   return tpTitle(ed);
 }
 
+// «Озвучить ник и текст»: with no text of its own it says this (comment_tts.speech_template).
+function spDefault(ed) {
+  const b = (overlaySettingsOf(ed.effects).blocks || {}).text || {}, text = b.enabled ? String(b.text || '').trim() : '';
+  return !text ? '{nick}. {gift}' : text.includes('{nick}') ? text : '{nick}. ' + text;
+}
+
 function tpToggleAct(node, key) {
   const ed = edOf(node), off = offOf(node);
   node._open = node._open || new Set();
-  if (actShown(ed, key)) {
+  if (key === 'speech') {  // a plain tick: its text is kept while it is off
+    const box = ed.effects.querySelector('.sp-on');
+    box.checked = !box.checked;
+  } else if (actShown(ed, key)) {
     node._open.delete(key);
     if (actHas(ed, key)) off.add(key);
     else if (key === 'obs') ed.type.value = 'none';
@@ -6883,7 +6935,11 @@ function effectsMarkup() {
       <label class="trigger-sound-vol"><span>Громкость</span> <input type="range" class="trigger-sound-volume" min="0" max="100" step="5"><span class="trigger-sound-vol-value"></span></label>
       <select class="trigger-sound-target" aria-label="Где играть звук" title="На этом ПК — в эфир звук попадёт через «Аудио с рабочего стола». В оверлее — сразу в звук LIVE Studio или OBS. Если оверлей не подключён, звук играет на ПК.">
         <option value="pc">Играть на этом компьютере</option><option value="overlay">Играть в оверлее, сразу в эфир</option>
-      </select><span class="trigger-sound-msg"></span></div>`) + actHtml('ticker', 'Бегущая строка', `<div class="trigger-ticker">
+      </select><span class="trigger-sound-msg"></span></div>`) + actHtml('speech', 'Озвучить ник и текст', `<div class="trigger-speech">
+      <input type="checkbox" class="sp-on" hidden>
+      ${fldHtml('Что сказать', '<input type="text" class="sp-text" maxlength="300">')}<div class="al-tokens sp-tokens"></div>
+      <p class="tk-note sp-note"></p>
+    </div>`) + actHtml('ticker', 'Бегущая строка', `<div class="trigger-ticker">
       ${fldHtml('Текст', '<input type="text" class="tk-text" maxlength="200">')}<div class="al-tokens tk-tokens"></div>
       ${fldHtml('Сколько секунд идёт', '<input type="number" class="tk-sec" min="3" max="600">')}
       <p class="tk-note"></p>
@@ -6912,6 +6968,16 @@ function fxOf(box) {
   if (!box.querySelector('.trigger-fx')) return {kind: '', key: '', raw: false, seconds: 60, label: ''};  // not drawn yet
   const q = s => box.querySelector('.trigger-fx ' + s), sec = parseInt(q('.fx-sec').value, 10);
   return {kind: q('.fx-kind').value, key: fxKeyOf(q('.fx-key').value), raw: q('.fx-raw').checked, seconds: isNaN(sec) ? 60 : Math.max(3, Math.min(600, sec)), label: q('.fx-label').value.trim()};
+}
+
+let ttsSilenced = false;  // «Выключить озвучку» was pressed (/api/status)
+function spOf(box) {
+  const on = box.querySelector('.sp-on');
+  return {on: !!on && on.checked, text: on ? box.querySelector('.sp-text').value.trim() : ''};
+}
+function setupTriggerSpeech(box, s) {
+  box.querySelector('.sp-on').checked = !!s.on;
+  box.querySelector('.sp-text').value = s.text || '';
 }
 
 const tkLocked = () => planFree() && license.pro_blocks.includes('ticker');
@@ -7282,6 +7348,7 @@ function blurShow(b) {
 }
 
 function updateLayersUi(data) {
+  if (ttsSilenced !== !!data.tts_silenced) { ttsSilenced = !ttsSilenced; if (TP.sel) tpSyncAlert(edOf(TP.sel)); }
   const t = data.ticker || {}, badge = byIdOf('tkStatus'), text = t.text ? T('идёт') + (t.waiting ? ' · ' + T('в очереди: {0}', t.waiting) : '') : T('не идёт');
   if (badge.textContent !== text) badge.textContent = text;
   badge.className = 'badge ' + (t.text ? 'on' : 'off');
@@ -7494,6 +7561,7 @@ function readTriggerAction(row) {
     sound_volume: isNaN(volume) ? 100 : volume,
     sound_target: row.querySelector('.trigger-sound-target').value === 'overlay' ? 'overlay' : 'pc',
     overlay: overlaySettingsOf(row),
+    speech: spOf(row),
     ticker: tkOf(row),
     effect: fxOf(row),
     ...madeByOf(row),
@@ -7576,6 +7644,7 @@ async function tpTestRun(node) {
   if (row) { row.classList.remove('run'); void row.offsetWidth; row.classList.add('run'); setTimeout(() => row.classList.remove('run'), 3000); }
   if (TP.sel === node) { document.getElementById('tpBody').scrollTo({top: 0, behavior: 'smooth'}); tpRenderStage(true); }
   if (!data.actions.length) toast(actWorks(ed, 'effect') && fxLocked() ? 'Эффекты на время работают только в PRO.' : actWorks(ed, 'ticker') && tkLocked() ? 'Бегущая строка работает только в PRO.' : 'У этого триггера пока не выбрано ни одного действия');
+  else if (data.actions.includes('speech') && data.silenced) toast('Озвучка сейчас выключена, поэтому триггеры тоже молчат. Включите её на странице «Эфир».');
   else if (data.actions.includes('ticker') && !data.ticker) toast('Бегущая строка не открыта в OBS или LIVE Studio, поэтому зрители её не увидят');
   else if (data.actions.includes('alert') && !data.overlay) toast('Сработал. Оверлей не открыт в OBS или LIVE Studio, поэтому алерт виден только здесь');
   else toast(T('Тест: {0}', name));
@@ -7739,9 +7808,9 @@ function setupTriggersPage() {
     }
     const token = e.target.closest('[data-token]');
     if (token) {
-      const input = token.closest('.act-b').querySelector('.al-text, .tk-text'), v = '{' + token.dataset.token + '}';
+      const input = token.closest('.act-b').querySelector('.al-text, .tk-text, .sp-text'), v = '{' + token.dataset.token + '}';
       const a = input.selectionStart != null ? input.selectionStart : input.value.length, b = input.selectionEnd != null ? input.selectionEnd : a;
-      input.value = (input.value.slice(0, a) + v + input.value.slice(b)).slice(0, 200);
+      input.value = (input.value.slice(0, a) + v + input.value.slice(b)).slice(0, input.maxLength > 0 ? input.maxLength : 200);
       input.focus();
       input.setSelectionRange(a + v.length, a + v.length);
       input.dispatchEvent(new Event('input', {bubbles: true}));
@@ -8168,13 +8237,54 @@ function cvPlace(key) {
   }
 }
 
-function cvTheme(node) { if (overlayWidgets.theme) node.dataset.theme = overlayWidgets.theme; else delete node.dataset.theme; }
+const cvLook = (node, key) => setLook(node, overlayLook(overlayWidgets, key));
+
+// «Свой» look: one editor for all widgets, and one inside a widget that has
+// a look of its own. data-look = "" or the widget's key.
+const LOOK_PRESETS = {"": {"font": "", "text": "#ffffff", "accent": "#8b5cf6", "accent2": "#ec4899", "background": "#0d0e15", "opacity": 86, "border": "#ffffff", "border_width": 0, "radius": 48, "glow": "shadow", "text_shadow": true}, "minimal": {"font": "", "text": "#ffffff", "accent": "#ffffff", "accent2": "#ffffff", "background": "#000000", "opacity": 0, "border": "#ffffff", "border_width": 0, "radius": 100, "glow": "none", "text_shadow": true}, "neon": {"font": "bahnschrift", "text": "#ffffff", "accent": "#22e6ff", "accent2": "#ff2bd6", "background": "#080418", "opacity": 84, "border": "#22e6ff", "border_width": 3, "radius": 48, "glow": "glow", "text_shadow": true}, "game": {"font": "arialblack", "text": "#ffffff", "accent": "#5ee03a", "accent2": "#48c228", "background": "#2b1a4a", "opacity": 100, "border": "#ffd23f", "border_width": 6, "radius": 20, "glow": "shadow", "text_shadow": true}}, LOOK_FONT_NAMES = [["", "Обычный"], ["bahnschrift", "Технический"], ["arialblack", "Жирный"], ["impact", "Плакатный"], ["comic", "Комикс"], ["print", "От руки"], ["georgia", "Книжный"], ["mono", "Печатная машинка"]], LOOK_GLOWS = [["none", "Нет"], ["shadow", "Тень"], ["glow", "Свечение"]];
+const LOOK_THEMES = [['', 'Стекло'], ['minimal', 'Минимализм'], ['neon', 'Неон'], ['game', 'Игровой']];
+const LOOK_COLORS = [['text', 'Текст'], ['background', 'Фон'], ['accent', 'Полосы: начало'], ['accent2', 'Полосы: конец'], ['border', 'Рамка']];
+const LOOK_RANGES = [['opacity', 'Плотность фона', 100, '%'], ['border_width', 'Толщина рамки', 10, ''], ['radius', 'Скругление', 100, '%']];
+const lookOwner = key => key ? overlayWidgets[key].look : overlayWidgets;
+const lookLocked = () => planFree() && !!license.pro_style;
+
+function lookEditorHtml() {
+  return '<p class="cv-note look-pro"></p>' + fldHtml('Взять за основу', '<div class="look-from">' + LOOK_THEMES.map(t => '<button type="button" class="btn-secondary" data-from="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>') +
+    '<div class="look-c">' + LOOK_COLORS.map(c => '<label><input type="color" data-s="' + c[0] + '"><span>' + c[1] + '</span></label>').join('') + '</div>' +
+    fldHtml('Шрифт', '<select data-s="font">' + LOOK_FONT_NAMES.map(f => '<option value="' + f[0] + '">' + f[1] + '</option>').join('') + '</select>') +
+    LOOK_RANGES.map(r => '<label class="look-r"><span>' + r[1] + '</span><b data-v="' + r[0] + '" data-no-i18n></b><input type="range" data-s="' + r[0] + '" min="0" max="' + r[2] + '"></label>').join('') +
+    fldHtml('Тень и свечение', '<select data-s="glow">' + LOOK_GLOWS.map(g => '<option value="' + g[0] + '">' + g[1] + '</option>').join('') + '</select>') +
+    '<label class="beh"><span><b>Тень у текста</b></span><input type="checkbox" data-s="text_shadow"></label>';
+}
+
+function lookSync(box) {
+  const owner = lookOwner(box.dataset.look), show = (owner || {}).theme === 'custom';
+  box.hidden = !show;
+  if (!show) return;
+  if (!box.firstChild) box.innerHTML = lookEditorHtml();
+  const s = Object.assign({}, LOOK_PRESETS[''], owner.style);
+  box.querySelectorAll('[data-s]').forEach(el => { const v = s[el.dataset.s]; if (el.type === 'checkbox') el.checked = !!v; else if (el.value !== String(v)) el.value = v; });
+  LOOK_RANGES.forEach(r => { box.querySelector('[data-v=' + r[0] + ']').textContent = s[r[0]] + r[3]; });
+  const pro = box.querySelector('.look-pro');
+  pro.style.display = lookLocked() ? '' : 'none';
+  pro.textContent = lookLocked() ? T('Свой стиль работает в PRO. Настройки сохранятся, а пока зрители видят готовый стиль.') : '';
+}
+
+// Only the look of what is on the canvas, while a slider or a colour moves.
+function cvLooks() {
+  Object.keys(CV.els).forEach(key => { const el = CV.els[key]; try { cvLook(el._frame ? el._frame.contentDocument.documentElement : el, key); } catch (e) {} });
+  document.querySelectorAll('.cv-sw[data-theme-sw=custom]').forEach(sw => setLook(sw, {theme: 'custom', style: overlayWidgets.style}));
+}
+
+function lookStart(owner, was) {  // «Свой» for the first time: like the look it had
+  owner.theme = 'custom';
+  if (!owner.style) owner.style = Object.assign({}, was.theme === 'custom' && was.style ? was.style : LOOK_PRESETS[was.theme] || LOOK_PRESETS['']);
+}
 
 function cvRender() {
   if (activePage !== 'overlays') return;
   const stage = document.getElementById('cvStage');
   cvLayout();
-  cvTheme(stage);
   const want = cvItems().filter(i => cvDrawn(i.key));
   Object.keys(CV.els).forEach(key => {
     const st = overlayWidgets[key], sig = JSON.stringify([st.vertical, st.count, st.names]);
@@ -8195,7 +8305,7 @@ function cvRender() {
         const m = EMBED_WIDGETS[i.key], f = document.createElement('iframe');
         f.style.width = m.w + 'px'; f.style.height = m.h + 'px';
         f.tabIndex = -1; f.setAttribute('scrolling', 'no'); f.title = T(i.name);
-        f.addEventListener('load', () => { try { cvTheme(f.contentDocument.documentElement); } catch (e) {} });
+        f.addEventListener('load', () => { try { cvLook(f.contentDocument.documentElement, i.key); } catch (e) {} });
         el._frame = f;
         f.src = m.path;
         el.appendChild(f);
@@ -8210,7 +8320,7 @@ function cvRender() {
       h.className = 'cv-h';
       el.appendChild(h);
       stage.appendChild(el);
-    } else if (el._frame) { try { cvTheme(el._frame.contentDocument.documentElement); } catch (e) {} }
+    }
     el.classList.toggle('sel', CV.sel === i.key);
     cvPlace(i.key);
   });
@@ -8219,6 +8329,10 @@ function cvRender() {
   if (!want.length && !CV.alert) { if (!empty) { empty = document.createElement('div'); empty.className = 'dash-empty none'; empty.style.inset = '20px'; stage.appendChild(empty); } empty.textContent = T('Включите элементы справа, и они появятся здесь'); }
   else if (empty) empty.remove();
   document.querySelectorAll('.cv-theme').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeId === (overlayWidgets.theme || ''))));
+  const own = document.querySelector('.cv-theme[data-theme-id=custom]'), chip = own.querySelector('.tp-chip');
+  if (lookLocked() !== !!chip) { if (chip) chip.remove(); else own.insertAdjacentHTML('beforeend', '<span class="tp-chip pro"><span>PRO</span></span>'); }
+  lookSync(document.getElementById('cvStyle'));
+  cvLooks();
   cvRenderItems();
   cvDrawAlert();
 }
@@ -8238,16 +8352,21 @@ function cvNote(i) {
 
 function cvRenderItems() {
   const box = document.getElementById('cvItems');
-  if (box.contains(document.activeElement) && document.activeElement.matches('input[type=number]')) return;
+  if (box.contains(document.activeElement) && (document.activeElement.matches('input[type=number]') || document.activeElement.closest('.look-ed'))) {
+    box.querySelectorAll('.look-ed').forEach(lookSync);
+    return;
+  }
   box.innerHTML = cvItems().map(i => {
     const st = Object.assign({}, WIDGET_DEFAULTS[i.key], overlayWidgets[i.key]), on = !!st.enabled, note = cvNote(i);
     const num = (label, f, lo) => '<div class="fld"><span class="fld-l">' + label + '</span><input type="number" data-f="' + f + '" min="' + lo + '" max="100" step="0.5" value="' + st[f] + '"></div>';
+    const look = (key, w) => '<div class="fld" style="margin-top:12px"><span class="fld-l">Стиль</span><select data-look-of="' + key + '">' + [['same', 'Как у всех']].concat(LOOK_THEMES, [['custom', 'Свой']]).map(t => '<option value="' + t[0] + '"' + (((w.look || {}).theme == null ? 'same' : w.look.theme) === t[0] ? ' selected' : '') + '>' + t[1] + '</option>').join('') + '</select></div><div class="look-ed" data-look="' + key + '" hidden></div>';
     let extra = '';
     if (i.key === 'likes_gauge') extra = '<label class="beh"><span><b>Вертикально</b></span><input type="checkbox" data-f="vertical"' + (st.vertical ? ' checked' : '') + '></label>';
     if (i.key === 'top_likers') extra = '<label class="beh"><span><b>Показывать ники</b></span><input type="checkbox" data-f="names"' + (st.names ? ' checked' : '') + '></label><div class="fld"><span class="fld-l">Сколько мест</span><select data-f="count">' + Array.from({length: 10}, (_, n) => '<option' + (n + 1 === st.count ? ' selected' : '') + '>' + (n + 1) + '</option>').join('') + '</select></div>';
     return '<div class="cv-item' + (on ? ' on' : '') + (CV.sel === i.key ? ' sel' : '') + '" data-key="' + i.key + '"><div class="cv-item-h"><button type="button">' + i.name + '</button><button type="button" class="sw" role="switch" aria-checked="' + on + '" aria-label="' + i.name + '"></button></div>' +
-      '<div class="cv-item-b">' + (note ? '<p class="cv-note">' + escHtml(note) + '</p>' : '') + '<div class="cv-3">' + num('Слева, %', 'x', 0) + num('Сверху, %', 'y', 0) + num('Ширина, %', 'width', 2) + '</div>' + extra + (i.page ? '<button type="button" class="btn-secondary" style="margin-top:12px" data-go="' + i.page + '">' + T('Настроить содержимое') + '</button>' : '') + '</div></div>';
+      '<div class="cv-item-b">' + (note ? '<p class="cv-note">' + escHtml(note) + '</p>' : '') + '<div class="cv-3">' + num('Слева, %', 'x', 0) + num('Сверху, %', 'y', 0) + num('Ширина, %', 'width', 2) + '</div>' + extra + look(i.key, st) + (i.page ? '<button type="button" class="btn-secondary" style="margin-top:12px" data-go="' + i.page + '">' + T('Настроить содержимое') + '</button>' : '') + '</div></div>';
   }).join('');
+  box.querySelectorAll('.look-ed').forEach(el => { if ((overlayWidgets[el.dataset.look] || {}).look) lookSync(el); });
 }
 
 function cvSelect(key) { const redraw = cvDrawn('effects') !== !!CV.els.effects || key === 'effects' || CV.sel === 'effects'; CV.sel = key; if (redraw) { cvRender(); return; } Object.keys(CV.els).forEach(k => CV.els[k].classList.toggle('sel', k === key)); cvRenderItems(); }
@@ -8313,7 +8432,32 @@ function setupCanvas() {
   byId('cvCopy').addEventListener('click', async () => toast(await copyText(url()) ? 'Ссылка скопирована' : 'Не удалось скопировать'));
   byId('cvOpen').addEventListener('click', () => openPopup('/alerts.html', 'alerts', 405, 720));
   byId('cvAspect').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; try { localStorage.setItem('ovAspect', b.dataset.a); } catch (err) {} cvRender(); });
-  byId('cvThemes').addEventListener('click', e => { const b = e.target.closest('.cv-theme'); if (b && b.dataset.themeId !== (overlayWidgets.theme || '')) change(() => { overlayWidgets.theme = b.dataset.themeId; }, 'Стиль оверлея изменён'); });
+  byId('cvThemes').addEventListener('click', e => { const b = e.target.closest('.cv-theme'); if (b && b.dataset.themeId !== (overlayWidgets.theme || '')) change(() => { if (b.dataset.themeId === 'custom') lookStart(overlayWidgets, {theme: overlayWidgets.theme || ''}); else overlayWidgets.theme = b.dataset.themeId; }, 'Стиль оверлея изменён'); });
+  let lookBefore = null;  // settings before a colour or a slider started to move
+  const lookSet = e => {
+    const el = e.target.closest('[data-s]'), ed = el && el.closest('.look-ed');
+    if (!ed) return false;
+    if (lookBefore === null) lookBefore = JSON.stringify(overlayWidgets);
+    const owner = lookOwner(ed.dataset.look);
+    owner.style = Object.assign({}, LOOK_PRESETS[''], owner.style, {[el.dataset.s]: el.type === 'checkbox' ? el.checked : el.type === 'range' ? Number(el.value) : el.value});
+    lookSync(ed);
+    cvLooks();
+    return true;
+  };
+  byId('cvSide').addEventListener('input', lookSet);
+  byId('cvSide').addEventListener('change', e => {
+    if (lookSet(e)) { const before = lookBefore; lookBefore = null; saveOverlayWidgets(before, 'Стиль оверлея изменён'); return; }
+    const key = e.target.dataset.lookOf, theme = e.target.value;
+    if (key) change(() => {
+      const was = overlayLook(overlayWidgets, key), look = Object.assign({style: null}, overlayWidgets[key].look);
+      overlayWidgets[key] = Object.assign({}, overlayWidgets[key], {look});
+      if (theme === 'custom') lookStart(look, was); else look.theme = theme;
+    }, 'Стиль оверлея изменён');
+  });
+  byId('cvSide').addEventListener('click', e => {
+    const from = e.target.closest('[data-from]');
+    if (from) change(() => { lookOwner(from.closest('.look-ed').dataset.look).style = Object.assign({}, LOOK_PRESETS[from.dataset.from]); }, 'Стиль оверлея изменён');
+  });
   byId('cvArrange').addEventListener('click', () => change(() => {
     const plan = CV_LAYOUT[ovAspect() === '16:9' ? '16:9' : '9:16'];
     Object.keys(plan).forEach(k => { overlayWidgets[k] = Object.assign({}, WIDGET_DEFAULTS[k], overlayWidgets[k], {x: plan[k][0], y: plan[k][1], width: plan[k][2]}); if (k === 'likes_gauge') overlayWidgets[k].vertical = false; });

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=61ebb5e1"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=f3bc7d71"></script>
 <meta charset="utf-8">
 <title>Алерты</title>
 <style>
@@ -71,6 +71,15 @@
   [data-theme="game"] .w-top-name, [data-theme="game"] .w-top-likes { font-family: 'Arial Black', Impact, sans-serif; text-shadow: 0.8cqw 0.8cqw 0 #000; }
   [data-theme="game"] .w-top-name { font-size: 7cqw; color: #ffd23f; }
   [data-theme="game"] .w-top-likes { font-size: 9cqw; }
+  [data-theme="custom"] .w-gauge { box-sizing: border-box; background: var(--o-bg); border: calc(var(--o-bw) * 0.16cqw) solid var(--o-line); border-radius: calc(var(--o-r) * 0.0625cqw); box-shadow: 0 1cqw 4cqw var(--o-sh), 0 0 4cqw var(--o-gl); }
+  [data-theme="custom"] .w-gauge.vertical { border-width: calc(var(--o-bw) * 1.2cqw); border-radius: calc(var(--o-r) * 0.5cqw); }
+  [data-theme="custom"] .w-gauge-fill { background: linear-gradient(90deg, var(--o-a), var(--o-b)); }
+  [data-theme="custom"] .w-gauge.vertical .w-gauge-fill { background: linear-gradient(0deg, var(--o-a), var(--o-b)); }
+  [data-theme="custom"] :is(.w-gauge-label, .w-top-name, .w-top-likes, .w-fx-row, .w-fx-row span, .w-fx-row b) { color: var(--o-text); font-family: var(--o-font); text-shadow: 0 0.05em 0.3em var(--o-ts); }
+  [data-theme="custom"] .w-top-avatar { border-color: var(--o-a); border-radius: calc(var(--o-r) * 0.5%); box-shadow: 0 0 5cqw var(--o-gl); }
+  [data-theme="custom"] .w-top-likes b { color: var(--o-a); }
+  [data-theme="custom"] .w-fx-row { background: var(--o-bg); border: calc(var(--o-bw) * 0.12cqw) solid var(--o-line); border-radius: calc(var(--o-r) * 0.06cqw); box-shadow: 0 1cqw 4cqw var(--o-sh), 0 0 4cqw var(--o-gl); }
+  [data-theme="custom"] .w-fx-row i { background: linear-gradient(90deg, var(--o-a), var(--o-b)); opacity: 0.75; }
 
 </style>
 </head>
@@ -161,6 +170,21 @@ void main() {
   return {el: canvas, stop() { stopped = true; cancelAnimationFrame(raf); }, update(o) { params = chromaKeyParams(o); apply(); }};
 }
 
+
+var LOOK_FONTS = {"": "'Segoe UI', Inter, system-ui, sans-serif", "bahnschrift": "Bahnschrift, 'Segoe UI', sans-serif", "arialblack": "'Arial Black', 'Segoe UI', sans-serif", "impact": "Impact, 'Arial Black', sans-serif", "comic": "'Comic Sans MS', 'Segoe Print', cursive", "print": "'Segoe Print', 'Comic Sans MS', cursive", "georgia": "Georgia, 'Times New Roman', serif", "mono": "Consolas, 'Courier New', monospace"}, LOOK_START = {"font": "", "text": "#ffffff", "accent": "#8b5cf6", "accent2": "#ec4899", "background": "#0d0e15", "opacity": 86, "border": "#ffffff", "border_width": 0, "radius": 48, "glow": "shadow", "text_shadow": true};
+function overlayLook(widgets, key) {
+  var own = ((widgets || {})[key] || {}).look;
+  return own && own.theme != null && own.theme !== 'same' ? own : {theme: (widgets || {}).theme || '', style: (widgets || {}).style};
+}
+function setLook(el, look) {
+  var theme = (look || {}).theme || '', s = Object.assign({}, LOOK_START, (look || {}).style || {});
+  var rgba = function (hex, a) { var n = parseInt(String(hex).slice(1), 16) || 0; return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
+  if (theme) el.dataset.theme = theme; else delete el.dataset.theme;
+  var v = {font: LOOK_FONTS[s.font] || LOOK_FONTS[''], text: s.text, dim: rgba(s.text, 0.16), a: s.accent, b: s.accent2, bg: rgba(s.background, s.opacity / 100), solid: s.background,
+    line: s.border, bw: s.border_width, r: s.radius, sh: s.glow === 'shadow' ? 'rgba(0,0,0,0.5)' : 'transparent', gl: s.glow === 'glow' ? s.accent : 'transparent',
+    ts: s.text_shadow ? 'rgba(0,0,0,0.85)' : 'transparent'};
+  Object.keys(v).forEach(function (k) { if (theme === 'custom') el.style.setProperty('--o-' + k, String(v[k])); else el.style.removeProperty('--o-' + k); });
+}
 // Overlay widgets: the likes gauge (progress of the random gift by likes)
 // and top likers, shared by the alerts overlay and the panel's placement
 // preview so both look exactly the same.
@@ -407,7 +431,7 @@ function fitAlertText(el, size, maxWidth) {
 // Alerts overlay: add this page to TikTok LIVE Studio as a "Link" source
 // (or to OBS as a Browser source), stretched over the whole screen. Media
 // is placed by % of this page, exactly as in the panel's placement popup.
-const APP_VERSION = '1.0.17';
+const APP_VERSION = '1.0.18';
 const clientId = 'ov' + Math.random().toString(36).slice(2, 10);
 const post = (path, body) => fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).catch(() => {});
 // The size goes along: the panel warns when this source is neither 9:16 nor 16:9.
@@ -667,7 +691,7 @@ function createEmbed(key) {
   frame.style.width = meta.w + 'px';
   frame.style.height = meta.h + 'px';
   frame.src = meta.path;
-  frame.addEventListener('load', () => themeFrame(frame));
+  frame.addEventListener('load', () => themeFrame(frame, key));
   wrap.appendChild(frame);
   document.body.appendChild(wrap);
   return {key, wrap, frame, meta, st: null};
@@ -750,16 +774,14 @@ window.addEventListener('resize', () => {
   Object.keys(embeds).forEach(key => { if (!(embedPreview && embedPreview.e === embeds[key])) placeEmbed(embeds[key], embeds[key].st); });
 });
 
-// The look chosen on the panel's canvas, also for the pages inside.
-let theme = document.documentElement.dataset.theme || '';
-function setTheme(el) { if (theme) el.dataset.theme = theme; else delete el.dataset.theme; }
-function themeFrame(frame) { try { setTheme(frame.contentDocument.documentElement); } catch (err) {} }
+// The looks chosen on the panel's canvas, also for the pages inside.
+let looks = {};
+function themeFrame(frame, key) { try { setLook(frame.contentDocument.documentElement, overlayLook(looks, key)); } catch (err) {} }
 
 function applyWidgets(cfg) {
-  theme = (cfg || {}).theme || '';
-  setTheme(document.documentElement);
+  looks = cfg || {};
   applyEmbeds(cfg);
-  Object.keys(embeds).forEach(key => themeFrame(embeds[key].frame));
+  Object.keys(embeds).forEach(key => themeFrame(embeds[key].frame, key));
   Object.keys(widgets).forEach(key => { widgets[key].wrap.remove(); delete widgets[key]; });
   ['likes_gauge', 'top_likers', 'effects'].forEach(key => {
     const st = Object.assign({}, WIDGET_DEFAULTS[key], (cfg || {})[key]);
@@ -771,6 +793,7 @@ function applyWidgets(cfg) {
     wrap.style.width = st.width + '%';
     wrap.style.display = 'none';
     const w = createWidget(key, st);
+    setLook(wrap, overlayLook(looks, key));
     wrap.appendChild(w.el);
     document.body.appendChild(wrap);
     widgets[key] = {wrap, w};
@@ -836,6 +859,7 @@ function showPreview(msg) {
       const wrap = document.createElement('div');
       wrap.className = 'widget w-wrap';
       const w = createWidget(msg.widget, msg.settings);
+      setLook(wrap, overlayLook(looks, msg.widget));
       w.update(WIDGET_SAMPLE[msg.widget]);
       wrap.appendChild(w.el);
       if (widgets[msg.widget]) { widgets[msg.widget].wrap.style.visibility = 'hidden'; preview.hidden = msg.widget; }

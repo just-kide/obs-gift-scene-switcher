@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=61ebb5e1"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=f3bc7d71"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бегущая строка</title>
@@ -28,6 +28,10 @@
   [data-theme="game"] body:not(.own-fg) #line { color: #ffd23f; }
   [data-theme="game"] body:not(.own-bg) #bar { background: #2b1a4a; }
   [data-theme="game"] #bar { box-shadow: inset 0 calc(var(--h) * 0.07) 0 #ffd23f, inset 0 calc(var(--h) * -0.07) 0 #ffd23f; }
+  [data-theme="custom"] #line { font-family: var(--o-font); text-shadow: 0 0.06em 0.22em var(--o-ts), 0 0 0.6em var(--o-gl); }
+  [data-theme="custom"] body:not(.own-fg) #line { color: var(--o-text); }
+  [data-theme="custom"] body:not(.own-bg) #bar { background: var(--o-bg); }
+  [data-theme="custom"] #bar { box-shadow: inset 0 calc(var(--h) * var(--o-bw) * 0.012) 0 var(--o-line), inset 0 calc(var(--h) * var(--o-bw) * -0.012) 0 var(--o-line); }
 </style>
 </head>
 <body class="idle">
@@ -47,8 +51,27 @@ function overlayEvents(url) {
       return events;
     }
   } catch (err) {}
-  return new EventSource(url);
+  const own = new EventSource(url);
+  // «Стиль» changed on the canvas: a source of its own follows at once.
+  own.addEventListener('look', e => setLook(document.documentElement, JSON.parse(e.data)));
+  return own;
 }
+var LOOK_FONTS = {"": "'Segoe UI', Inter, system-ui, sans-serif", "bahnschrift": "Bahnschrift, 'Segoe UI', sans-serif", "arialblack": "'Arial Black', 'Segoe UI', sans-serif", "impact": "Impact, 'Arial Black', sans-serif", "comic": "'Comic Sans MS', 'Segoe Print', cursive", "print": "'Segoe Print', 'Comic Sans MS', cursive", "georgia": "Georgia, 'Times New Roman', serif", "mono": "Consolas, 'Courier New', monospace"}, LOOK_START = {"font": "", "text": "#ffffff", "accent": "#8b5cf6", "accent2": "#ec4899", "background": "#0d0e15", "opacity": 86, "border": "#ffffff", "border_width": 0, "radius": 48, "glow": "shadow", "text_shadow": true};
+function overlayLook(widgets, key) {
+  var own = ((widgets || {})[key] || {}).look;
+  return own && own.theme != null && own.theme !== 'same' ? own : {theme: (widgets || {}).theme || '', style: (widgets || {}).style};
+}
+function setLook(el, look) {
+  var theme = (look || {}).theme || '', s = Object.assign({}, LOOK_START, (look || {}).style || {});
+  var rgba = function (hex, a) { var n = parseInt(String(hex).slice(1), 16) || 0; return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
+  if (theme) el.dataset.theme = theme; else delete el.dataset.theme;
+  var v = {font: LOOK_FONTS[s.font] || LOOK_FONTS[''], text: s.text, dim: rgba(s.text, 0.16), a: s.accent, b: s.accent2, bg: rgba(s.background, s.opacity / 100), solid: s.background,
+    line: s.border, bw: s.border_width, r: s.radius, sh: s.glow === 'shadow' ? 'rgba(0,0,0,0.5)' : 'transparent', gl: s.glow === 'glow' ? s.accent : 'transparent',
+    ts: s.text_shadow ? 'rgba(0,0,0,0.85)' : 'transparent'};
+  Object.keys(v).forEach(function (k) { if (theme === 'custom') el.style.setProperty('--o-' + k, String(v[k])); else el.style.removeProperty('--o-' + k); });
+}
+
+if (document.documentElement.dataset.look) setLook(document.documentElement, JSON.parse(document.documentElement.dataset.look));
 const PREVIEW = new URLSearchParams(location.search).has('preview');
 document.body.classList.toggle('preview', PREVIEW);
 function listen(widget, onMessage) {
@@ -57,7 +80,7 @@ function listen(widget, onMessage) {
     let msg;
     try { msg = JSON.parse(e.data); } catch (err) { return; }
     // After an app update the page reloads itself once to get the new code.
-    if (msg.version && msg.version !== '1.0.17') {
+    if (msg.version && msg.version !== '1.0.18') {
       let tried = false;
       try { tried = sessionStorage.getItem(widget + 'Reload') === msg.version; sessionStorage.setItem(widget + 'Reload', msg.version); } catch (err) {}
       if (!tried) { location.reload(); return; }

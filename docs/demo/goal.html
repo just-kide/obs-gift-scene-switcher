@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=61ebb5e1"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=f3bc7d71"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Цель эфира</title>
@@ -40,6 +40,12 @@
   [data-theme="game"] .title, [data-theme="game"] .nums { font-size: calc(var(--u) * 3.3); text-shadow: 0.07em 0.07em 0 #000; }
   [data-theme="game"] .track, [data-theme="game"] .fill { border-radius: calc(var(--u) * 0.4); }
   [data-theme="game"] .fill { background: repeating-linear-gradient(90deg, #5ee03a 0 calc(var(--u) * 3), #48c228 calc(var(--u) * 3) calc(var(--u) * 6)); }
+  [data-theme="custom"] .goal { font-family: var(--o-font); color: var(--o-text); background: var(--o-bg); border: calc(var(--u) * var(--o-bw) * 0.1) solid var(--o-line); border-radius: calc(var(--u) * var(--o-r) * 0.05);
+    box-shadow: 0 var(--u) calc(var(--u) * 4) var(--o-sh), 0 0 calc(var(--u) * 3) var(--o-gl); text-shadow: 0 0.05em 0.25em var(--o-ts); }
+  [data-theme="custom"] .pct { text-shadow: 0 0.05em 0.25em var(--o-ts); }
+  [data-theme="custom"] .track { background: var(--o-dim); }
+  [data-theme="custom"] .fill { background: linear-gradient(90deg, var(--o-a), var(--o-b)); }
+  [data-theme="custom"] .track, [data-theme="custom"] .fill { border-radius: calc(var(--u) * var(--o-r) * 0.023); }
 </style>
 </head>
 <body>
@@ -59,9 +65,28 @@ function overlayEvents(url) {
       return events;
     }
   } catch (err) {}
-  return new EventSource(url);
+  const own = new EventSource(url);
+  // «Стиль» changed on the canvas: a source of its own follows at once.
+  own.addEventListener('look', e => setLook(document.documentElement, JSON.parse(e.data)));
+  return own;
 }
-const APP_VERSION = '1.0.17';
+var LOOK_FONTS = {"": "'Segoe UI', Inter, system-ui, sans-serif", "bahnschrift": "Bahnschrift, 'Segoe UI', sans-serif", "arialblack": "'Arial Black', 'Segoe UI', sans-serif", "impact": "Impact, 'Arial Black', sans-serif", "comic": "'Comic Sans MS', 'Segoe Print', cursive", "print": "'Segoe Print', 'Comic Sans MS', cursive", "georgia": "Georgia, 'Times New Roman', serif", "mono": "Consolas, 'Courier New', monospace"}, LOOK_START = {"font": "", "text": "#ffffff", "accent": "#8b5cf6", "accent2": "#ec4899", "background": "#0d0e15", "opacity": 86, "border": "#ffffff", "border_width": 0, "radius": 48, "glow": "shadow", "text_shadow": true};
+function overlayLook(widgets, key) {
+  var own = ((widgets || {})[key] || {}).look;
+  return own && own.theme != null && own.theme !== 'same' ? own : {theme: (widgets || {}).theme || '', style: (widgets || {}).style};
+}
+function setLook(el, look) {
+  var theme = (look || {}).theme || '', s = Object.assign({}, LOOK_START, (look || {}).style || {});
+  var rgba = function (hex, a) { var n = parseInt(String(hex).slice(1), 16) || 0; return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
+  if (theme) el.dataset.theme = theme; else delete el.dataset.theme;
+  var v = {font: LOOK_FONTS[s.font] || LOOK_FONTS[''], text: s.text, dim: rgba(s.text, 0.16), a: s.accent, b: s.accent2, bg: rgba(s.background, s.opacity / 100), solid: s.background,
+    line: s.border, bw: s.border_width, r: s.radius, sh: s.glow === 'shadow' ? 'rgba(0,0,0,0.5)' : 'transparent', gl: s.glow === 'glow' ? s.accent : 'transparent',
+    ts: s.text_shadow ? 'rgba(0,0,0,0.85)' : 'transparent'};
+  Object.keys(v).forEach(function (k) { if (theme === 'custom') el.style.setProperty('--o-' + k, String(v[k])); else el.style.removeProperty('--o-' + k); });
+}
+
+if (document.documentElement.dataset.look) setLook(document.documentElement, JSON.parse(document.documentElement.dataset.look));
+const APP_VERSION = '1.0.18';
 const PARAMS = new URLSearchParams(location.search);
 const PREVIEW = PARAMS.has('preview');
 const T = window.T || function (s) { let v = String(s); for (let i = 1; i < arguments.length; i++) v = v.split('{' + (i - 1) + '}').join(arguments[i]); return v; };

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=61ebb5e1"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=f3bc7d71"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -972,7 +972,7 @@ function mediaCopy(name) {  // over the internet the program sends a small copy 
 function triggerForm(kind, d, box, isNew) {
   const c = state.create, a = d.alert || {on: isNew, gift: kind === 'gift', avatar: kind !== 'gift', nick: false, text: defaultText(kind), media: '', seconds: 5};
   const s = d.sound || {on: false, file: '', volume: 100}, sc = d.scene || {on: false, name: '', seconds: 5}, k = d.keys || {on: false, combo: '', hold: 0}, fx = d.effect || {on: false, kind: 'key', key: '', raw: false, seconds: 60, label: ''};
-  const line = d.ticker || {on: false, text: '', seconds: 15}, fields = makeFields(d.fields), on = toggle(T('Включён'), d.enabled !== false);
+  const line = d.ticker || {on: false, text: '', seconds: 15}, say = d.speech || {on: false, text: ''}, fields = makeFields(d.fields), on = toggle(T('Включён'), d.enabled !== false);
   const at = Object.assign({media: {x: 50, y: 38, width: 50}, gift: {x: 50, y: 36, size: 24}, avatar: {x: 50, y: 20, size: 16}, nick: {x: 50, y: 52, size: 7}, text: {x: 50, y: 60, size: 4.5}}, JSON.parse(JSON.stringify(a.place || {})));
   let gift = null, list = null, match = null, pause = null, likes = null, media, sound;
   box.appendChild(on.el);
@@ -1076,9 +1076,13 @@ function triggerForm(kind, d, box, isNew) {
     sound = filePick('sound', s.file, '.mp3,.wav,audio/mpeg,audio/wav', T('Загрузить звук'), () => {});
     inner.append(sound.el, fld(T('Громкость'), vol), fld(T('Где играть звук'), target));
   });
+  const sayText = input(say.text, 300), sayHint = () => { const t = text.value.trim(); sayText.placeholder = !t ? '{nick}. {gift}' : t.includes('{nick}') ? t : '{nick}. ' + t; };
+  const sayPart = action(T('Озвучить ник и текст'), say.on, inner => inner.append(fld(T('Что сказать'), sayText, T('Оставьте пустым, чтобы прочитать ник и текст алерта.'))));
+  text.addEventListener('input', sayHint);
+  sayHint();
   const lineText = input(line.text, 200), lineSec = numInput(line.seconds || 15, 3, 600);
   const linePart = action(T('Бегущая строка'), line.on, inner => inner.append(fld(T('Текст'), lineText), fld(T('Сколько секунд идёт'), lineSec)));
-  box.append(alertPart.el, soundPart.el, linePart.el);
+  box.append(alertPart.el, soundPart.el, sayPart.el, linePart.el);
 
   const scene = input(sc.name, 200, T('название сцены в OBS')), sceneSec = numInput(sc.seconds || 5, 1, 3600), what = choice([['scene', 'Сцена в OBS'], ['source', 'Источник в OBS']], sc.what), source = input(sc.source, 200, T('название источника'));
   const sourceFld = fld(T('Источник'), source), whatSync = () => { sourceFld.hidden = what.value !== 'source'; };
@@ -1121,6 +1125,7 @@ function triggerForm(kind, d, box, isNew) {
       alert: {on: alertPart.on(), gift: hasGift && pic.box.checked, avatar: ava.box.checked, nick: nick.box.checked, text: text.value, media: media.file, seconds: sec.value || 0, place: at,
         volume: vidVol.value, chroma: chroma.value === 'custom' ? chromaColor.value : chroma.value, similarity: similar.value, smoothness: smooth.value},
       sound: {on: soundPart.on(), file: sound.file, volume: vol.value, target: target.value},
+      speech: {on: sayPart.on(), text: sayText.value},
       ticker: {on: linePart.on(), text: lineText.value, seconds: lineSec.value},
       scene: {on: scenePart.on(), what: what.value, name: scene.value, source: source.value, seconds: sceneSec.value},
     };
@@ -1179,12 +1184,35 @@ function widgetForm(kind, d, box) {  // timer, ticker, Blur, chat overlay
 const LAYOUT = {goal: ['Цель эфира', 0.24], likes_gauge: ['Шкала лайков', 0.13], top_likers: ['Топ по лайкам', 1.5], effects: ['Эффекты', 0.2], chat: ['Чат', 1.25], poll: ['Голосование', 0.95],
   timer: ['Сабатон-таймер', 0.42], wheel: ['Колесо удачи', 1.12], ticker: ['Бегущая строка', 0.09]};
 function overlayForm(d, box) {
-  const at = JSON.parse(JSON.stringify(d.items || {})), theme = choice([['', 'Стекло'], ['minimal', 'Минимализм'], ['neon', 'Неон'], ['game', 'Игровой']], d.theme);
+  const at = JSON.parse(JSON.stringify(d.items || {})), LOOKS = [['', 'Стекло'], ['minimal', 'Минимализм'], ['neon', 'Неон'], ['game', 'Игровой'], ['custom', 'Свой']];
+  // A look: ready-made, or «Свой» with its colours, font and frame.
+  function lookPick(look, first, opts, label) {
+    const el = h('div'), theme = choice(opts, look.theme), own = h('div', 'look-own');
+    let fields = null, was = look.theme;
+    const show = () => {
+      own.replaceChildren(); fields = null;
+      if (theme.value !== 'custom') return;
+      if (!look.style) look.style = Object.assign({}, d.presets[was === 'same' || was === 'custom' ? first() : was] || d.presets['']);
+      fields = makeFields((d.style_fields || []).map(f => Object.assign({}, f, {v: look.style[f.k]})));
+      own.append(...fields.more);
+    };
+    theme.addEventListener('change', () => { show(); look.theme = was = theme.value; });
+    own.addEventListener('input', () => { if (fields) look.style = fields.read(); });
+    show();
+    el.append(fld(label, theme), own);
+    return {el: el, read: () => { if (fields) look.style = fields.read(); return look; }};
+  }
+  const common = {theme: d.theme || '', style: d.style || null}, theme = lookPick(common, () => '', LOOKS, T('Стиль виджетов'));
   const shape = choice([['9 / 16', 'Вертикальный 9:16'], ['16 / 9', 'Горизонтальный 16:9']], '9 / 16'), stage = makeStage('9 / 16'), switches = h('div');
   const vertical = toggle(T('Вертикальная'), at.likes_gauge && at.likes_gauge.vertical), names = toggle(T('Показывать имена'), at.top_likers && at.top_likers.names), count = numInput(at.top_likers ? at.top_likers.count : 5, 0, 10);
   const draw = () => stage.set(Object.keys(LAYOUT).filter(key => at[key] && at[key].on).map(key => ({key: key, name: T(LAYOUT[key][0]), at: at[key], by: 'width', min: 2, max: 100,
     draw: (node, part) => { node.classList.add('box'); node.style.width = part * 100 + '%'; node.style.aspectRatio = '1 / ' + LAYOUT[key][1]; node.textContent = T(LAYOUT[key][0]); },
-    extra: key === 'likes_gauge' ? el => el.append(vertical.el) : key === 'top_likers' ? el => el.append(fld(T('Сколько мест показать'), count), names.el) : null})));
+    extra: el => {
+      if (key === 'likes_gauge') el.append(vertical.el);
+      if (key === 'top_likers') el.append(fld(T('Сколько мест показать'), count), names.el);
+      const look = at[key].look = at[key].look || {theme: 'same', style: null};
+      el.append(lookPick(look, () => common.theme === 'custom' ? '' : common.theme, [['same', 'Как у всех']].concat(LOOKS), T('Стиль')).el);
+    }})));
   Object.keys(LAYOUT).forEach(key => {
     if (!at[key]) return;
     const t = toggle(T(LAYOUT[key][0]), at[key].on);
@@ -1193,12 +1221,12 @@ function overlayForm(d, box) {
     switches.appendChild(t.el);
   });
   shape.addEventListener('change', () => { stage.screen.style.aspectRatio = shape.value; draw(); });
-  box.append(fld(T('Формат экрана'), shape), stage.el, h('p', 'hint', T('Перетащите виджет пальцем. Нажмите на него, чтобы изменить размер.')), switches, fld(T('Стиль виджетов'), theme));
+  box.append(fld(T('Формат экрана'), shape), stage.el, h('p', 'hint', T('Перетащите виджет пальцем. Нажмите на него, чтобы изменить размер и стиль.')), switches, theme.el);
   draw();
   return () => {
     if (at.likes_gauge) at.likes_gauge.vertical = vertical.box.checked;
     if (at.top_likers) { at.top_likers.names = names.box.checked; at.top_likers.count = count.value; }
-    return {theme: theme.value, items: at};
+    return Object.assign({}, theme.read(), {items: at});
   };
 }
 

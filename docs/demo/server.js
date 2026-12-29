@@ -58,7 +58,7 @@
     var m = JSON.parse(text);
     if (m.type === 'alert' || m.type === 'effects' || m.type === 'preview') return null;
     if (m.type === 'widgets') {
-      var names = only.split(','), out = {theme: m.widgets.theme};
+      var names = only.split(','), out = {theme: m.widgets.theme, style: m.widgets.style};
       names.forEach(function (n, i) { out[n] = Object.assign({}, m.widgets[n], {enabled: true, x: 50, y: 100 * (i + 0.5) / names.length, width: n === 'top_likers' ? 62 : 84}); });
       m.widgets = out;
     }
@@ -164,10 +164,20 @@
   }
   setInterval(function () { tickerNext(); }, 1000);
   function lineOf(t) { return off(t, 'ticker') ? '' : String((t.ticker || {}).text || '').trim(); }
+  // What a trigger reads aloud (comment_tts.speech_template), here with the browser's voice.
+  function sayOf(t) {
+    var s = t.speech || {}, b = ((t.overlay || {}).blocks || {}).text || {}, own = String(s.text || '').trim(), text = b.enabled ? String(b.text || '').trim() : '';
+    return !s.on ? '' : own || (!text ? '{nick}. {gift}' : text.indexOf('{nick}') >= 0 ? text : '{nick}. ' + text);
+  }
+  function speak(text) {
+    text = text.replace(/ [x×](\d+)/g, function (_, n) { return n === '1' ? '' : ', ' + n; });
+    try { var u = new SpeechSynthesisUtterance(text); u.lang = LANG; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  }
   function brief(j) {
     var actions = [];
     if (alertOf(j.t, j.ctx)) actions.push('alert');
     if (j.t.sound_file && !off(j.t, 'sound')) actions.push('sound');
+    if (sayOf(j.t)) actions.push('speech');
     if (lineOf(j.t)) actions.push('ticker');
     if (effectOf(j.t)) actions.push('effect');
     if (keysOf(j.t)) actions.push('keys');
@@ -193,6 +203,7 @@
     if (alert) send('overlay', Object.assign({type: 'alert', id: 'a' + j.id}, alert));
     hook('run', {title: j.title, nick: j.ctx.nick, actions: brief(j).actions, short: j.short});
     if (lineOf(j.t)) { ticker.queue.push([fill(lineOf(j.t), j.ctx), (j.t.ticker || {}).seconds]); tickerNext(); }
+    if (sayOf(j.t)) speak(fill(sayOf(j.t), j.ctx));
     if (effectOf(j.t)) startEffect(effectOf(j.t), j.short);
     if (scene) hook('scene', scene);
     if (keys) hook('keys', keys);
@@ -346,7 +357,7 @@
   function test(kind, index) {
     var section = {gift: 'triggers', chat: 'chat_triggers', like: 'like_triggers', platform: 'platform_triggers', follow: 'follow_trigger', share: 'share_trigger', guard: 'master_gift', idle: 'inactivity_timer', random: 'random_gift_trigger'}[kind];
     var t = Array.isArray(cfg[section]) ? cfg[section][index] : cfg[section]; if (!t) return null;
-    if (kind === 'random') t = {type: t.extra_type, scene: t.extra_scene, source: t.extra_source, keys: t.extra_keys, overlay: t.extra_overlay, effect: t.extra_effect, ticker: t.extra_ticker, sound_file: t.extra_sound_file, off_actions: t.extra_off_actions, duration_seconds: t.extra_duration_seconds};
+    if (kind === 'random') t = {type: t.extra_type, scene: t.extra_scene, source: t.extra_source, keys: t.extra_keys, overlay: t.extra_overlay, effect: t.extra_effect, ticker: t.extra_ticker, speech: t.extra_speech, sound_file: t.extra_sound_file, off_actions: t.extra_off_actions, duration_seconds: t.extra_duration_seconds};
     var ctx = sample(t.gift); if (kind !== 'gift' && kind !== 'guard') { delete ctx.gift; delete ctx.gift_image; } if (kind === 'like') ctx.count = t.likes;
     var acts = brief({t: t, ctx: ctx, id: 0, title: ''}).actions;
     if (acts.length) { quiet = now() + 14; if (cur) skip(); cur = null; run(t, t.display_name || (t.gift && t.gift !== '*' ? t.gift : TX.test), ctx, true); }
@@ -423,7 +434,7 @@
     if (kind === 'overlay') {
       var items = {};
       RE.layout.forEach(function (k) { items[k] = Object.assign({}, item[k], {on: !!(item[k] || {}).enabled}); });
-      return {theme: item.theme || '', items: items};
+      return {theme: item.theme || '', style: item.style || null, style_fields: RE.style_fields, presets: RE.presets, items: items};
     }
     if (RE.triggers.indexOf(kind) < 0) return out;
     var x = plainOf(kind, item), ov = x.overlay || {}, bl = ov.blocks || {}, off = x.off_actions || [], place = {media: {x: ov.media ? ov.x : 50, y: ov.media ? ov.y : 38, width: ov.media ? ov.width : 50}}, on = {}, tk = x.ticker || {}, fx = x.effect || {};
@@ -431,6 +442,7 @@
     Object.keys(SPOT).forEach(function (b) { place[b] = Object.assign({}, SPOT[b], bl[b]); on[b] = !!(bl[b] || {}).enabled; });
     Object.assign(out, {enabled: x.enabled !== false, title: x.display_name || '',
       alert: {on: has('alert') && (on.gift || on.avatar || on.nick || on.text || !!ov.media), gift: on.gift, avatar: on.avatar, nick: on.nick, text: on.text ? bl.text.text : '', media: ov.media || '', seconds: ov.duration || 0, place: place, volume: ov.volume, chroma: ov.chroma || '', similarity: ov.similarity, smoothness: ov.smoothness},
+      speech: {on: !!(x.speech || {}).on, text: (x.speech || {}).text || ''},
       sound: {on: !!x.sound_file && has('sound'), file: x.sound_file || '', volume: x.sound_volume == null ? 100 : x.sound_volume, target: x.sound_target || 'pc'},
       ticker: {on: !!tk.text && has('ticker'), text: tk.text || '', seconds: tk.seconds || 15},
       scene: {on: x.type !== 'none' && !!x.scene && has('obs'), what: x.type === 'obs_source' ? 'source' : 'scene', name: x.scene || '', source: x.source || '', seconds: x.duration_seconds || 5, targets: []},
@@ -457,6 +469,7 @@
     if (kind === 'goal') { x.title = d.title; x.kind = d.kind || 'coins'; x.gift = d.gift; x.target = +d.target || 0; return x.title && x.target > 0 ? x : null; }
     if (kind === 'overlay') {
       x.theme = d.theme;
+      if (d.style) x.style = d.style;
       RE.layout.forEach(function (k) { if (d.items[k]) { x[k] = Object.assign({}, x[k], d.items[k], {enabled: d.items[k].on}); delete x[k].on; } });
       return x;
     }
@@ -467,7 +480,7 @@
     bl.text.text = al.text || '';
     Object.assign(ov, al.media ? (al.place || {}).media : {}, {media: al.media || '', blocks: bl, duration: +al.seconds || 0, chroma: al.chroma || '', volume: +al.volume, similarity: +al.similarity, smoothness: +al.smoothness});
     if (!al.on) off.push('alert'); if (!so.on) off.push('sound'); if (!tk.on) off.push('ticker'); if (!sc.on) off.push('obs'); if (!fx.on) off.push('effect'); if (!ke.on) off.push('keys');
-    Object.assign(act, {overlay: ov, off_actions: off, sound_file: so.file || '', sound_volume: +so.volume, sound_target: so.target, ticker: {text: tk.text || '', seconds: +tk.seconds || 15}, type: sc.name ? (sc.what === 'source' ? 'obs_source' : 'obs_scene') : 'none', scene: sc.name || null, source: sc.source || null, duration_seconds: +sc.seconds || 5,
+    Object.assign(act, {overlay: ov, off_actions: off, sound_file: so.file || '', sound_volume: +so.volume, sound_target: so.target, speech: {on: !!(d.speech || {}).on, text: (d.speech || {}).text || ''}, ticker: {text: tk.text || '', seconds: +tk.seconds || 15}, type: sc.name ? (sc.what === 'source' ? 'obs_source' : 'obs_scene') : 'none', scene: sc.name || null, source: sc.source || null, duration_seconds: +sc.seconds || 5,
       effect: {kind: fx.on || fx.key ? fx.kind : '', key: fx.key || '', raw: !!fx.raw, seconds: +fx.seconds || 60, label: fx.label || ''}, keys: ke.combo || null, keys_hold_seconds: +ke.hold || 0});
     Object.keys(act).forEach(function (k) { x[(kind === 'random' ? 'extra_' : '') + k] = act[k]; });
     if (one(kind)) return x;
@@ -564,7 +577,10 @@
   function paint() {
     var theme = (cfg.overlay_widgets || {}).theme || '';
     windows = windows.filter(function (x) { try { return !x.closed && x.document && x.document.documentElement; } catch (e) { return false; } });
-    windows.forEach(function (x) { if (x.demoPanel) return; if (theme) x.document.documentElement.dataset.theme = theme; else delete x.document.documentElement.dataset.theme; });
+    windows.forEach(function (x) {  // the main overlay and the panel see to their own widgets
+      var page = /(chat|poll|goal|timer|wheel|ticker)[.]html/.exec(x.location.pathname);
+      if (page && x.setLook) x.setLook(x.document.documentElement, x.overlayLook(cfg.overlay_widgets, page[1]));
+    });
     hook('theme', theme);
   }
 
