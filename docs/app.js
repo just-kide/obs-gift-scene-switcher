@@ -251,6 +251,25 @@
     let filled = false; seen(box, on => { if (on && !filled) { filled = true; add('Rose', '🌹'); add('Doughnut', '🍩'); add('Rose', '🌹'); add('Rose', '🌹'); } }, {threshold: .4});
   }
 
+  // --- Free and PRO ---------------------------------------------------------------------------
+  if ($('cmpTable')) {
+    const table = $('cmpTable'), tip = el('div', 'tip'), hide = () => tip.remove();
+    // The mouse over an «i» shows the text beside it; a click opens it as a row of the table.
+    all('.info').forEach(b => {
+      const row = $(b.getAttribute('aria-controls'));
+      b.addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse' || !row.hidden) return;
+        tip.textContent = row.textContent; document.body.append(tip);
+        const r = b.getBoundingClientRect(), up = r.bottom + tip.offsetHeight + 12 > innerHeight;
+        tip.style.left = Math.max(16, Math.min(r.left - 24, innerWidth - tip.offsetWidth - 16)) + 'px'; tip.style.top = (up ? r.top - tip.offsetHeight - 10 : r.bottom + 10) + 'px';
+      });
+      b.addEventListener('pointerleave', hide);
+      b.addEventListener('click', () => { hide(); row.hidden = !row.hidden; b.setAttribute('aria-expanded', String(!row.hidden)); row.previousElementSibling.classList.toggle('open', !row.hidden); });
+    });
+    addEventListener('scroll', hide, {passive: true});
+    $('onlyDiff').addEventListener('click', () => table.classList.toggle('diff', flip($('onlyDiff'))));
+  }
+
   // --- Comments aloud ----------------------------------------------------------------------
   if ($('tts')) {
     const box = $('tts'), rules = {}, items = all('.tts-list li'), playText = box.querySelector('.tts-list').dataset.play;

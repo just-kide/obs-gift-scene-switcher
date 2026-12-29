@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-page="compare" style="--hue:#a78bfa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free vs PRO: every feature compared — Triggera</title>
+<meta name="description" content="A table of what the free version of Triggera can do and what PRO adds. Every item has a short explanation of what the feature does.">
+<link rel="canonical" href="https://triggera.stream/compare/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/compare/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/compare/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/compare/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/compare/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/compare/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/compare/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/compare/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/compare/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/compare/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/compare/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/compare/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/compare/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/compare/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/compare/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/compare/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/compare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="Free vs PRO: every feature compared — Triggera">
+<meta property="og:description" content="A table of what the free version of Triggera can do and what PRO adds. Every item has a short explanation of what the feature does.">
+<meta property="og:url" content="https://triggera.stream/compare/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://triggera.stream/img/og/en.jpg?v=d37968bc">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A stream that answers every gift">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<script>
+document.documentElement.classList.add('js');
+// The first visit opens the browser's language; a choice in the menu is remembered.
+// Links to the sections of the old one-page site lead to their new pages.
+(function () {
+  var here = 'en', page = 'compare/', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  var moved = page ? null : {demo: 'try/', features: 'triggers/', overlays: 'overlays/', videos: 'help/#videos', pricing: 'pricing/', faq: 'help/#faq', download: 'download/'}[location.hash.slice(1)];
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var want = here;
+  if (here === 'en' && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
+    want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== here && all.indexOf(want) >= 0) location.replace('../' + want + '/' + (moved || page + location.search + location.hash));
+  else if (moved) location.replace(moved);
+})();
+</script>
+<link rel="preload" href="../fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=c6122f54">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-triggers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-overlays" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol><symbol id="i-effects" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M19 6l1.3-1.3"/></symbol><symbol id="i-platforms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></symbol><symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.3h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol><symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-scene" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19zM3 9l1.2-4.2 16-1.3L21 9M8.5 4.5 10 9M14.5 4l1.5 5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3.5-3.6 4.5 4.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.1 8 7.5 9.6 4.4-1.6 7.5-5 7.5-9.6v-6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4M12 7.6h.01"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4.5 20.5h15"/></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Triggera"><img src="../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="Menu">
+      <details class="menu feat-menu"><summary>Features<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Triggers and alerts</b><small>A gift, a word or a like fires an alert, a sound, a scene</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Overlays</b><small>Goal, poll, wheel and timer on top of your stream</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Chat and voices</b><small>Every platform in one feed, on screen and aloud</small></span></a><a class="feat" href="../twitch-kick-youtube/" style="--hue:#fb923c"><svg class="ic" aria-hidden="true"><use href="#i-platforms"/></svg><span><b>Twitch, Kick, YouTube</b><small>Bits, Kicks and Super Chat fire alerts too</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Timed effects</b><small>A gift takes away a key, your mouse or your voice</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Desk and helpers</b><small>Your stream at hand, on the PC and on a phone</small></span></a></div></details>
+      <a href="../try/">Demo</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../help/">Help</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="Language"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>English</span></summary>
+      <div class="menu-list"><a href="../uk/compare/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../compare/" hreflang="en" lang="en" data-lang="en" aria-current=true>English</a><a href="../es/compare/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/compare/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/compare/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/compare/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/compare/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/compare/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../de/compare/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/compare/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/compare/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/compare/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/compare/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../zh/compare/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../ko/compare/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="../download/">Download</a>
+    <details class="menu nav-menu">
+      <summary aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>Triggers and alerts</b><small>A gift, a word or a like fires an alert, a sound, a scene</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>Overlays</b><small>Goal, poll, wheel and timer on top of your stream</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Chat and voices</b><small>Every platform in one feed, on screen and aloud</small></span></a><a class="feat" href="../twitch-kick-youtube/" style="--hue:#fb923c"><svg class="ic" aria-hidden="true"><use href="#i-platforms"/></svg><span><b>Twitch, Kick, YouTube</b><small>Bits, Kicks and Super Chat fire alerts too</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>Timed effects</b><small>A gift takes away a key, your mouse or your voice</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>Desk and helpers</b><small>Your stream at hand, on the PC and on a phone</small></span></a><a href="../try/">Demo</a><a href="../pricing/">Pricing</a><a href="../help/">Help</a><a href="../download/">Download</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<header class="page-head wrap"><h1>Free and PRO: what&#x27;s included</h1><p class="lead">Every feature of the app in one table. Press the “i” icon to see what a feature does.</p></header>
+<section class="wrap cmp-wrap">
+  <label class="only"><button type="button" class="tg flat" role="switch" aria-checked="false" id="onlyDiff" aria-label="Differences only"><i></i></button>Differences only</label>
+  <table class="grid-table cmp full" id="cmpTable">
+    <thead><tr><td></td><th scope="col">Free<small>$0</small></th><th scope="col">PRO<small>$10 per month</small></th></tr></thead>
+    <tbody style="--hue:#fb923c">
+      <tr class="grp"><th colspan="3" scope="rowgroup">Platforms and connections</th></tr>
+      <tr class=same><th scope="row"><span>TikTok LIVE</span><button type="button" class="info" aria-expanded="false" aria-controls="x-tt" aria-label="TikTok LIVE. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-tt" hidden><td colspan="3"><p>Gifts, likes, follows, shares and chat from your stream. Only your TikTok name is needed, no password.</p></td></tr>
+      <tr><th scope="row"><span>Twitch, Kick, YouTube</span><button type="button" class="info" aria-expanded="false" aria-controls="x-tky" aria-label="Twitch, Kick, YouTube. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-tky" hidden><td colspan="3"><p>Chat, Bits, Kicks, Super Chat, subs and raids from these platforms fire the same alerts. You can connect all of them at once.</p></td></tr>
+      <tr><th scope="row"><span>Donatello and Donatik donations</span><button type="button" class="info" aria-expanded="false" aria-controls="x-don" aria-label="Donatello and Donatik donations. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-don" hidden><td colspan="3"><p>A donation fires an alert, a sound or a scene, shows up in chat and is read aloud. Different amounts can have different triggers.</p></td></tr>
+      <tr><th scope="row"><span>OBS connections</span><button type="button" class="info" aria-expanded="false" aria-controls="x-obs" aria-label="OBS connections. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>1</td><td>unlimited</td></tr>
+      <tr class="info-row" id="x-obs" hidden><td colspan="3"><p>Through a connection the app switches OBS scenes and sources. You need several if OBS runs on different computers. Alerts by link need no connection.</p></td></tr>
+    </tbody>
+    <tbody style="--hue:#a78bfa">
+      <tr class="grp"><th colspan="3" scope="rowgroup">Triggers and alerts</th></tr>
+      <tr><th scope="row"><span>Gift triggers</span><button type="button" class="info" aria-expanded="false" aria-controls="x-gifts" aria-label="Gift triggers. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>5</td><td>unlimited</td></tr>
+      <tr class="info-row" id="x-gifts" hidden><td colspan="3"><p>The gift you choose fires an alert, a sound, an OBS scene or a key in your game. A combo is shown as one alert with a growing number.</p></td></tr>
+      <tr><th scope="row"><span>Triggers with an alert or a sound</span><button type="button" class="info" aria-expanded="false" aria-controls="x-media" aria-label="Triggers with an alert or a sound. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>3</td><td>unlimited</td></tr>
+      <tr class="info-row" id="x-media" hidden><td colspan="3"><p>How many gift triggers can show a picture, a video and text or play a sound. Likes, follows and chat words have no such limit.</p></td></tr>
+      <tr><th scope="row"><span>All other gifts</span><button type="button" class="info" aria-expanded="false" aria-controls="x-all" aria-label="All other gifts. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-all" hidden><td colspan="3"><p>One shared trigger for every gift that has none of its own.</p></td></tr>
+      <tr><th scope="row"><span>Chat word triggers</span><button type="button" class="info" aria-expanded="false" aria-controls="x-words" aria-label="Chat word triggers. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>2</td><td>unlimited</td></tr>
+      <tr class="info-row" id="x-words" hidden><td colspan="3"><p>A viewer types a word or a command such as “!dance”, and the trigger fires. You can add a pause or wait until several viewers type it.</p></td></tr>
+      <tr class=same><th scope="row"><span>Likes, follows and shares</span><button type="button" class="info" aria-expanded="false" aria-controls="x-likes" aria-label="Likes, follows and shares. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-likes" hidden><td colspan="3"><p>Triggers for a set number of likes, for a new follower and for a share of your stream.</p></td></tr>
+      <tr class=same><th scope="row"><span>Draw by likes</span><button type="button" class="info" aria-expanded="false" aria-controls="x-draw" aria-label="Draw by likes. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-draw" hidden><td colspan="3"><p>Once enough likes come in, the app picks a random gift from the ones you ticked and runs it.</p></td></tr>
+      <tr class=same><th scope="row"><span>Shield</span><button type="button" class="info" aria-expanded="false" aria-controls="x-guard" aria-label="Shield. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-guard" hidden><td colspan="3"><p>The gift you choose puts all other triggers on hold, say for a minute. Gifts sent meanwhile are not lost.</p></td></tr>
+      <tr class=same><th scope="row"><span>Inactivity timer</span><button type="button" class="info" aria-expanded="false" aria-controls="x-idle" aria-label="Inactivity timer. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-idle" hidden><td colspan="3"><p>If there isn&#x27;t a single like for a few minutes, a spare scene or picture comes on. The first like brings everything back.</p></td></tr>
+      <tr><th scope="row"><span>Timed effects</span><button type="button" class="info" aria-expanded="false" aria-controls="x-fx" aria-label="Timed effects. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-fx" hidden><td colspan="3"><p>For a while a gift blocks a key, changes the mouse speed or transforms your voice. Viewers see a countdown.</p></td></tr>
+    </tbody>
+    <tbody style="--hue:#60a5fa">
+      <tr class="grp"><th colspan="3" scope="rowgroup">Overlays</th></tr>
+      <tr class=same><th scope="row"><span>Overlay canvas</span><button type="button" class="info" aria-expanded="false" aria-controls="x-canvas" aria-label="Overlay canvas. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-canvas" hidden><td colspan="3"><p>Alerts, the goal, chat and widgets are moved with the mouse on one screen. OBS or LIVE Studio needs just one link.</p></td></tr>
+      <tr><th scope="row"><span>Polls</span><button type="button" class="info" aria-expanded="false" aria-controls="x-polls" aria-label="Polls. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>1</td><td>unlimited</td></tr>
+      <tr class="info-row" id="x-polls" hidden><td colspan="3"><p>Viewers vote in chat with a number, a word or a gift, and the bars grow right on stream. The number is how many polls you can prepare.</p></td></tr>
+      <tr><th scope="row"><span>Poll: picture and winner trigger</span><button type="button" class="info" aria-expanded="false" aria-controls="x-pollpro" aria-label="Poll: picture and winner trigger. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-pollpro" hidden><td colspan="3"><p>A poll gets its own picture, and the winning option fires the trigger you chose.</p></td></tr>
+      <tr><th scope="row"><span>Stream goals</span><button type="button" class="info" aria-expanded="false" aria-controls="x-goals" aria-label="Stream goals. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>1</td><td>unlimited</td></tr>
+      <tr class="info-row" id="x-goals" hidden><td colspan="3"><p>A bar on stream grows with coins, likes, follows or a chosen gift. A donation goal is part of PRO.</p></td></tr>
+      <tr><th scope="row"><span>Wheels of fortune</span><button type="button" class="info" aria-expanded="false" aria-controls="x-wheels" aria-label="Wheels of fortune. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>1</td><td>unlimited</td></tr>
+      <tr class="info-row" id="x-wheels" hidden><td colspan="3"><p>The wheel spins from a gift, a chat word or your button. Every sector has its own chance and its own trigger.</p></td></tr>
+      <tr class=same><th scope="row"><span>Likes gauge and top likers</span><button type="button" class="info" aria-expanded="false" aria-controls="x-top" aria-label="Likes gauge and top likers. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-top" hidden><td colspan="3"><p>The bar shows how many likes are left until the draw, and the top shows your most active viewers.</p></td></tr>
+      <tr><th scope="row"><span>Subathon timer</span><button type="button" class="info" aria-expanded="false" aria-controls="x-timer" aria-label="Subathon timer. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-timer" hidden><td colspan="3"><p>A countdown to the end of the stream. Viewers extend it with gifts, subs, likes and donations.</p></td></tr>
+      <tr><th scope="row"><span>Ticker</span><button type="button" class="info" aria-expanded="false" aria-controls="x-ticker" aria-label="Ticker. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-ticker" hidden><td colspan="3"><p>A line of text runs across the stream on a schedule or after a trigger, for example to thank for a gift.</p></td></tr>
+      <tr><th scope="row"><span>Shared chat overlay</span><button type="button" class="info" aria-expanded="false" aria-controls="x-chatov" aria-label="Shared chat overlay. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-chatov" hidden><td colspan="3"><p>Messages from every platform on screen for viewers. You choose the size, the number of lines and how long they stay.</p></td></tr>
+      <tr><th scope="row"><span>Blur</span><button type="button" class="info" aria-expanded="false" aria-controls="x-blur" aria-label="Blur. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-blur" hidden><td colspan="3"><p>One hotkey blurs the whole stream for viewers, for example while you type a password. Your own monitor stays as it is.</p></td></tr>
+    </tbody>
+    <tbody style="--hue:#38d9f5">
+      <tr class="grp"><th colspan="3" scope="rowgroup">Chat and voices</th></tr>
+      <tr class=same><th scope="row"><span>Chat feed in the app</span><button type="button" class="info" aria-expanded="false" aria-controls="x-feed" aria-label="Chat feed in the app. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-feed" hidden><td colspan="3"><p>Messages, gifts and follows in one feed in the app window. You can also dock it inside OBS.</p></td></tr>
+      <tr><th scope="row"><span>Chat voice</span><button type="button" class="info" aria-expanded="false" aria-controls="x-tts" aria-label="Chat voice. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>Microsoft voices</td><td>plus Google and ElevenLabs voices</td></tr>
+      <tr class="info-row" id="x-tts" hidden><td colspan="3"><p>The app reads comments aloud and skips links and stop words. Google and ElevenLabs voices need your own key.</p></td></tr>
+      <tr><th scope="row"><span>Voice changer and microphone settings</span><button type="button" class="info" aria-expanded="false" aria-controls="x-voice" aria-label="Voice changer and microphone settings. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-voice" hidden><td colspan="3"><p>Nine voice effects, noise suppression, volume and tone of the microphone. The voice goes on stream by link, no drivers needed.</p></td></tr>
+      <tr><th scope="row"><span>Microphone from another computer</span><button type="button" class="info" aria-expanded="false" aria-controls="x-mic" aria-label="Microphone from another computer. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-mic" hidden><td colspan="3"><p>If the game and the stream are on different computers, your voice travels over the home network. The second computer doesn&#x27;t need PRO.</p></td></tr>
+    </tbody>
+    <tbody style="--hue:#2dd4a7">
+      <tr class="grp"><th colspan="3" scope="rowgroup">Desk and helpers</th></tr>
+      <tr><th scope="row"><span>Phone remote</span><button type="button" class="info" aria-expanded="false" aria-controls="x-remote" aria-label="Phone remote. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>over Wi-Fi</td><td>and over the internet</td></tr>
+      <tr class="info-row" id="x-remote" hidden><td colspan="3"><p>A helper opens a link on a phone and starts polls, the wheel and triggers. Over the internet they can be in another city, and the link never changes.</p></td></tr>
+      <tr class=same><th scope="row"><span>Superadmin</span><button type="button" class="info" aria-expanded="false" aria-controls="x-super" aria-label="Superadmin. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-super" hidden><td colspan="3"><p>A helper you trust creates and edits triggers and widgets from a phone. They never see your keys and passwords.</p></td></tr>
+      <tr class=same><th scope="row"><span>Hotkeys and Stream Deck</span><button type="button" class="info" aria-expanded="false" aria-controls="x-keys" aria-label="Hotkeys and Stream Deck. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="yes"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row same" id="x-keys" hidden><td colspan="3"><p>Start a poll or the wheel with a hotkey, even while you are in a game, or with a Stream Deck button.</p></td></tr>
+      <tr><th scope="row"><span>Settings profiles</span><button type="button" class="info" aria-expanded="false" aria-controls="x-prof" aria-label="Settings profiles. What is this?"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="no"></i></td><td><i class="yes" title="yes"></i></td></tr>
+      <tr class="info-row" id="x-prof" hidden><td colspan="3"><p>Several sets of settings, for example for different games. Switching takes a couple of clicks.</p></td></tr>
+    </tbody>
+  </table>
+  <div class="cta"><a class="btn primary" href="https://www.creem.io/payment/prod_2PV4Jxq6jdBySrcQB2GQqz">Get PRO for $10 a month</a><a class="btn" href="../download/">Download for free</a></div>
+  <p class="fine">Cancel anytime. One key per computer. <a href="../pricing/">About payment</a></p>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand"><a class="brand" href="../" aria-label="Triggera"><img src="../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+        <p>© 2026 Triggera<br><a href="mailto:support@triggera.stream">support@triggera.stream</a></p></div>
+      <nav aria-label="Features"><h2>Features</h2><a href="../triggers/">Triggers and alerts</a><a href="../overlays/">Overlays</a><a href="../chat/">Chat and voices</a><a href="../twitch-kick-youtube/">Twitch, Kick, YouTube</a><a href="../effects/">Timed effects</a><a href="../remote/">Desk and helpers</a></nav>
+      <nav aria-label="App"><h2>App</h2><a href="../try/">Demo</a><a href="../pricing/">Pricing</a><a href="../compare/">Detailed comparison</a><a href="../help/">Help</a><a href="../download/">Download</a></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><a href="../terms.html">Terms of Service</a><a href="../privacy.html">Privacy</a><a href="../refund.html">Refunds</a></nav>
+    </div>
+    <nav class="langs" aria-label="Language"><a href="../uk/compare/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../compare/" hreflang="en" lang="en" data-lang="en" aria-current=true>English</a><a href="../es/compare/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../ru/compare/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../kk/compare/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../fr/compare/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../it/compare/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../pt/compare/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../de/compare/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pl/compare/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../lt/compare/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/compare/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ja/compare/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../zh/compare/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../ko/compare/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok, TikTok LIVE Studio, OBS Studio, Twitch, Kick, YouTube, Google and ElevenLabs are trademarks of their owners. This app is not affiliated with or endorsed by them.</p>
+  </div>
+</footer>
+
+<script defer src="../app.js?v=a9fa007d"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="compare" style="--hue:#a78bfa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無料版とPROの機能比較 — Triggera</title>
+<meta name="description" content="Triggeraの無料版でできることと、PROで増えることを表にまとめました。どの項目にも機能の説明があります。">
+<link rel="canonical" href="https://triggera.stream/ja/compare/">
+<link rel="alternate" hreflang="uk" href="https://triggera.stream/uk/compare/">
+<link rel="alternate" hreflang="en" href="https://triggera.stream/compare/">
+<link rel="alternate" hreflang="es" href="https://triggera.stream/es/compare/">
+<link rel="alternate" hreflang="ru" href="https://triggera.stream/ru/compare/">
+<link rel="alternate" hreflang="kk" href="https://triggera.stream/kk/compare/">
+<link rel="alternate" hreflang="fr" href="https://triggera.stream/fr/compare/">
+<link rel="alternate" hreflang="it" href="https://triggera.stream/it/compare/">
+<link rel="alternate" hreflang="pt" href="https://triggera.stream/pt/compare/">
+<link rel="alternate" hreflang="de" href="https://triggera.stream/de/compare/">
+<link rel="alternate" hreflang="pl" href="https://triggera.stream/pl/compare/">
+<link rel="alternate" hreflang="lt" href="https://triggera.stream/lt/compare/">
+<link rel="alternate" hreflang="lv" href="https://triggera.stream/lv/compare/">
+<link rel="alternate" hreflang="ja" href="https://triggera.stream/ja/compare/">
+<link rel="alternate" hreflang="zh" href="https://triggera.stream/zh/compare/">
+<link rel="alternate" hreflang="ko" href="https://triggera.stream/ko/compare/">
+<link rel="alternate" hreflang="x-default" href="https://triggera.stream/compare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triggera">
+<meta property="og:title" content="無料版とPROの機能比較 — Triggera">
+<meta property="og:description" content="Triggeraの無料版でできることと、PROで増えることを表にまとめました。どの項目にも機能の説明があります。">
+<meta property="og:url" content="https://triggera.stream/ja/compare/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://triggera.stream/img/og/ja.jpg?v=ee0bcf23">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="すべてのギフトに応える配信">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<script>
+document.documentElement.classList.add('js');
+// The first visit opens the browser's language; a choice in the menu is remembered.
+// Links to the sections of the old one-page site lead to their new pages.
+(function () {
+  var here = 'ja', page = 'compare/', all = ["uk","en","es","ru","kk","fr","it","pt","de","pl","lt","lv","ja","zh","ko"], saved = null;
+  var moved = page ? null : {demo: 'try/', features: 'triggers/', overlays: 'overlays/', videos: 'help/#videos', pricing: 'pricing/', faq: 'help/#faq', download: 'download/'}[location.hash.slice(1)];
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var want = here;
+  if (here === 'en' && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))
+    want = saved || (navigator.languages || [navigator.language || 'en']).map(function (l) { l = l.slice(0, 2).toLowerCase(); return l === 'be' ? 'ru' : l; }).filter(function (l) { return all.indexOf(l) >= 0; })[0] || 'en';
+  if (want !== here && all.indexOf(want) >= 0) location.replace('../../' + want + '/' + (moved || page + location.search + location.hash));
+  else if (moved) location.replace(moved);
+})();
+</script>
+<link rel="preload" href="../../fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=c6122f54">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-triggers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-overlays" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol><symbol id="i-effects" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2M9.5 2.5h5M19 6l1.3-1.3"/></symbol><symbol id="i-platforms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></symbol><symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.3h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol><symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-scene" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19zM3 9l1.2-4.2 16-1.3L21 9M8.5 4.5 10 9M14.5 4l1.5 5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.2h8"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3.5-3.6 4.5 4.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.1 8 7.5 9.6 4.4-1.6 7.5-5 7.5-9.6v-6z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4M12 7.6h.01"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4.5 20.5h15"/></symbol></defs></svg>
+<a class="skip" href="#main">本文へ</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+    <nav class="nav" aria-label="メニュー">
+      <details class="menu feat-menu"><summary>機能<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>トリガーとアラート</b><small>ギフトや言葉、いいねでアラート、音、シーンが動く</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>オーバーレイ</b><small>配信に重なる目標、投票、ホイール、タイマー</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>チャットと読み上げ</b><small>全プラットフォームを1つに。文字でも声でも</small></span></a><a class="feat" href="../twitch-kick-youtube/" style="--hue:#fb923c"><svg class="ic" aria-hidden="true"><use href="#i-platforms"/></svg><span><b>Twitch, Kick, YouTube</b><small>Bits、Kicks、Super Chatでもアラートが出ます</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>時間制の効果</b><small>ギフトがキー、マウス、声を奪う</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>デスクと協力者</b><small>配信をPCとスマホから手元で操作</small></span></a></div></details>
+      <a href="../try/">デモ</a>
+      <a href="../pricing/">料金</a>
+      <a href="../help/">ヘルプ</a>
+    </nav>
+    <details class="menu lang-menu">
+      <summary aria-label="言語"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>日本語</span></summary>
+      <div class="menu-list"><a href="../../uk/compare/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../compare/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/compare/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/compare/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/compare/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/compare/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/compare/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/compare/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/compare/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/compare/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/compare/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/compare/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/compare/" hreflang="ja" lang="ja" data-lang="ja" aria-current=true>日本語</a><a href="../../zh/compare/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/compare/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+    </details>
+    <a class="btn small primary head-cta" href="../download/">ダウンロード</a>
+    <details class="menu nav-menu">
+      <summary aria-label="メニュー"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu-list feats"><a class="feat" href="../triggers/" style="--hue:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-triggers"/></svg><span><b>トリガーとアラート</b><small>ギフトや言葉、いいねでアラート、音、シーンが動く</small></span></a><a class="feat" href="../overlays/" style="--hue:#60a5fa"><svg class="ic" aria-hidden="true"><use href="#i-overlays"/></svg><span><b>オーバーレイ</b><small>配信に重なる目標、投票、ホイール、タイマー</small></span></a><a class="feat" href="../chat/" style="--hue:#38d9f5"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>チャットと読み上げ</b><small>全プラットフォームを1つに。文字でも声でも</small></span></a><a class="feat" href="../twitch-kick-youtube/" style="--hue:#fb923c"><svg class="ic" aria-hidden="true"><use href="#i-platforms"/></svg><span><b>Twitch, Kick, YouTube</b><small>Bits、Kicks、Super Chatでもアラートが出ます</small></span></a><a class="feat" href="../effects/" style="--hue:#fbbf24"><svg class="ic" aria-hidden="true"><use href="#i-effects"/></svg><span><b>時間制の効果</b><small>ギフトがキー、マウス、声を奪う</small></span></a><a class="feat" href="../remote/" style="--hue:#2dd4a7"><svg class="ic" aria-hidden="true"><use href="#i-remote"/></svg><span><b>デスクと協力者</b><small>配信をPCとスマホから手元で操作</small></span></a><a href="../try/">デモ</a><a href="../pricing/">料金</a><a href="../help/">ヘルプ</a><a href="../download/">ダウンロード</a></div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<header class="page-head wrap"><h1>無料版とPROに含まれる機能</h1><p class="lead">アプリの全機能を1つの表にまとめました。「i」のマークを押すと、その機能の説明が出ます。</p></header>
+<section class="wrap cmp-wrap">
+  <label class="only"><button type="button" class="tg flat" role="switch" aria-checked="false" id="onlyDiff" aria-label="違いだけ表示"><i></i></button>違いだけ表示</label>
+  <table class="grid-table cmp full" id="cmpTable">
+    <thead><tr><td></td><th scope="col">無料<small>$0</small></th><th scope="col">PRO<small>$10 / 月</small></th></tr></thead>
+    <tbody style="--hue:#fb923c">
+      <tr class="grp"><th colspan="3" scope="rowgroup">プラットフォームと接続</th></tr>
+      <tr class=same><th scope="row"><span>TikTok LIVE</span><button type="button" class="info" aria-expanded="false" aria-controls="x-tt" aria-label="TikTok LIVE. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-tt" hidden><td colspan="3"><p>配信のギフト、いいね、フォロー、シェア、チャット。必要なのはTikTokの名前だけで、パスワードは不要です。</p></td></tr>
+      <tr><th scope="row"><span>Twitch, Kick, YouTube</span><button type="button" class="info" aria-expanded="false" aria-controls="x-tky" aria-label="Twitch, Kick, YouTube. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-tky" hidden><td colspan="3"><p>これらのプラットフォームのチャット、Bits、Kicks、Super Chat、サブスク、レイドで同じアラートが動きます。全部同時に接続できます。</p></td></tr>
+      <tr><th scope="row"><span>DonatelloとDonatikの寄付</span><button type="button" class="info" aria-expanded="false" aria-controls="x-don" aria-label="DonatelloとDonatikの寄付. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-don" hidden><td colspan="3"><p>寄付でアラート、音、シーンが動き、チャットにも表示され、読み上げられます。金額ごとに別のトリガーを作れます。</p></td></tr>
+      <tr><th scope="row"><span>OBSの接続</span><button type="button" class="info" aria-expanded="false" aria-controls="x-obs" aria-label="OBSの接続. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>1</td><td>無制限</td></tr>
+      <tr class="info-row" id="x-obs" hidden><td colspan="3"><p>接続を通じて、アプリがOBSのシーンやソースを切り替えます。OBSが複数のパソコンで動く場合は複数必要です。リンクで表示するアラートに接続は要りません。</p></td></tr>
+    </tbody>
+    <tbody style="--hue:#a78bfa">
+      <tr class="grp"><th colspan="3" scope="rowgroup">トリガーとアラート</th></tr>
+      <tr><th scope="row"><span>ギフトのトリガー</span><button type="button" class="info" aria-expanded="false" aria-controls="x-gifts" aria-label="ギフトのトリガー. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>5</td><td>無制限</td></tr>
+      <tr class="info-row" id="x-gifts" hidden><td colspan="3"><p>選んだギフトで、アラート、音、OBSのシーン、ゲームのキーが動きます。コンボは数字が増える1つのアラートになります。</p></td></tr>
+      <tr><th scope="row"><span>アラートかサウンド付きのトリガー</span><button type="button" class="info" aria-expanded="false" aria-controls="x-media" aria-label="アラートかサウンド付きのトリガー. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>3</td><td>無制限</td></tr>
+      <tr class="info-row" id="x-media" hidden><td colspan="3"><p>画像、動画、文字を出したり音を鳴らしたりできるギフトトリガーの数です。いいね、フォロー、チャットの言葉にこの上限はありません。</p></td></tr>
+      <tr><th scope="row"><span>その他すべてのギフト</span><button type="button" class="info" aria-expanded="false" aria-controls="x-all" aria-label="その他すべてのギフト. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-all" hidden><td colspan="3"><p>専用のトリガーがないギフトすべてに使う共通トリガーです。</p></td></tr>
+      <tr><th scope="row"><span>チャットの言葉トリガー</span><button type="button" class="info" aria-expanded="false" aria-controls="x-words" aria-label="チャットの言葉トリガー. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>2</td><td>無制限</td></tr>
+      <tr class="info-row" id="x-words" hidden><td colspan="3"><p>視聴者が言葉や「!ダンス」のようなコマンドを書くと動きます。間隔を空けたり、複数の視聴者が書くまで待ったりできます。</p></td></tr>
+      <tr class=same><th scope="row"><span>いいね、フォロー、シェア</span><button type="button" class="info" aria-expanded="false" aria-controls="x-likes" aria-label="いいね、フォロー、シェア. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-likes" hidden><td colspan="3"><p>決めた数のいいね、新しいフォロワー、配信のシェアで動くトリガーです。</p></td></tr>
+      <tr class=same><th scope="row"><span>いいね抽選</span><button type="button" class="info" aria-expanded="false" aria-controls="x-draw" aria-label="いいね抽選. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-draw" hidden><td colspan="3"><p>いいねが決めた数に達すると、選んでおいたギフトの中からアプリが1つを抽選して動かします。</p></td></tr>
+      <tr class=same><th scope="row"><span>シールド</span><button type="button" class="info" aria-expanded="false" aria-controls="x-guard" aria-label="シールド. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-guard" hidden><td colspan="3"><p>選んだギフトが、ほかのトリガーをたとえば1分間止めます。その間のギフトは失われません。</p></td></tr>
+      <tr class=same><th scope="row"><span>無操作タイマー</span><button type="button" class="info" aria-expanded="false" aria-controls="x-idle" aria-label="無操作タイマー. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-idle" hidden><td colspan="3"><p>数分間いいねが1つも来ないと、予備のシーンや画像が出ます。最初のいいねで元に戻ります。</p></td></tr>
+      <tr><th scope="row"><span>時間制の効果</span><button type="button" class="info" aria-expanded="false" aria-controls="x-fx" aria-label="時間制の効果. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-fx" hidden><td colspan="3"><p>ギフトで一定時間、キーが使えなくなったり、マウスの速さや声が変わったりします。配信には残り時間が出ます。</p></td></tr>
+    </tbody>
+    <tbody style="--hue:#60a5fa">
+      <tr class="grp"><th colspan="3" scope="rowgroup">オーバーレイ</th></tr>
+      <tr class=same><th scope="row"><span>オーバーレイのキャンバス</span><button type="button" class="info" aria-expanded="false" aria-controls="x-canvas" aria-label="オーバーレイのキャンバス. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-canvas" hidden><td colspan="3"><p>アラート、目標、チャット、ウィジェットを1つの画面でマウスで動かせます。OBSやLIVE Studioに追加するリンクは1つだけです。</p></td></tr>
+      <tr><th scope="row"><span>投票</span><button type="button" class="info" aria-expanded="false" aria-controls="x-polls" aria-label="投票. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>1</td><td>無制限</td></tr>
+      <tr class="info-row" id="x-polls" hidden><td colspan="3"><p>視聴者がチャットで数字、言葉、ギフトを使って投票し、配信でバーが伸びます。数字は用意できる投票の数です。</p></td></tr>
+      <tr><th scope="row"><span>投票: 画像と勝者のトリガー</span><button type="button" class="info" aria-expanded="false" aria-controls="x-pollpro" aria-label="投票: 画像と勝者のトリガー. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-pollpro" hidden><td colspan="3"><p>投票に画像を付けられ、勝った選択肢が選んだトリガーを動かします。</p></td></tr>
+      <tr><th scope="row"><span>配信目標</span><button type="button" class="info" aria-expanded="false" aria-controls="x-goals" aria-label="配信目標. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>1</td><td>無制限</td></tr>
+      <tr class="info-row" id="x-goals" hidden><td colspan="3"><p>コイン、いいね、フォロー、決めたギフトで配信のバーが伸びます。寄付の目標はPROの機能です。</p></td></tr>
+      <tr><th scope="row"><span>ラッキーホイール</span><button type="button" class="info" aria-expanded="false" aria-controls="x-wheels" aria-label="ラッキーホイール. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>1</td><td>無制限</td></tr>
+      <tr class="info-row" id="x-wheels" hidden><td colspan="3"><p>ギフト、チャットの言葉、自分のボタンでホイールが回ります。区画ごとに確率とトリガーを決められます。</p></td></tr>
+      <tr class=same><th scope="row"><span>いいねのバーと上位</span><button type="button" class="info" aria-expanded="false" aria-controls="x-top" aria-label="いいねのバーと上位. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-top" hidden><td colspan="3"><p>抽選まであと何いいねかをバーで、活発な視聴者をランキングで見せます。</p></td></tr>
+      <tr><th scope="row"><span>サブアソンタイマー</span><button type="button" class="info" aria-expanded="false" aria-controls="x-timer" aria-label="サブアソンタイマー. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-timer" hidden><td colspan="3"><p>配信終了までのカウントダウンです。視聴者がギフト、サブスク、いいね、寄付で延ばします。</p></td></tr>
+      <tr><th scope="row"><span>テロップ</span><button type="button" class="info" aria-expanded="false" aria-controls="x-ticker" aria-label="テロップ. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-ticker" hidden><td colspan="3"><p>決めた時刻やトリガーの後に、文字が配信の上を流れます。ギフトのお礼などに使えます。</p></td></tr>
+      <tr><th scope="row"><span>統合チャットのオーバーレイ</span><button type="button" class="info" aria-expanded="false" aria-controls="x-chatov" aria-label="統合チャットのオーバーレイ. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-chatov" hidden><td colspan="3"><p>全プラットフォームのメッセージを視聴者に見せます。大きさ、行数、表示時間は自由に決められます。</p></td></tr>
+      <tr><th scope="row"><span>Blur</span><button type="button" class="info" aria-expanded="false" aria-controls="x-blur" aria-label="Blur. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-blur" hidden><td colspan="3"><p>ショートカット1つで、視聴者に見える配信全体をぼかします。パスワードを入力するときなどに。自分のモニターはそのままです。</p></td></tr>
+    </tbody>
+    <tbody style="--hue:#38d9f5">
+      <tr class="grp"><th colspan="3" scope="rowgroup">チャットと読み上げ</th></tr>
+      <tr class=same><th scope="row"><span>アプリ内のチャット</span><button type="button" class="info" aria-expanded="false" aria-controls="x-feed" aria-label="アプリ内のチャット. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-feed" hidden><td colspan="3"><p>メッセージ、ギフト、フォローをアプリの画面で1つにまとめて表示します。OBSの中にも固定できます。</p></td></tr>
+      <tr><th scope="row"><span>チャット読み上げ</span><button type="button" class="info" aria-expanded="false" aria-controls="x-tts" aria-label="チャット読み上げ. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>Microsoftの声</td><td>加えてGoogle、ElevenLabsの声</td></tr>
+      <tr class="info-row" id="x-tts" hidden><td colspan="3"><p>コメントを読み上げ、リンクやNGワードは飛ばします。GoogleとElevenLabsの声には自分のキーが必要です。</p></td></tr>
+      <tr><th scope="row"><span>声の変更とマイクの設定</span><button type="button" class="info" aria-expanded="false" aria-controls="x-voice" aria-label="声の変更とマイクの設定. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-voice" hidden><td colspan="3"><p>9種類の声の効果、ノイズ除去、マイクの音量と音質。声はリンクで配信に届き、ドライバーは不要です。</p></td></tr>
+      <tr><th scope="row"><span>ほかのパソコンのマイク</span><button type="button" class="info" aria-expanded="false" aria-controls="x-mic" aria-label="ほかのパソコンのマイク. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-mic" hidden><td colspan="3"><p>ゲームと配信が別のパソコンなら、声を家のネットワークで送ります。2台目にPROは不要です。</p></td></tr>
+    </tbody>
+    <tbody style="--hue:#2dd4a7">
+      <tr class="grp"><th colspan="3" scope="rowgroup">デスクと協力者</th></tr>
+      <tr><th scope="row"><span>スマホリモコン</span><button type="button" class="info" aria-expanded="false" aria-controls="x-remote" aria-label="スマホリモコン. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td>Wi-Fi</td><td>インターネット経由も</td></tr>
+      <tr class="info-row" id="x-remote" hidden><td colspan="3"><p>手伝う人がスマホでリンクを開き、投票、ホイール、トリガーを動かします。インターネット経由なら別の街からでも使え、リンクは変わりません。</p></td></tr>
+      <tr class=same><th scope="row"><span>スーパー管理者</span><button type="button" class="info" aria-expanded="false" aria-controls="x-super" aria-label="スーパー管理者. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-super" hidden><td colspan="3"><p>信頼できる手伝いの人が、スマホからトリガーやウィジェットを作成・変更できます。あなたのキーやパスワードは見えません。</p></td></tr>
+      <tr class=same><th scope="row"><span>ショートカットキーとStream Deck</span><button type="button" class="info" aria-expanded="false" aria-controls="x-keys" aria-label="ショートカットキーとStream Deck. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="yes" title="はい"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row same" id="x-keys" hidden><td colspan="3"><p>投票とホイールは、ゲーム中でもショートカットキーで、またはStream Deckのボタンで始められます。</p></td></tr>
+      <tr><th scope="row"><span>設定のプロファイル</span><button type="button" class="info" aria-expanded="false" aria-controls="x-prof" aria-label="設定のプロファイル. これは何？"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button></th><td><i class="no" title="いいえ"></i></td><td><i class="yes" title="はい"></i></td></tr>
+      <tr class="info-row" id="x-prof" hidden><td colspan="3"><p>ゲームごとなど、複数の設定を保存しておけます。数回のクリックで切り替わります。</p></td></tr>
+    </tbody>
+  </table>
+  <div class="cta"><a class="btn primary" href="https://www.creem.io/payment/prod_2PV4Jxq6jdBySrcQB2GQqz">PROを月額10ドルで購入</a><a class="btn" href="../download/">無料でダウンロード</a></div>
+  <p class="fine">いつでも解約可能。1つのキーでPC 1台。 <a href="../pricing/">お支払いについて</a></p>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand"><a class="brand" href="../" aria-label="Triggera"><img src="../../img/logo.svg" alt="" width="32" height="32"><span class="wordmark" aria-hidden="true">tr<i class="ti"></i>ggera</span></a>
+        <p>© 2026 Triggera<br><a href="mailto:support@triggera.stream">support@triggera.stream</a></p></div>
+      <nav aria-label="機能"><h2>機能</h2><a href="../triggers/">トリガーとアラート</a><a href="../overlays/">オーバーレイ</a><a href="../chat/">チャットと読み上げ</a><a href="../twitch-kick-youtube/">Twitch, Kick, YouTube</a><a href="../effects/">時間制の効果</a><a href="../remote/">デスクと協力者</a></nav>
+      <nav aria-label="アプリ"><h2>アプリ</h2><a href="../try/">デモ</a><a href="../pricing/">料金</a><a href="../compare/">くわしい比較</a><a href="../help/">ヘルプ</a><a href="../download/">ダウンロード</a></nav>
+      <nav aria-label="規約"><h2>規約</h2><a href="../../terms.html">利用規約</a><a href="../../privacy.html">プライバシー</a><a href="../../refund.html">返金</a></nav>
+    </div>
+    <nav class="langs" aria-label="言語"><a href="../../uk/compare/" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../../compare/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../es/compare/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../ru/compare/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../../kk/compare/" hreflang="kk" lang="kk" data-lang="kk">Қазақша</a><a href="../../fr/compare/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../it/compare/" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../../pt/compare/" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../../de/compare/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../pl/compare/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../lt/compare/" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../../lv/compare/" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../../ja/compare/" hreflang="ja" lang="ja" data-lang="ja" aria-current=true>日本語</a><a href="../../zh/compare/" hreflang="zh" lang="zh" data-lang="zh">中文</a><a href="../../ko/compare/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+    <p class="disclaimer">TikTok、TikTok LIVE Studio、OBS Studio、Twitch、Kick、YouTube、Google、ElevenLabsは各所有者の商標です。本アプリはこれらの企業と提携しておらず、承認も受けていません。</p>
+  </div>
+</footer>
+
+<script defer src="../../app.js?v=a9fa007d"></script>
+</body>
+</html>
