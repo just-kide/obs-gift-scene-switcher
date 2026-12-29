@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=ca446a40"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=9d8a3d30"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -19,6 +19,8 @@
   #who { color: #9aa0aa; font-size: 14px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #dot { width: 10px; height: 10px; border-radius: 50%; background: #f87171; flex: none; }
   #dot.on { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+  #offline { position: sticky; top: 8px; z-index: 5; margin-bottom: 12px; padding: 11px 14px; border-radius: 12px; background: #7f1d1d; color: #fee2e2; font-weight: 600; text-align: center; }
+  #offline[hidden] { display: none; }
   section.card { background: #15161f; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
   h2 { font-size: 15px; margin: 0 0 8px; color: #c4c7d0; font-weight: 700; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
@@ -97,15 +99,25 @@
   .act-in { padding-bottom: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chips button { flex: 0 0 auto; min-height: 40px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
-  .look { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 176px; padding: 26px 12px 14px; border-radius: 14px; text-align: center; overflow: hidden;
-          background: radial-gradient(90% 80% at 85% 0, #46307f 0, transparent 70%), radial-gradient(80% 80% at 0 100%, #5d2450 0, transparent 70%), #171327; }
-  .look small { position: absolute; left: 10px; top: 8px; color: rgba(255,255,255,0.6); font-size: 12px; }
-  .look img, .look video { max-width: 60%; max-height: 110px; }
-  .look .gift { width: 64px; height: 64px; object-fit: contain; font-size: 52px; line-height: 64px; }
-  .look .ava { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #7c5cff, #ff3b7a); }
-  .look b, .look span { text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; overflow-wrap: anywhere; }
-  .look b { font-size: 20px; }
-  .look span { font-size: 16px; font-weight: 700; }
+  .stage { position: relative; width: min(100%, 300px); margin: 0 auto; border-radius: 14px; overflow: hidden; user-select: none; -webkit-user-select: none;
+           background: radial-gradient(90% 60% at 85% 0, #46307f 0, transparent 70%), radial-gradient(80% 60% at 0 100%, #5d2450 0, transparent 70%), #171327; border: 1px solid rgba(255,255,255,.1); }
+  .st { position: absolute; transform: translate(-50%, -50%); touch-action: none; cursor: grab; }
+  .st.sel { outline: 2px solid #a78bfa; outline-offset: 4px; border-radius: 4px; z-index: 2; }
+  .st img, .st video { display: block; width: 100%; pointer-events: none; }
+  .st .ava { width: 100%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(135deg, #7c5cff, #ff3b7a); }
+  .st .nopic { width: 100%; aspect-ratio: 1; display: grid; place-items: center; container-type: inline-size; font-size: 40px; border-radius: 12px; background: rgba(255,255,255,.08); }
+  .st.txt { width: max-content; max-width: 92%; text-align: center; line-height: 1.2; overflow-wrap: anywhere; }
+  .st.box { display: grid; place-items: center; padding: 2px; border-radius: 8px; background: rgba(124,92,255,.35); border: 1px solid rgba(255,255,255,.35); font-size: 11px; font-weight: 700; line-height: 1.15; text-align: center; overflow: hidden; }
+  .stage-tools { margin: 10px auto 0; padding: 10px 14px 14px; border-radius: 14px; background: #1c1e2a; } .stage-tools b { font-size: 14px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fld input[type="color"] { padding: 4px; height: 52px; cursor: pointer; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; } .pills label { position: relative; display: flex; cursor: pointer; }
+  .pills input { position: absolute; opacity: 0; width: 100%; height: 100%; } .pills span { padding: 11px 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; font-weight: 600; font-size: 15px; color: #9aa0aa; }
+  .pills input:checked + span { background: #2d2560; border-color: #7c5cff; color: #fff; } .pills input:focus-visible + span { outline: 2px solid #a78bfa; outline-offset: 2px; }
+  .chk small { display: block; margin-top: 2px; color: #9aa0aa; font-size: 13px; font-weight: 400; line-height: 1.35; } .chk { padding: 6px 0; }
+  textarea { width: 100%; font: inherit; font-size: 16px; color: #f1f2f6; background: #0f1017; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px; resize: vertical; }
+  details.more { margin-top: 14px; border-top: 1px solid rgba(255,255,255,.1); } details.more > summary { padding: 14px 0; font-weight: 700; cursor: pointer; min-height: 52px; }
+  .rowx-in { margin: 0 0 14px; padding: 2px 14px 14px; border-radius: 12px; background: #15161f; } .item .nm small:empty { display: none; }
   .file { display: flex; align-items: center; gap: 8px; }
   .file > div { flex: 1; min-width: 0; font-size: 14px; color: #c4c7d0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .file button { flex: none; font-size: 15px; }
@@ -122,14 +134,16 @@
 </head>
 <body>
 <header><span class="logo">Triggera</span><span id="who">Пульт</span><span id="dot" title="Связь с программой"></span></header>
+<div id="offline" role="status" hidden>Нет связи с программой</div>
 <div id="fatal"><b>🔒</b><span id="fatalText"></span></div>
-<div id="tabs" role="tablist" hidden><button type="button" role="tab" id="tabRun" aria-selected="true">Пульт</button><button type="button" role="tab" id="tabMake" aria-selected="false">Создать</button></div>
+<div id="tabs" role="tablist" hidden><button type="button" role="tab" id="tabRun" aria-selected="true">Пульт</button><button type="button" role="tab" id="tabMake" aria-selected="false">Настройка</button></div>
 <main id="main"></main>
 <div id="maker" hidden></div>
 <div id="toast" role="status"></div>
 <script>
 const T = window.T || function (s) { let v = String(s); for (let i = 1; i < arguments.length; i++) v = v.split('{' + (i - 1) + '}').join(arguments[i]); return v; };
-const KEY = new URLSearchParams(location.search).get('k') || '';
+const NET = window.remoteNet || null;
+const KEY = NET ? NET.key : new URLSearchParams(location.search).get('k') || '';
 let state = null, sig = '', stopped = false, failures = 0, clock = null, toastTimer = null, tickTimer = null, inflight = false;
 
 function $(id) { return document.getElementById(id); }
@@ -165,8 +179,12 @@ function fatal(msg) {
 }
 
 async function call(path, body) {
-  const res = await fetch(path, {method: 'POST', cache: 'no-store', headers: {'Content-Type': 'application/json'},
-                                 body: JSON.stringify(Object.assign({k: KEY}, body || {}))});
+  let res = null;
+  try {
+    res = NET ? await NET.call(path, body)
+      : await fetch(path, {method: 'POST', cache: 'no-store', headers: {'Content-Type': 'application/json'},
+                           body: JSON.stringify(Object.assign({k: KEY}, body || {}))});
+  } catch (e) { throw new Error(T('Нет связи с программой')); }
   let data = null;
   try { data = await res.json(); } catch (e) {}
   if (!res.ok) {
@@ -200,7 +218,7 @@ function section(icon, title) {
 
 function structure(s) {
   return JSON.stringify([s.perms, s.owner, s.name, (s.polls || []).map(p => p.id + p.question), (s.wheels || []).map(w => w.id + w.title),
-    (s.goals || []).map(g => g.id + g.title), (s.triggers || []).map(t => t.gift + t.title), s.timer ? (s.timer.reason || '') : null]);
+    (s.goals || []).map(g => g.id + g.title), (s.triggers || []).map(t => t.gift + t.title), s.timer ? (s.timer.reason || '') : null, s.blur ? s.blur.reason || '' : null, s.ticker ? s.ticker.reason || '' : null]);
 }
 
 function build(s) {
@@ -208,6 +226,13 @@ function build(s) {
   if (!s.perms.length) {
     $('main').appendChild(h('div', 'empty', T('Стример не включил для этой ссылки ни одной кнопки.')));
     return;
+  }
+  // First: when something must not be seen, there is no time to look for it.
+  if (s.blur && !s.blur.reason) {
+    const c = section('🌫', 'Blur');
+    const st = h('div', 'status'); st.id = 'blurStatus'; c.appendChild(st);
+    const b = btn('', '', () => act(state.blur.on ? 'blur_off' : 'blur_on')); b.id = 'blurToggle';
+    c.appendChild(h('div', 'row')).appendChild(b);
   }
   if (s.polls) {
     const c = section('🗳', T('Голосование'));
@@ -286,6 +311,13 @@ function build(s) {
       c.appendChild(box);
     });
   }
+  if (s.ticker && !s.ticker.reason) {
+    const c = section('📜', T('Бегущая строка'));
+    const st = h('div', 'status'); st.id = 'tickerStatus'; c.appendChild(st);
+    const row = h('div', 'row');
+    row.append(btn('▶ ' + T('Показать сейчас'), 'primary', () => act('ticker_show')), btn(T('Убрать'), '', () => act('ticker_hide')));
+    c.appendChild(row);
+  }
   if (s.triggers) {
     const c = section('⚡', T('Триггеры'));
     if (!s.triggers.length) c.appendChild(h('div', 'empty', T('Триггеров подарков пока нет.')));
@@ -313,6 +345,12 @@ function drawClock() {
 }
 
 function update(s) {
+  if (s.blur && $('blurToggle')) {
+    $('blurToggle').textContent = s.blur.on ? T('Выключить Blur') : T('Включить Blur');
+    $('blurToggle').classList.toggle('danger', s.blur.on);
+    $('blurStatus').textContent = (s.blur.on ? s.blur.open ? T('Blur включён: зрители не видят эфир.') : T('Blur включён, но его слой не открыт в LIVE Studio или OBS. Зрители всё видят!') : T('выключен')) + (!s.blur.on && !s.blur.open ? ' · ' + T('Слой ещё не открыт') : '');
+  }
+  if (s.ticker && $('tickerStatus')) $('tickerStatus').textContent = s.ticker.text ? T('идёт') + ': ' + s.ticker.text : T('не идёт');
   if (s.poll && $('pollStatus')) {
     const p = s.poll;
     let text = T('Голосование не идёт');
@@ -372,6 +410,11 @@ function render() {
   renderMaker(s);
 }
 
+function linked(on) {
+  $('dot').classList.toggle('on', on);
+  $('offline').hidden = on;
+}
+
 async function tick() {
   if (stopped || inflight) return;
   inflight = true;
@@ -379,37 +422,78 @@ async function tick() {
   try {
     state = await call('/api/remote/state');
     failures = 0;
-    $('dot').classList.add('on');
+    linked(true);
     render();
   } catch (e) {
     if (e.status === 403) { inflight = false; fatal(e.message); return; }
     failures++;
-    if (failures > 1) $('dot').classList.remove('on');
-    // Over the internet the address changes when the program is restarted:
-    // the permanent link's page waits for the new one and opens it.
-    if (failures >= 6 && state && state.link) { stopped = true; location.replace(state.link + '.' + KEY); return; }
+    if (failures > 1) linked(false);
   }
   inflight = false;
   tickTimer = setTimeout(tick, document.hidden ? 5000 : 1500);
 }
 
 
-// ===== «Суперадмин»: new triggers and activities from the phone =============
+// ===== «Суперадмин»: every trigger and widget from the phone ===============
+// What a form has besides the main things comes described by the program
+// (remote_editor.FIELDS), so nothing the streamer has is missing here.
 const KINDS = {
-  gift: ['🎁', 'Подарок'], chat: ['💬', 'Слово в чате'], like: ['❤️', 'Лайки'],
+  gift: ['🎁', 'Подарок'], chat: ['💬', 'Слово в чате'], like: ['❤️', 'Лайки'], platform: ['💸', 'Событие платформы'],
   poll: ['🗳', 'Голосование'], wheel: ['🎡', 'Колесо удачи'], goal: ['🎯', 'Цель эфира'],
+  follow: ['👤', 'Новый подписчик'], share: ['🔁', 'Репост эфира'], guard: ['🛡', 'Защита'], random: ['🎲', 'Розыгрыш по лайкам'], idle: ['⏱', 'Нет лайков'],
+  timer: ['⏳', 'Сабатон-таймер'], ticker: ['📜', 'Бегущая строка'], blur: ['🌫', 'Blur'], chatbox: ['🗨', 'Оверлей чата'], overlay: ['🖼', 'Расположение на экране'],
+};
+const MADE = ['gift', 'chat', 'like', 'platform', 'poll', 'wheel', 'goal'];  // any number of these; one of each of the rest
+const TRIGGER_KINDS = ['gift', 'chat', 'like', 'platform', 'follow', 'share', 'guard', 'random', 'idle'];
+const WIDGET_KINDS = ['poll', 'wheel', 'goal', 'timer', 'ticker', 'blur', 'chatbox', 'overlay'];
+const PLATFORM_UI = {
+  twitch: {label: 'Twitch', events: {
+    bits: {short: 'Bits', label: 'Bits', amount: 'от скольких Bits (пусто — любые)'},
+    sub: {short: 'Подписка', label: 'Подписка или продление', amount: 'от скольких месяцев (пусто — любая)'},
+    gift_sub: {short: 'Подарочные подписки', label: 'Подарочные подписки', amount: 'от скольких подписок за раз'},
+    raid: {short: 'Рейд', label: 'Рейд', amount: 'от скольких зрителей (пусто — любой)'},
+    follow: {short: 'Фоллоу', label: 'Фоллоу (нужен вход через Twitch)'},
+    reward: {short: 'Награда за баллы канала', label: 'Награда за баллы канала (нужен вход)', name: 'название награды (пусто — любая)'},
+  }},
+  kick: {label: 'Kick', events: {
+    kicks: {short: 'Kicks (подарки)', label: 'Kicks (подарки)', amount: 'от скольких Kicks (пусто — любые)', name: 'название подарка (пусто — любой)'},
+    sub: {short: 'Подписка', label: 'Подписка или продление', amount: 'от скольких месяцев (пусто — любая)'},
+    gift_sub: {short: 'Подарочные подписки', label: 'Подарочные подписки', amount: 'от скольких подписок за раз'},
+    reward: {short: 'Награда за баллы канала', label: 'Награда за баллы канала', name: 'название награды (пусто — любая)'},
+  }},
+  youtube: {label: 'YouTube', events: {
+    superchat: {short: 'Super Chat', label: 'Super Chat и Super Sticker', amount: 'от скольких гривен (по курсу НБУ; пусто — любой)'},
+    gift: {short: 'Подарок', label: 'Подарок (Jewels)', name: 'название подарка, как в чате, напр. Sparkles (пусто — любой)'},
+    member: {short: 'Спонсорство', label: 'Новый спонсор или продление', amount: 'от скольких месяцев (пусто — любой)'},
+    gift_member: {short: 'Подарочные спонсорства', label: 'Подарочные спонсорства', amount: 'от скольких за раз'},
+  }},
+  donatello: {label: 'Donatello', events: {
+    donation: {short: 'Донат', label: 'Донат', amount: 'от скольких гривен (пусто — любой)'},
+  }},
+  donatik: {label: 'Donatik', events: {
+    donation: {short: 'Донат', label: 'Донат', amount: 'от скольких гривен (пусто — любой)'},
+  }},
 };
 const GOALS = [['coins', 'Монеты TikTok'], ['likes', 'Лайки'], ['follows', 'Фоллоу'], ['subs', 'Подписки'], ['gift', 'Подарок'], ['donations', 'Донаты, ₴']];
 const MATCHES = [['word', 'Целое слово или фраза'], ['contains', 'Часть слова (кот — сработает и на «котик»)'], ['exact', 'Сообщение целиком, без других слов'], ['starts', 'Сообщение начинается с (для команд вида !танец)']];
 const EFFECTS = [['key', 'Запретить клавишу'], ['mouse_slow', 'Сделать мышь медленной'], ['mouse_fast', 'Сделать мышь быстрой'],
-  ['voice_robot', 'Голос робота'], ['voice_chipmunk', 'Голос бурундука'], ['voice_echo', 'Эхо в голосе']];
-const isTrigger = kind => kind === 'gift' || kind === 'chat' || kind === 'like';
+  ['voice_robot', 'Голос робота'], ['voice_chipmunk', 'Голос бурундука'], ['voice_giant', 'Голос великана'], ['voice_demon', 'Голос демона'],
+  ['voice_alien', 'Голос пришельца'], ['voice_radio', 'Голос по рации'], ['voice_underwater', 'Голос под водой'], ['voice_stutter', 'Заикание'], ['voice_echo', 'Эхо в голосе']];
+const isTrigger = kind => TRIGGER_KINDS.includes(kind);
 const layers = [];  // open sheets, the phone's «back» closes the top one
-let tab = 'run', makerSig = null, giftList = null;
+let tab = 'run', makerSig = null, giftList = null, makerFind = '';
 
 function own(el) { el.setAttribute('data-no-i18n', ''); return el; }  // somebody's own words: never translated
 function kindName(kind) { return T(KINDS[kind][1]); }
-function itemName(it) { return it.title || (it.kind === 'like' ? T('{0} лайков', fmt(it.likes)) : kindName(it.kind)); }
+function itemName(it) {
+  if (it.title) return it.title === '*' ? T('Все остальные подарки') : it.title;
+  if (it.kind === 'like') return T('{0} лайков', fmt(it.likes));
+  if (it.event) {
+    const at = it.event.split(':'), p = PLATFORM_UI[at[0]], e = p && p.events[at[1]];
+    return (p ? p.label : at[0]) + ': ' + (e ? T(e.short) : at[1]) + (it.name ? ' «' + it.name + '»' : '') + (it.min > 0 ? ' ' + T('от {0}', it.min) : '');
+  }
+  return kindName(it.kind);
+}
 
 function showTab(name) {
   tab = name;
@@ -431,32 +515,50 @@ function renderMaker(s) {
   const next = JSON.stringify([c.kinds, c.items]);
   if (next === makerSig) return;
   makerSig = next;
-  const box = $('maker');
+  drawMaker(c);
+}
+
+function drawMaker(c) {
+  const box = $('maker'), at = window.scrollY;
   box.innerHTML = '';
   const add = h('section', 'card');
   add.appendChild(h('h2', '', T('Что создать?')));
   const grid = h('div', 'kinds');
-  c.kinds.forEach(kind => {
+  c.kinds.filter(kind => MADE.includes(kind)).forEach(kind => {
     const b = btn('', '', () => openMaker(kind));
     b.dataset.kind = kind;
     b.append(h('i', '', KINDS[kind][0]), h('span', '', kindName(kind)));
     grid.appendChild(b);
   });
-  add.append(grid, h('p', 'hint', T('Всё созданное сразу появляется у стримера и начинает работать.')));
+  add.append(grid, h('p', 'hint', T('Всё сохранённое сразу появляется у стримера и начинает работать.')));
   box.appendChild(add);
-  const list = h('section', 'card');
-  list.appendChild(h('h2', '', T('Создано с пульта')));
-  if (!c.items.length) list.appendChild(h('div', 'empty', T('Пока ничего нет. Менять и удалять здесь можно только созданное с пульта.')));
-  c.items.forEach(it => list.appendChild(itemRow(it)));
-  box.appendChild(list);
+  [['⚡ ' + T('Триггеры'), TRIGGER_KINDS, true], ['🧩 ' + T('Виджеты'), WIDGET_KINDS, false]].forEach(part => {
+    const card = h('section', 'card'), rows = h('div'), all = part[1].flatMap(kind => c.items.filter(it => it.kind === kind));
+    card.appendChild(h('h2', '', part[0]));
+    const draw = () => {
+      const q = makerFind.toLowerCase(), found = all.filter(it => !part[2] || !q || (itemName(it) + ' ' + kindName(it.kind)).toLowerCase().includes(q));
+      rows.replaceChildren(...found.map(itemRow));
+      if (!found.length) rows.appendChild(h('div', 'empty', T('Ничего не нашлось')));
+    };
+    if (part[2] && all.length > 8) {
+      const find = input(makerFind, 60, T('Найти триггер'));
+      find.className = 'find'; find.type = 'search'; find.id = 'makerFind';
+      find.addEventListener('input', () => { makerFind = find.value.trim(); draw(); });
+      card.appendChild(find);
+    } else if (part[2]) makerFind = '';
+    draw();
+    card.appendChild(rows);
+    box.appendChild(card);
+  });
+  window.scrollTo(0, at);
 }
 
 function itemRow(it) {
-  const row = h('div', 'item' + (it.on ? '' : ' off')), nm = h('div', 'nm');
-  row.dataset.id = it.id;
-  nm.append(own(h('b', '', itemName(it))), own(h('small', '', kindName(it.kind) + (it.by ? ' · ' + it.by : '') + (it.on ? '' : ' · ' + T('выключен')))));
+  const row = h('div', 'item' + (it.on ? '' : ' off')), nm = h('div', 'nm'), name = itemName(it), one = !MADE.includes(it.kind);
+  row.dataset.id = it.id; row.dataset.kind = it.kind;
+  nm.append(own(h('b', '', name)), own(h('small', '', [one || name === kindName(it.kind) ? '' : kindName(it.kind), it.by ? '📱 ' + it.by : '', it.on ? '' : T('выключен'), it.pro ? 'PRO' : ''].filter(Boolean).join(' · '))));
   row.append(h('i', '', KINDS[it.kind][0]), nm);
-  const small = (sign, name, run) => { const b = btn(sign, '', run); b.setAttribute('aria-label', name); b.title = name; row.appendChild(b); return b; };
+  const small = (sign, label, run) => { const b = btn(sign, '', run); b.setAttribute('aria-label', label); b.title = label; row.appendChild(b); return b; };
   if (isTrigger(it.kind)) small('▶', T('Показать на эфире'), () => runTest(it.kind, it.id));
   if (it.run) small('▶', T('Запустить'), () => act(it.kind === 'poll' ? 'poll_start' : 'wheel_spin', it.run));
   small('✎', T('Изменить'), () => openMaker(it.kind, it.id));
@@ -564,6 +666,10 @@ function repeat(values, min, max, size, placeholder, addText) {
 function words(text) { return text.split(',').map(s => s.trim()).filter(Boolean); }
 
 function upload(kind, file, progress) {
+  if (NET) return NET.upload(kind, file, progress).catch(() => { throw new Error(T('Нет связи с программой')); }).then(r => {
+    if (r.status === 200 && r.body.file) return r.body.file;
+    throw new Error(typeof r.body.detail === 'string' ? T(r.body.detail) : T('Ошибка {0}', r.status));
+  });
   return new Promise((done, fail) => {
     const x = new XMLHttpRequest();
     x.open('POST', '/api/remote/upload?kind=' + kind + '&name=' + encodeURIComponent(file.name));
@@ -615,17 +721,17 @@ async function gifts() {
   if (!giftList) giftList = await call('/api/remote/gifts');
   return giftList;
 }
-function giftPick(name, ids, onChange, optional) {
-  const el = btn('', 'pick', () => openGifts(g => { set(g); onChange(); }, optional && value.name));
+function giftPick(name, ids, onChange, optional, any) {
+  const el = btn('', 'pick', () => openGifts(g => { set(g); onChange(); }, optional && value.name, any));
   const value = {el: el, name: '', ids: [], img: ''};
   function set(g) {
     value.name = g ? g.name : ''; value.ids = g ? g.ids || [] : []; value.img = g ? g.img || '' : '';
     el.innerHTML = '';
     if (value.img) { const i = h('img'); i.src = value.img; i.alt = ''; i.referrerPolicy = 'no-referrer'; el.appendChild(i); }
-    el.append(value.name ? own(h('span', '', value.name)) : h('span', '', T('Выбрать подарок')), h('b', '', '›'));
+    el.append(value.name === '*' ? h('span', '', '🎁 ' + T('Все остальные подарки')) : value.name ? own(h('span', '', value.name)) : h('span', '', T('Выбрать подарок')), h('b', '', '›'));
   }
   set(name ? {name: name, ids: ids} : null);
-  if (name) {
+  if (name && name !== '*') {
     gifts().then(d => {
       if (value.img || value.name !== name) return;
       const g = d.gifts.concat(d.seen).find(x => (x.ids || []).some(n => (ids || []).includes(n)) || x.name.toLowerCase() === name.toLowerCase());
@@ -634,7 +740,7 @@ function giftPick(name, ids, onChange, optional) {
   }
   return value;
 }
-async function openGifts(done, canClear) {
+async function openGifts(done, canClear, any) {
   const layer = openLayer(T('Какой подарок?')), find = input('', 80, T('Название подарка')), grid = h('div', 'gifts');
   find.className = 'find'; find.type = 'search';
   layer.body.append(find, grid);
@@ -643,6 +749,7 @@ async function openGifts(done, canClear) {
     const q = find.value.trim(), low = q.toLowerCase(), seen = new Set();
     grid.innerHTML = '';
     if (canClear && !q) grid.appendChild(btn(T('Без подарка'), '', () => take(null)));
+    if (any && !q) { const b = btn('', '', () => take({name: '*', ids: []})); b.append(h('i', '', '🎁'), h('span', '', T('Все остальные подарки'))); grid.appendChild(b); }
     const found = d.seen.concat(d.gifts).filter(g => {
       const id = g.name.toLowerCase() + '/' + ((g.ids || [])[0] || '');
       if (seen.has(id) || (low && !g.name.toLowerCase().includes(low))) return false;
@@ -675,83 +782,322 @@ function defaultText(kind) {
   return '{nick}: {message}';
 }
 
+// --- fields described by the program ---
+function makeField(f, sync) {
+  const at = f.v, wrap = (el, read) => ({f: f, el: el, read: read});
+  if (f.t === 'bool') {
+    const c = toggle(T(f.l), at === true);
+    if (f.h) c.el.firstChild.append(h('small', '', T(f.h)));
+    c.box.addEventListener('change', sync);
+    return wrap(c.el, () => c.box.checked);
+  }
+  if (f.t === 'choice') {
+    const e = choice(f.opts, at);
+    e.addEventListener('change', sync);
+    return wrap(fld(T(f.l), e, f.h && T(f.h)), () => e.value);
+  }
+  if (f.t === 'monitor') {
+    const e = h('select');
+    (f.monitors || []).forEach((m, i) => { const o = h('option', '', T('Монитор {0}', i + 1) + ' (' + m[0] + '×' + m[1] + ')'); o.value = i; e.appendChild(o); });
+    if (!f.monitors || !f.monitors[at || 0]) { const o = h('option', '', T('Монитор {0}', (at || 0) + 1)); o.value = at || 0; e.appendChild(o); }
+    e.value = at || 0;
+    return wrap(fld(T(f.l), e), () => Number(e.value));
+  }
+  if (f.t === 'trigger') {
+    const e = h('select'), none = h('option', '', '—');
+    none.value = ''; e.appendChild(none);
+    const list = (state.create || {}).triggers || [];
+    list.concat(at && !list.some(x => x[0].toLowerCase() === at.toLowerCase()) ? [[at, at]] : []).forEach(x => { const o = own(h('option', '', x[1])); o.value = x[0]; e.appendChild(o); });
+    e.value = at || '';
+    if (e.selectedIndex < 0) { const o = Array.from(e.options).find(x => x.value.toLowerCase() === at.toLowerCase()); if (o) o.selected = true; }
+    return wrap(fld(T(f.l), e), () => e.value);
+  }
+  if (f.t === 'set') {
+    const el = h('div', 'fld'), row = h('div', 'pills'), picked = f.none || (at && at.length) ? at || [] : f.opts.map(o => o[0]);
+    f.opts.forEach(o => {
+      const l = h('label'), b = h('input');
+      b.type = 'checkbox'; b.value = o[0]; b.checked = picked.includes(o[0]);
+      if (!f.none) b.addEventListener('change', () => { if (!row.querySelector('input:checked')) b.checked = true; });  // at least one
+      l.append(b, h('span', '', T(o[1])));
+      row.appendChild(l);
+    });
+    el.append(h('span', '', T(f.l)), row);
+    return wrap(el, () => Array.from(row.querySelectorAll('input:checked')).map(b => b.value));
+  }
+  if (f.t === 'gift') {
+    const v = at && typeof at === 'object' ? at : {name: at || '', ids: []}, g = giftPick(v.name, v.ids, () => {}, true), el = h('div', 'fld');
+    el.append(h('span', '', T(f.l)), g.el);
+    return wrap(el, () => ({name: g.name, ids: g.ids}));
+  }
+  if (f.t === 'media') {
+    const m = filePick('media', at, '.png,.jpg,.jpeg,.gif,.webp,.mp4,.webm', T('Своя картинка или видео'), () => {}), el = h('div', 'fld');
+    el.append(h('span', '', T(f.l)), m.el);
+    return wrap(el, () => { if (m.busy) throw new Error(T('Подождите, файл ещё загружается')); return m.file; });
+  }
+  if (f.t === 'color') {
+    const e = h('input'), first = /^#[0-9a-f]{6}$/i.test(at || '') ? at : '#7c5cff';
+    e.type = 'color'; e.value = first;
+    return wrap(fld(T(f.l), e), () => e.value === first ? at || '' : e.value);  // not touched = as it was
+  }
+  if (f.t === 'event') return eventField(f, wrap);
+  let e;
+  if (f.t === 'int' || f.t === 'num') { e = numInput(at, f.min, f.max); if (f.t === 'num') { e.step = 'any'; e.inputMode = 'decimal'; } }
+  else if (f.t === 'area') { e = h('textarea'); e.rows = 4; e.maxLength = f.max; e.value = at || ''; }
+  else e = input(f.t === 'words' ? (at || []).join(', ') : at, f.max || 40, f.t === 'key' ? T('например, ctrl+alt+1') : f.p || '');
+  if (f.t === 'key') { e.autocapitalize = 'none'; e.autocomplete = 'off'; e.spellcheck = false; }
+  return wrap(fld(T(f.l), e, f.h && T(f.h)), () => f.t === 'words' ? words(e.value) : e.value);
+}
+function eventField(f, wrap) {
+  const el = h('div'), e = h('select'), min = numInput(f.v.min || '', 0, 1000000000), name = input(f.v.name, 120);
+  min.step = 'any'; min.inputMode = 'decimal';
+  Object.keys(PLATFORM_UI).forEach(p => {
+    const g = h('optgroup');
+    g.label = PLATFORM_UI[p].label;
+    Object.keys(PLATFORM_UI[p].events).forEach(k => { const o = h('option', '', PLATFORM_UI[p].label + ' — ' + T(PLATFORM_UI[p].events[k].label)); o.value = p + ':' + k; g.appendChild(o); });
+    e.appendChild(g);
+  });
+  e.value = f.v.event;
+  if (e.selectedIndex < 0) e.selectedIndex = 0;
+  const minFld = fld(' ', min), nameFld = fld(' ', name), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const spec = () => { const at = e.value.split(':'); return PLATFORM_UI[at[0]].events[at[1]]; };
+  const draw = () => {
+    const s = spec();
+    minFld.hidden = !s.amount; nameFld.hidden = !s.name;
+    minFld.firstChild.textContent = s.amount ? cap(T(s.amount)) : ''; nameFld.firstChild.textContent = s.name ? cap(T(s.name)) : '';
+  };
+  e.addEventListener('change', draw);
+  draw();
+  el.append(fld(T(f.l), e), minFld, nameFld);
+  return wrap(el, () => ({event: e.value, min: spec().amount ? min.value || 0 : 0, name: spec().name ? name.value : ''}));
+}
+function makeFields(list) {  // {when: [...], more: [...]} of elements, read() of all of them
+  const sync = () => all.forEach(x => { if (x.f.show) { const on = all.find(y => y.f.k === x.f.show[0]); x.el.hidden = !!on && (on.el.hidden || !x.f.show[1].includes(on.read())); } });
+  const all = (list || []).map(f => makeField(f, () => sync()));
+  sync();
+  const els = g => all.filter(x => (x.f.g || 'more') === g).map(x => x.el);
+  return {when: els('when'), more: els('more'), read: () => { const out = {}; all.forEach(x => { out[x.f.k] = x.read(); }); return out; }};
+}
+function folded(title, els) {
+  const d = h('details', 'more');
+  d.append(h('summary', '', title), ...els);
+  return d;
+}
+function rowsField(list, spec, min, max, size, placeholder, addText) {  // variants of a vote, sectors of a wheel
+  const el = h('div'), rows = h('div'), more = btn('+ ' + addText, '', () => { add({}).focus(); });
+  const sync = () => {
+    const all = Array.from(rows.children);
+    all.forEach((r, i) => { r._name.placeholder = T(placeholder, i + 1); r._del.disabled = all.length <= min; });
+    more.hidden = all.length >= max;
+  };
+  function add(v) {
+    const row = h('div', 'rowx'), top = h('div', 'rep'), name = input(v.label, size), box = h('div', 'rowx-in');
+    const parts = makeFields((spec || []).map(f => Object.assign({}, f, {v: v[f.k] == null && f.min != null ? f.min : v[f.k]})));
+    const open = btn('⋯', '', () => { box.hidden = !box.hidden; open.setAttribute('aria-expanded', String(!box.hidden)); }), del = btn('✕', '', () => { row.remove(); sync(); });
+    open.setAttribute('aria-label', T('Ещё настройки')); open.setAttribute('aria-expanded', 'false');
+    del.setAttribute('aria-label', T('Удалить'));
+    box.hidden = true;
+    box.append(...parts.more);
+    top.append(name, open, del);
+    row.append(top, box);
+    row._name = name; row._del = del;
+    row._read = () => Object.assign({label: name.value.trim(), was: v.label || ''}, parts.read());
+    rows.appendChild(row);
+    sync();
+    return name;
+  }
+  list.concat(Array(Math.max(0, min - list.length)).fill({})).forEach(add);
+  el.append(rows, more);
+  return {el: el, values: () => Array.from(rows.children).map(r => r._read()).filter(r => r.label)};
+}
+
+// --- the screen of the stream: elements are dragged with a finger ---
+const FONTS = {'': "'Segoe UI', Arial, sans-serif", impact: "Impact, 'Arial Black', sans-serif", arialblack: "'Arial Black', 'Segoe UI', sans-serif", comic: "'Comic Sans MS', 'Segoe Print', cursive",
+  georgia: "Georgia, 'Times New Roman', serif", mono: "Consolas, 'Courier New', monospace", print: "'Segoe Print', 'Comic Sans MS', cursive"};
+function makeStage(ratio) {
+  const el = h('div'), screen = h('div', 'stage'), size = h('input'), tools = h('div', 'stage-tools'), label = own(h('b')), extra = h('div');
+  let items = [], sel = '', grab = null;
+  screen.style.aspectRatio = ratio;
+  size.type = 'range'; size.step = 0.5;
+  size.setAttribute('aria-label', T('Размер'));
+  tools.append(label, size, extra);
+  el.append(screen, tools);
+  const current = () => items.find(x => x.key === sel);
+  function place(x) {
+    x.node.style.left = x.at.x + '%'; x.node.style.top = x.at.y + '%';
+    x.draw(x.node, x.at[x.by] / 100);
+    x.node.classList.toggle('sel', x.key === sel);
+  }
+  function pick(key) {
+    sel = key;
+    const x = current();
+    tools.hidden = !x;
+    items.forEach(place);
+    extra.replaceChildren();
+    if (!x) return;
+    label.textContent = x.name;
+    size.min = x.min; size.max = x.max; size.value = x.at[x.by];
+    if (x.extra) x.extra(extra, () => place(x));
+  }
+  size.addEventListener('input', () => { const x = current(); if (x) { x.at[x.by] = Number(size.value); place(x); } });
+  screen.addEventListener('pointerdown', e => {
+    const node = e.target.closest('.st'), x = node && items.find(i => i.node === node);
+    if (!x) return;
+    e.preventDefault();
+    if (sel !== x.key) pick(x.key);
+    const r = screen.getBoundingClientRect();
+    grab = {dx: x.at.x - (e.clientX - r.left) / r.width * 100, dy: x.at.y - (e.clientY - r.top) / r.height * 100, id: e.pointerId};
+    screen.setPointerCapture(e.pointerId);
+  });
+  screen.addEventListener('pointermove', e => {
+    const x = grab && e.pointerId === grab.id && current();
+    if (!x) return;
+    const r = screen.getBoundingClientRect(), put = (v, d) => { v = Math.max(0, Math.min(100, v + d)); return Math.abs(v - 50) < 1.5 ? 50 : Math.round(v * 2) / 2; };  // the middle is sticky
+    x.at.x = put((e.clientX - r.left) / r.width * 100, grab.dx); x.at.y = put((e.clientY - r.top) / r.height * 100, grab.dy);
+    place(x);
+  });
+  ['pointerup', 'pointercancel'].forEach(n => screen.addEventListener(n, () => { grab = null; }));
+  return {el: el, screen: screen, set(next) {
+    items = next;
+    screen.replaceChildren(...items.map(x => { x.node = h('div', 'st'); return x.node; }));
+    pick(items.some(x => x.key === sel) ? sel : '');
+  }};
+}
+
+const mediaCopies = {};
+function mediaCopy(name) {  // over the internet the program sends a small copy of its picture
+  mediaCopies[name] = mediaCopies[name] || call('/api/remote/media', {name: name}).then(r => r.image, () => { delete mediaCopies[name]; return ''; });
+  return mediaCopies[name];
+}
+
 function triggerForm(kind, d, box, isNew) {
-  const c = state.create, a = d.alert || {on: true, gift: kind === 'gift', avatar: kind !== 'gift', nick: false, text: defaultText(kind), media: '', seconds: 5};
+  const c = state.create, a = d.alert || {on: isNew, gift: kind === 'gift', avatar: kind !== 'gift', nick: false, text: defaultText(kind), media: '', seconds: 5};
   const s = d.sound || {on: false, file: '', volume: 100}, sc = d.scene || {on: false, name: '', seconds: 5}, k = d.keys || {on: false, combo: '', hold: 0}, fx = d.effect || {on: false, kind: 'key', key: '', raw: false, seconds: 60, label: ''};
+  const line = d.ticker || {on: false, text: '', seconds: 15}, fields = makeFields(d.fields), on = toggle(T('Включён'), d.enabled !== false);
+  const at = Object.assign({media: {x: 50, y: 38, width: 50}, gift: {x: 50, y: 36, size: 24}, avatar: {x: 50, y: 20, size: 16}, nick: {x: 50, y: 52, size: 7}, text: {x: 50, y: 60, size: 4.5}}, JSON.parse(JSON.stringify(a.place || {})));
   let gift = null, list = null, match = null, pause = null, likes = null, media, sound;
+  box.appendChild(on.el);
   if (kind === 'gift') {
-    gift = giftPick(d.gift, d.gift_ids, draw);
+    gift = giftPick(d.gift, d.gift_ids, draw, false, true);
     box.appendChild(fld(T('Когда зритель отправит'), gift.el));
   } else if (kind === 'chat') {
     list = input((d.words || []).join(', '), 1500, T('привет, !танец'));
     match = choice(MATCHES, d.match);
     pause = numInput(d.cooldown == null ? 10 : d.cooldown, 0, 86400);
     box.append(fld(T('Слова или фразы через запятую'), list), fld(T('Как искать'), match), fld(T('Пауза после срабатывания, сек'), pause));
-  } else {
+  } else if (kind === 'like') {
     likes = numInput(d.likes || 1000, 1, 1000000000);
     box.appendChild(fld(T('Сколько лайков набрать за эфир'), likes));
   }
+  box.append(...fields.when);
 
-  const look = h('div', 'look'), text = input(a.text, 200), sec = numInput(a.seconds || '', 1, 90, T('авто'));
+  const stage = makeStage('9 / 16'), text = input(a.text, 200), sec = numInput(a.seconds || '', 1, 90, T('авто'));
   const pic = toggle(T('Картинка подарка'), a.gift), ava = toggle(T('Аватарка'), a.avatar), nick = toggle(T('Ник'), a.nick);
+  const hasGift = kind === 'gift' || kind === 'guard' || !!a.gift;
   function draw() {
     if (!media) return;
-    look.innerHTML = '';
-    look.appendChild(h('small', '', T('Пример')));
-    const g = gift && gift.name ? gift.name : 'Rose', sample = {nick: T('Зритель'), gift: g, count: kind === 'like' ? likes.value || 1000 : 3, message: list ? words(list.value)[0] || T('Привет!') : ''};
-    if (media.file) {
+    const name = gift && gift.name && gift.name !== '*' ? gift.name : 'Rose';
+    const sample = {nick: T('Зритель'), gift: name, count: kind === 'like' ? likes.value || 1000 : 3, amount: 50, message: list ? words(list.value)[0] || T('Привет!') : T('Привет!')};
+    const wide = (node, part) => { node.style.width = part * 100 + '%'; };
+    const style = key => (extra, redraw) => {  // colours and font of a text
+      const p = at[key], color = h('input'), line = h('input'), font = h('select'), bold = toggle(T('Жирный'), p.bold !== false);
+      color.type = line.type = 'color'; color.value = p.color || '#ffffff'; line.value = p.outline || '#000000';
+      [['', 'Segoe UI'], ['impact', 'Impact'], ['arialblack', 'Arial Black'], ['comic', 'Comic Sans'], ['georgia', 'Georgia'], ['mono', 'Consolas'], ['print', 'Segoe Print']].forEach(o => { const x = own(h('option', '', o[1])); x.value = o[0]; font.appendChild(x); });
+      font.value = p.font || '';
+      color.addEventListener('input', () => { p.color = color.value; redraw(); });
+      line.addEventListener('input', () => { p.outline = line.value; redraw(); });
+      font.addEventListener('change', () => { p.font = font.value; redraw(); });
+      bold.box.addEventListener('change', () => { p.bold = bold.box.checked; redraw(); });
+      const pair = h('div', 'pair');
+      pair.append(fld(T('Цвет текста'), color), fld(T('Обводка'), line));
+      extra.append(pair, fld(T('Шрифт'), font), bold.el);
+    };
+    const words_ = (key, value) => (node, part) => {
+      const p = at[key], o = p.outline == null ? '#000000' : p.outline;
+      node.textContent = value;
+      node.style.cssText += ';font-size:' + part * stage.screen.clientWidth + 'px;color:' + (p.color || '#ffffff') + ';font-family:' + FONTS[p.font || ''] + ';font-weight:' + (p.bold === false ? 500 : 800) + ';text-shadow:' + (o ? '0 0 .08em ' + o + ',0 0 .08em ' + o + ',0 0 .08em ' + o + ',' : '') + '0 .08em .25em rgba(0,0,0,.55)';
+      node.classList.add('txt');
+    };
+    const items = [], put = (key, name, by, min, max, paint, extra) => items.push({key: key, name: name, at: at[key], by: by, min: min, max: max, draw: paint, extra: extra});
+    if (media.file) put('media', T('Своя картинка или видео'), 'width', 2, 100, (node, part) => {
+      wide(node, part);
+      if (node.firstChild) return;
       const m = h(media.video ? 'video' : 'img');
       if (media.video) { m.muted = true; m.autoplay = true; m.loop = true; m.playsInline = true; }
-      m.src = media.url || '/media/' + encodeURIComponent(media.file);
-      m.onerror = () => { m.remove(); };
-      look.appendChild(m);
-    }
-    if (ava.box.checked) look.appendChild(h('div', 'ava'));
-    if (gift && pic.box.checked) {
-      if (gift.img) { const i = h('img', 'gift'); i.src = gift.img; i.alt = ''; i.referrerPolicy = 'no-referrer'; look.appendChild(i); } else look.appendChild(h('div', 'gift', '🎁'));
-    }
-    if (nick.box.checked) look.appendChild(own(h('b', '', sample.nick)));
-    if (text.value.trim()) look.appendChild(own(h('span', '', text.value.replace(/[{](nick|gift|count|message)[}]/g, (m, key) => sample[key]))));
+      m.onerror = () => { m.replaceWith(h('div', 'nopic', media.video ? '🎬' : '🖼')); };
+      node.appendChild(m);
+      if (media.url || !NET) m.src = media.url || '/media/' + encodeURIComponent(media.file);
+      else if (media.video) m.onerror();
+      else mediaCopy(media.file).then(src => { if (src) m.src = src; else m.onerror(); });
+    });
+    if (hasGift && pic.box.checked) put('gift', T('Картинка подарка'), 'size', 2, 100, (node, part) => {
+      wide(node, part);
+      if (node.firstChild) return;
+      if (gift && gift.img) { const i = h('img'); i.src = gift.img; i.alt = ''; i.referrerPolicy = 'no-referrer'; node.appendChild(i); } else node.appendChild(h('div', 'nopic', '🎁'));
+    });
+    if (ava.box.checked) put('avatar', T('Аватарка'), 'size', 2, 100, (node, part) => { wide(node, part); if (!node.firstChild) node.appendChild(h('div', 'ava')); });
+    if (nick.box.checked) put('nick', T('Ник'), 'size', 1, 30, words_('nick', sample.nick), style('nick'));
+    if (text.value.trim()) put('text', T('Текст'), 'size', 1, 30, words_('text', text.value.replace(/[{](nick|gift|count|amount|message)[}]/g, (m, key) => sample[key])), style('text'));
+    stage.set(items);
   }
+  const vidVol = h('input'), chroma = choice([['', 'Нет'], ['green', 'Зелёный'], ['blue', 'Синий'], ['black', 'Чёрный'], ['custom', 'Свой цвет']], /^#/.test(a.chroma || '') ? 'custom' : a.chroma || '');
+  const chromaColor = h('input'), similar = h('input'), smooth = h('input'), sliders = h('div');
+  vidVol.type = similar.type = smooth.type = 'range'; chromaColor.type = 'color';
+  vidVol.value = a.volume == null ? 100 : a.volume; similar.value = a.similarity == null ? 40 : a.similarity; smooth.value = a.smoothness == null ? 8 : a.smoothness;
+  chromaColor.value = /^#/.test(a.chroma || '') ? a.chroma : '#00ff00';
+  const chromaColorFld = fld(T('Свой цвет'), chromaColor), chromaSync = () => { sliders.hidden = !chroma.value; chromaColorFld.hidden = chroma.value !== 'custom'; };
+  sliders.append(fld(T('Похожесть цвета'), similar), fld(T('Мягкость края'), smooth));
+  chroma.addEventListener('change', chromaSync);
+  chromaSync();
+  const videoPart = folded(T('Громкость видео и удаление фона'), [fld(T('Громкость видео'), vidVol), fld(T('Убрать фон'), chroma), chromaColorFld, sliders]);
   const alertPart = action(T('Алерт на экране'), a.on, inner => {
     media = filePick('media', a.media, '.png,.jpg,.jpeg,.gif,.webp,.mp4,.webm', T('Своя картинка или видео'), added => {
       if (added && media.file) {
         pic.box.checked = false;
         if (media.video && sec.value === '5') sec.value = '';  // a video plays to its end
       }
+      videoPart.hidden = !media.file;
       draw();
     });
+    videoPart.hidden = !media.file;
     const chips = h('div', 'chips');
-    [['nick', 'ник'], kind === 'gift' && ['gift', 'подарок'], kind !== 'chat' && ['count', 'кол-во'], kind === 'chat' && ['message', 'сообщение']].filter(Boolean).forEach(x => chips.appendChild(btn('+ ' + T(x[1]), '', () => {
+    [['nick', 'ник'], hasGift && ['gift', 'подарок'], kind !== 'chat' && ['count', 'кол-во'], kind === 'platform' && ['amount', 'сумма'], (kind === 'chat' || kind === 'platform') && ['message', 'сообщение']].filter(Boolean).forEach(x => chips.appendChild(btn('+ ' + T(x[1]), '', () => {
       const at = text.selectionStart == null ? text.value.length : text.selectionStart;
       text.value = (text.value.slice(0, at) + '{' + x[0] + '}' + text.value.slice(at)).slice(0, 200);
       text.focus();
       draw();
     })));
-    inner.append(look, fld(T('Текст'), text), chips);
-    if (gift) inner.appendChild(pic.el);
-    inner.append(ava.el, nick.el, media.el, fld(T('Сколько показывать, сек'), sec), h('p', 'hint', T('Место и размер на экране стример может поменять у себя в панели.')));
+    inner.append(stage.el, h('p', 'hint', T('Перетащите элемент пальцем. Нажмите на него, чтобы изменить размер и цвет.')), fld(T('Текст'), text), chips);
+    if (hasGift) inner.appendChild(pic.el);
+    inner.append(ava.el, nick.el, media.el, videoPart, fld(T('Сколько показывать, сек'), sec));
   });
-  const vol = h('input');
+  const vol = h('input'), target = choice([['pc', 'Играть на компьютере стримера'], ['overlay', 'Играть в оверлее, сразу в эфир']], s.target);
   vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = s.volume;
   const soundPart = action(T('Звук'), s.on, inner => {
     sound = filePick('sound', s.file, '.mp3,.wav,audio/mpeg,audio/wav', T('Загрузить звук'), () => {});
-    inner.append(sound.el, fld(T('Громкость'), vol));
+    inner.append(sound.el, fld(T('Громкость'), vol), fld(T('Где играть звук'), target));
   });
-  box.append(alertPart.el, soundPart.el);
+  const lineText = input(line.text, 200), lineSec = numInput(line.seconds || 15, 3, 600);
+  const linePart = action(T('Бегущая строка'), line.on, inner => inner.append(fld(T('Текст'), lineText), fld(T('Сколько секунд идёт'), lineSec)));
+  box.append(alertPart.el, soundPart.el, linePart.el);
 
-  const scene = input(sc.name, 200, T('название сцены в OBS')), sceneSec = numInput(sc.seconds || 5, 1, 3600);
-  const scenePart = action(T('Сцена в OBS'), sc.on, inner => {
+  const scene = input(sc.name, 200, T('название сцены в OBS')), sceneSec = numInput(sc.seconds || 5, 1, 3600), what = choice([['scene', 'Сцена в OBS'], ['source', 'Источник в OBS']], sc.what), source = input(sc.source, 200, T('название источника'));
+  const sourceFld = fld(T('Источник'), source), whatSync = () => { sourceFld.hidden = what.value !== 'source'; };
+  what.addEventListener('change', whatSync);
+  whatSync();
+  const targets = c.targets && c.targets.length ? makeField({k: 'targets', t: 'set', none: true, l: 'Подключения OBS', opts: c.targets, v: sc.targets}, () => {}) : null;
+  const scenePart = action(T('Сцена или источник в OBS'), sc.on, inner => {
     const known = h('datalist');
     known.id = 'scenes';
     c.scenes.forEach(name => { const o = h('option'); o.value = name; known.appendChild(o); });
     scene.setAttribute('list', 'scenes');
-    inner.append(known, fld(T('Сцена'), scene), fld(T('Держать, сек'), sceneSec));
+    inner.append(known, fld(T('Что показать'), what), fld(T('Сцена'), scene), sourceFld);
+    if (kind !== 'guard' && kind !== 'idle') inner.append(fld(T('Держать, сек'), sceneSec));
+    if (targets) inner.append(targets.el);
   });
   if (c.obs) box.appendChild(scenePart.el);
   const combo = input(k.combo, 40, T('например, ctrl+alt+1')), hold = numInput(k.hold || '', 0, 60, '0');
-  combo.autocapitalize = 'none'; combo.autocomplete = 'off'; combo.spellcheck = false;
-  const keyPart = action(T('Нажатие клавиш'), k.on, inner => inner.append(fld(T('Сочетание'), combo, T('Нажмётся на компьютере стримера.')), fld(T('Удерживать, сек'), hold)));
+  combo.autocapitalize = 'none'; combo.autocomplete = 'off'; combo.spellcheck = false; hold.step = 'any';
+  const keyPart = action(T('Нажатие клавиш'), k.on, inner => { inner.append(fld(T('Сочетание'), combo, T('Нажмётся на компьютере стримера.'))); if (kind !== 'idle') inner.append(fld(T('Удерживать, сек'), hold)); });
   const fxKind = choice(EFFECTS, fx.kind), fxKey = input(fx.key, 20, T('например, space')), fxSec = numInput(fx.seconds || 60, 3, 600), fxLabel = input(fx.label, 40);
   const fxRaw = toggle(T('Для шутеров'), fx.raw), fxKeyFld = fld(T('Какая клавиша'), fxKey, T('Английское название: space, w, shift, ctrl, f5.'));
   fxKey.autocapitalize = 'none'; fxKey.autocomplete = 'off'; fxKey.spellcheck = false;
@@ -760,18 +1106,25 @@ function triggerForm(kind, d, box, isNew) {
   fxSync();
   const fxPart = action(T('Эффект на время'), fx.on, inner => inner.append(fld(T('Что произойдёт'), fxKind), fxKeyFld, fxRaw.el, fld(T('Сколько секунд'), fxSec), fld(T('Подпись на экране'), fxLabel), h('p', 'hint', T('Действует на компьютере стримера.'))));
   if (c.keys) box.append(fxPart.el, keyPart.el);
+  else box.append(h('p', 'hint', T('Нажатия клавиш и эффекты стример разрешает отдельной галочкой у вашей ссылки.')));
+  if (fields.more.length) box.appendChild(folded(T('Ещё настройки'), fields.more));
   const title = input(d.title, 80);
-  box.appendChild(fld(T('Название в списке (необязательно)'), title));
+  if (MADE.includes(kind)) box.appendChild(fld(T('Название в списке (необязательно)'), title));
   [text, list, likes, ava.box, nick.box, pic.box].forEach(e => { if (e) e.addEventListener('input', draw); });
+  const ready = new ResizeObserver(() => { if (stage.screen.clientWidth) draw(); });  // sizes are known once it is shown
+  ready.observe(stage.screen);
   draw();
   return () => {
     if (media.busy || sound.busy) throw new Error(T('Подождите, файл ещё загружается'));
     const out = {
-      title: title.value,
-      alert: {on: alertPart.on(), gift: !!gift && pic.box.checked, avatar: ava.box.checked, nick: nick.box.checked, text: text.value, media: media.file, seconds: sec.value || 0},
-      sound: {on: soundPart.on(), file: sound.file, volume: vol.value},
-      scene: {on: scenePart.on(), name: scene.value, seconds: sceneSec.value},
+      enabled: on.box.checked, title: title.value, more: fields.read(),
+      alert: {on: alertPart.on(), gift: hasGift && pic.box.checked, avatar: ava.box.checked, nick: nick.box.checked, text: text.value, media: media.file, seconds: sec.value || 0, place: at,
+        volume: vidVol.value, chroma: chroma.value === 'custom' ? chromaColor.value : chroma.value, similarity: similar.value, smoothness: smooth.value},
+      sound: {on: soundPart.on(), file: sound.file, volume: vol.value, target: target.value},
+      ticker: {on: linePart.on(), text: lineText.value, seconds: lineSec.value},
+      scene: {on: scenePart.on(), what: what.value, name: scene.value, source: source.value, seconds: sceneSec.value},
     };
+    if (targets) out.scene.targets = targets.read();
     if (c.keys) {
       out.keys = {on: keyPart.on(), combo: combo.value, hold: hold.value || 0};
       out.effect = {on: fxPart.on(), kind: fxKind.value, key: fxKey.value, raw: fxRaw.box.checked, seconds: fxSec.value, label: fxLabel.value};
@@ -784,51 +1137,97 @@ function triggerForm(kind, d, box, isNew) {
 }
 
 function pollForm(d, box) {
-  const q = input(d.question, 200, T('напр. Во что играем дальше?')), sec = numInput(d.seconds == null ? 60 : d.seconds, 0, 3600);
-  const list = repeat(d.options || [], 2, 6, 80, 'Вариант {0}', T('вариант'));
+  const q = input(d.question, 200, T('напр. Во что играем дальше?')), sec = numInput(d.seconds == null ? 60 : d.seconds, 0, 3600), fields = makeFields(d.fields);
+  const list = rowsField(d.options || [], d.rows, 2, 6, 80, 'Вариант {0}', T('вариант'));
   const f = h('div', 'fld');
   f.append(h('span', '', T('Варианты')), list.el);
-  box.append(fld(T('Вопрос'), q), f, fld(T('Длительность, сек'), sec, T('0 — пока не завершите сами. Зрители голосуют номером или названием варианта в чате.')));
-  return () => ({question: q.value, options: list.values(), seconds: sec.value});
+  box.append(fld(T('Вопрос'), q), f, fld(T('Длительность, сек'), sec, T('0 — пока не завершите сами. Зрители голосуют номером или названием варианта в чате.')), folded(T('Ещё настройки'), fields.more));
+  return () => ({question: q.value, options: list.values(), seconds: sec.value, more: fields.read()});
 }
 
 function wheelForm(d, box) {
-  const title = input(d.title, 120, T('напр. Задание для стримера')), said = input((d.words || []).join(', '), 1200, T('напр. !колесо'));
-  const list = repeat(d.sectors || ['', '', ''], 2, 24, 60, 'Сектор {0}', T('сектор')), gift = giftPick(d.gift, [], () => {}, true);
+  const title = input(d.title, 120, T('напр. Задание для стримера')), said = input((d.words || []).join(', '), 1200, T('напр. !колесо')), fields = makeFields(d.fields);
+  const list = rowsField(d.sectors || [{}, {}, {}], d.rows, 2, 24, 60, 'Сектор {0}', T('сектор')), gift = giftPick(d.gift, [], () => {}, true);
   const f = h('div', 'fld');
   f.append(h('span', '', T('Секторы')), list.el);
-  box.append(fld(T('Название'), title), f, fld(T('Крутить за подарок (необязательно)'), gift.el), fld(T('Крутить по слову в чате (необязательно)'), said));
-  return () => ({title: title.value, sectors: list.values(), words: words(said.value), gift: gift.name});
+  box.append(fld(T('Название'), title), f, fld(T('Крутить за подарок (необязательно)'), gift.el), fld(T('Крутить по слову в чате (необязательно)'), said), folded(T('Ещё настройки'), fields.more));
+  return () => ({title: title.value, sectors: list.values(), words: words(said.value), gift: gift.name, more: fields.read()});
 }
 
 function goalForm(d, box) {
-  const title = input(d.title, 120, T('напр. На новый микрофон')), kind = choice(GOALS, d.kind), target = numInput(d.target || 1000, 1, 1000000000);
+  const title = input(d.title, 120, T('напр. На новый микрофон')), kind = choice(GOALS, d.kind), target = numInput(d.target || 1000, 1, 1000000000), fields = makeFields(d.fields);
   const gift = giftPick(d.gift, [], () => {}), giftFld = fld(T('Какой подарок считать'), gift.el);
   const sync = () => { giftFld.hidden = kind.value !== 'gift'; };
   kind.addEventListener('change', sync);
   sync();
-  box.append(fld(T('Название'), title), fld(T('Что считать'), kind), giftFld, fld(T('Сколько набрать'), target));
-  return () => ({title: title.value, kind: kind.value, gift: gift.name, target: target.value});
+  box.append(fld(T('Название'), title), fld(T('Что считать'), kind), giftFld, fld(T('Сколько набрать'), target), folded(T('Ещё настройки'), fields.more));
+  return () => ({title: title.value, kind: kind.value, gift: gift.name, target: target.value, more: fields.read()});
+}
+
+function widgetForm(kind, d, box) {  // timer, ticker, Blur, chat overlay
+  const fields = makeFields((d.fields || []).map(f => Object.assign({}, f, {monitors: d.monitors}))), on = kind === 'timer' ? toggle(T('Включить сабатон-таймер'), d.enabled) : null;
+  if (on) box.appendChild(on.el);
+  if (kind === 'blur' || kind === 'ticker') {  // to press right here
+    const row = h('div', 'row'), press = (label, action, cls) => row.appendChild(btn(label, cls || '', () => act(action)));
+    if (kind === 'blur') { press(T('Включить Blur'), 'blur_on', 'primary'); press(T('Выключить Blur'), 'blur_off'); } else { press(T('Показать сейчас'), 'ticker_show', 'primary'); press(T('Убрать'), 'ticker_hide'); }
+    box.appendChild(row);
+  }
+  box.append(...fields.more);
+  return () => Object.assign({more: fields.read()}, on ? {enabled: on.box.checked} : {});
+}
+
+const LAYOUT = {goal: ['Цель эфира', 0.24], likes_gauge: ['Шкала лайков', 0.13], top_likers: ['Топ по лайкам', 1.5], effects: ['Эффекты', 0.2], chat: ['Чат', 1.25], poll: ['Голосование', 0.95],
+  timer: ['Сабатон-таймер', 0.42], wheel: ['Колесо удачи', 1.12], ticker: ['Бегущая строка', 0.09]};
+function overlayForm(d, box) {
+  const at = JSON.parse(JSON.stringify(d.items || {})), theme = choice([['', 'Стекло'], ['minimal', 'Минимализм'], ['neon', 'Неон'], ['game', 'Игровой']], d.theme);
+  const shape = choice([['9 / 16', 'Вертикальный 9:16'], ['16 / 9', 'Горизонтальный 16:9']], '9 / 16'), stage = makeStage('9 / 16'), switches = h('div');
+  const vertical = toggle(T('Вертикальная'), at.likes_gauge && at.likes_gauge.vertical), names = toggle(T('Показывать имена'), at.top_likers && at.top_likers.names), count = numInput(at.top_likers ? at.top_likers.count : 5, 0, 10);
+  const draw = () => stage.set(Object.keys(LAYOUT).filter(key => at[key] && at[key].on).map(key => ({key: key, name: T(LAYOUT[key][0]), at: at[key], by: 'width', min: 2, max: 100,
+    draw: (node, part) => { node.classList.add('box'); node.style.width = part * 100 + '%'; node.style.aspectRatio = '1 / ' + LAYOUT[key][1]; node.textContent = T(LAYOUT[key][0]); },
+    extra: key === 'likes_gauge' ? el => el.append(vertical.el) : key === 'top_likers' ? el => el.append(fld(T('Сколько мест показать'), count), names.el) : null})));
+  Object.keys(LAYOUT).forEach(key => {
+    if (!at[key]) return;
+    const t = toggle(T(LAYOUT[key][0]), at[key].on);
+    t.box.dataset.key = key;
+    t.box.addEventListener('change', () => { at[key].on = t.box.checked; draw(); });
+    switches.appendChild(t.el);
+  });
+  shape.addEventListener('change', () => { stage.screen.style.aspectRatio = shape.value; draw(); });
+  box.append(fld(T('Формат экрана'), shape), stage.el, h('p', 'hint', T('Перетащите виджет пальцем. Нажмите на него, чтобы изменить размер.')), switches, fld(T('Стиль виджетов'), theme));
+  draw();
+  return () => {
+    if (at.likes_gauge) at.likes_gauge.vertical = vertical.box.checked;
+    if (at.top_likers) { at.top_likers.names = names.box.checked; at.top_likers.count = count.value; }
+    return {theme: theme.value, items: at};
+  };
+}
+
+const isPart = x => !!x && typeof x === 'object' && !Array.isArray(x);
+function merged(was, mine, theirs) {
+  if (!isPart(mine) || !isPart(theirs)) return JSON.stringify(mine) === JSON.stringify(was) && theirs !== undefined ? theirs : mine;
+  const out = {};
+  Object.keys(Object.assign({}, theirs, mine)).forEach(k => { out[k] = k in mine ? merged(isPart(was) ? was[k] : undefined, mine[k], theirs[k]) : theirs[k]; });
+  return out;
 }
 
 async function openMaker(kind, id) {
+  const fresh = MADE.includes(kind) && !id;
   let data = {};
-  if (id) {
-    try { data = (await edit('get', kind, id)).form; } catch (e) { toast(e.message); return; }
-  }
+  try { data = (await edit('get', kind, id)).form; } catch (e) { toast(e.message); return; }
   if (!state.create) return;
   let read = null, first = '';
   const now = () => { try { return JSON.stringify(read()); } catch (e) { return 'busy'; } };
-  const layer = openLayer((id ? '' : T('Новое:') + ' ') + kindName(kind), () => now() !== first);
+  const layer = openLayer((fresh ? T('Новое:') + ' ' : '') + kindName(kind), () => now() !== first);
   const form = h('form');
   form.addEventListener('submit', e => { e.preventDefault(); save(false); });
   layer.body.appendChild(form);
-  read = isTrigger(kind) ? triggerForm(kind, data, form, !id) : (kind === 'poll' ? pollForm : kind === 'wheel' ? wheelForm : goalForm)(data, form);
+  const fill = (d, box) => isTrigger(kind) ? triggerForm(kind, d, box, fresh) : kind === 'poll' ? pollForm(d, box) : kind === 'wheel' ? wheelForm(d, box) : kind === 'goal' ? goalForm(d, box)
+    : kind === 'overlay' ? overlayForm(d, box) : widgetForm(kind, d, box);
+  read = fill(data, form);
   first = now();
   const item = id && state.create.items.find(x => x.id === id);
   if (item) {
     const row = h('div', 'row');
-    if (isTrigger(kind)) row.appendChild(btn(item.on ? T('Выключить') : T('Включить'), '', () => step('toggle')));
     row.appendChild(btn(T('Удалить'), 'danger', () => { if (confirm(T('Удалить «{0}»?').replace('{0}', () => itemName(item)))) step('delete'); }));
     layer.body.appendChild(row);
   }
@@ -850,7 +1249,12 @@ async function openMaker(kind, id) {
   async function save(show) {
     busy(true);
     try {
-      const r = await edit('save', kind, id, read());
+      let mine = read();
+      if (!fresh) {  // the streamer may have changed it meanwhile: only what was touched here is sent as new
+        const there = JSON.stringify(fill((await edit('get', kind, id)).form, h('div'))());
+        if (there !== first) mine = merged(JSON.parse(first), JSON.parse(JSON.stringify(mine)), JSON.parse(there));
+      }
+      const r = await edit('save', kind, id, mine);
       closeLayer(layer);
       if (show) await runTest(kind, r.id); else toast(T('Сохранено'), true);
     } catch (e) { toast(e.message || T('Нет связи с программой')); }
@@ -862,6 +1266,11 @@ $('tabRun').addEventListener('click', () => showTab('run'));
 $('tabMake').addEventListener('click', () => showTab('make'));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 setInterval(drawClock, 250);
+if (NET) NET.onchange = () => {
+  if (stopped) return;
+  if (NET.status === 'off') linked(false);
+  else if (NET.status !== 'wait') { clearTimeout(tickTimer); tick(); }
+};
 if (!KEY) fatal(T('В ссылке нет ключа пульта — откройте ссылку от стримера целиком.'));
 else tick();
 </script>

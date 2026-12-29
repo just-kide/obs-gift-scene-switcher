@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=ca446a40"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=9d8a3d30"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Чат</title>
@@ -64,7 +64,7 @@ function overlayEvents(url) {
   } catch (err) {}
   return new EventSource(url);
 }
-const APP_VERSION = '1.0.15';
+const APP_VERSION = '1.0.16';
 const DOCK = new URLSearchParams(location.search).get('dock') === '1';
 const LABELS = {tiktok: 'TikTok', twitch: 'Twitch', kick: 'Kick', youtube: 'YouTube', donatello: 'Donatello', donatik: 'Donatik'};
 const feed = document.getElementById('feed');

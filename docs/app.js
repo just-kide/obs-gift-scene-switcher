@@ -357,8 +357,8 @@
       return out.map((v, i) => v * (1.15 + .45 * Math.sin(2 * Math.PI * 50 * i / RATE)));
     }
     // Read faster than it was said; before running out, jump back by whole voice periods.
-    function chipmunk(x) {
-      const R = 1.6, FADE = 240, MATCH = 480, NEAR = 300, FAR = 1100, late = FADE * R + 4 + FAR, cut = .47 / R, fir = [], src = new Float32Array(x.length); let sum = 0;
+    function higher(x, R) {
+      const FADE = 240, MATCH = 480, NEAR = 300, FAR = 1100, late = FADE * R + 4 + FAR, cut = .47 / R, fir = [], src = new Float32Array(x.length); let sum = 0;
       for (let k = -16; k <= 16; k++) { const v = (k ? Math.sin(2 * Math.PI * cut * k) / (Math.PI * k) : 2 * cut) * (.54 + .46 * Math.cos(Math.PI * k / 16)); fir.push(v); sum += v; }
       for (let i = 0; i < x.length; i++) { let v = 0; for (let k = 0; k < 33; k++) v += (x[i + k - 16] || 0) * fir[k]; src[i] = v / sum; }
       const read = p => { const i = Math.floor(p), f = p - i; return (src[i] || 0) * (1 - f) + (src[i + 1] || 0) * f; }, out = new Float32Array(x.length); let pos = 0, old = 0, fading = 0;
@@ -373,8 +373,55 @@
       }
       return out;
     }
+    // Read slower than it was said; when too far behind, jump ahead by whole voice periods.
+    function lower(x, R) {
+      const FADE = 300, MATCH = 480, NEAR = 300, FAR = 1100, LATE = 1900, at = p => x[p] || 0, read = p => { const i = Math.floor(p), f = p - i; return at(i) * (1 - f) + at(i + 1) * f; }, out = new Float32Array(x.length); let pos = -700, old = 0, fading = 0;
+      for (let i = 0; i < out.length; i++) {
+        if (!fading && i - pos > LATE) {
+          const s = Math.floor(pos), far = Math.min(FAR, i - s - MATCH); let best = -2, jump = NEAR;
+          for (let d = NEAR; d <= far; d += 2) { let c = 0, e = 1e-9; for (let k = 0; k < MATCH; k += 3) { const v = at(s + d + k); c += v * at(s + k); e += v * v; } c /= Math.sqrt(e); if (c > best) { best = c; jump = d; } }
+          old = pos; pos += jump; fading = FADE;
+        }
+        if (fading) { const w = 1 - fading / FADE; out[i] = read(pos) * w + read(old) * (1 - w); old += R; fading--; } else out[i] = read(pos);
+        pos += R;
+      }
+      return out;
+    }
+    function filter(x, kind, freq) {
+      const w = 2 * Math.PI * freq / RATE, a = Math.sin(w) * .7071, c = Math.cos(w), side = (kind === 'low' ? 1 - c : 1 + c) / 2, mid = kind === 'low' ? 1 - c : -(1 + c), out = new Float32Array(x.length); let z1 = 0, z2 = 0;
+      for (let i = 0; i < x.length; i++) { const v = x[i], y = (side * v + z1) / (1 + a); z1 = mid * v + 2 * c * y + z2; z2 = side * v - (1 - a) * y; out[i] = y; }
+      return out;
+    }
+    const sine = (freq, i) => Math.sin(2 * Math.PI * freq * i / RATE);
+    function giant(x) { const y = lower(x, .68), chest = filter(y, 'low', 220); return y.map((v, i) => 1.05 * v + .45 * chest[i]); }
+    function demon(x) { const a = lower(x, .62), b = lower(x, .5); return a.map((v, i) => Math.tanh((.9 * v + .75 * b[i]) * 3.2) * .43 * (.8 + .3 * sine(34, i))); }
+    function alien(x) { let phase = 0; return higher(x, 1.28).map((v, i) => { phase += 2 * Math.PI * (95 + 45 * sine(.9, i)) / RATE; return v * (.35 + 1.35 * Math.sin(phase)); }); }
+    function radio(x) {
+      const voice = filter(filter(x, 'high', 480), 'high', 480), hiss = filter(x.map(() => (Math.random() + Math.random() + Math.random() - 1.5) * 2), 'high', 1500); let talk = 0;
+      return filter(filter(voice.map((v, i) => { talk = Math.max(Math.abs(x[i]), talk * .99985); return Math.tanh(v * 9) * .42 + hiss[i] * Math.min(.03, talk * .2); }), 'low', 2600), 'low', 2600).map(v => v * .72);
+    }
+    function underwater(x) {
+      const late = x.map((_, i) => { const p = i - 900 - 420 * sine(2.3, i) - 160 * sine(5.1, i), k = Math.floor(p), f = p - k; return (x[k] || 0) * (1 - f) + (x[k + 1] || 0) * f; });
+      return filter(filter(late, 'low', 520), 'low', 620).map((v, i) => v * (1.7 + .45 * sine(3.1, i)));
+    }
+    // Now and then a scrap of a word is said two or three times more.
+    function stutter(x) {
+      const N = 5280, FADE = 240, out = x.slice(); let next = RATE / 2;
+      for (let at = N; at + N * 4 < x.length; at += 480) {
+        if (at < next) continue;
+        let e = 0; for (let i = at - N; i < at; i += 4) e += x[i] * x[i]; if (Math.sqrt(e * 4 / N) < .04) continue;
+        const len = N * (Math.random() < .5 ? 2 : 3);
+        for (let i = 0; i < len; i++) {
+          const k = i % N; let v = x[at - N + k] * Math.min(1, k / FADE, (N - 1 - k) / FADE);
+          if (i < FADE) v += x[at + i] * (1 - i / FADE); else if (i >= len - FADE) v += x[at + i] * (1 - (len - i) / FADE);
+          out[at + i] = v;
+        }
+        at += len; next = at + RATE * (.35 + Math.random() * .45);
+      }
+      return out;
+    }
     function echo(x) { const D = Math.round(RATE * .28), out = new Float32Array(x.length + D * 5), wet = new Float32Array(out.length); for (let i = 0; i < out.length; i++) { const back = i >= D ? wet[i - D] : 0, v = x[i] || 0; wet[i] = v + .45 * back; out[i] = v + .6 * back; } return out; }
-    const EFFECTS = {'': x => x, robot: robot, chipmunk: chipmunk, echo: echo};
+    const EFFECTS = {'': x => x, robot: robot, chipmunk: x => higher(x, 1.6), giant: giant, demon: demon, alien: alien, radio: radio, underwater: underwater, stutter: stutter, echo: echo};
     const limit = x => x.map(v => { const a = Math.abs(v); return a > .8 ? Math.sign(v) * (.8 + .2 * Math.tanh((a - .8) / .2)) : v; });
     function draw(done) {
       const k = Math.min(devicePixelRatio || 1, 2), W = wave.clientWidth, H = wave.clientHeight, g = wave.getContext('2d'); if (wave.width !== Math.round(W * k)) { wave.width = Math.round(W * k); wave.height = Math.round(H * k); }

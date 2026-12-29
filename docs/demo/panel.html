@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=ca446a40"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=9d8a3d30"></script>
 <meta charset="utf-8">
 <title>Triggera</title>
 <style>
@@ -395,8 +395,8 @@
   #remoteCard h3 { font-size: 14px; margin: 22px 0 4px; display: flex; align-items: center; gap: 8px; }
   #remoteCard .pro-chip { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #1a1205; }
   #remoteCard .remote-net-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  #remoteTunnelStatus.on { color: var(--ok); font-weight: 600; }
-  #remoteTunnelStatus.bad { color: var(--danger); }
+  #remoteNetStatus.on { color: var(--ok); font-weight: 600; }
+  #remoteNetStatus.bad { color: var(--danger); }
   #qrInternet { width: 150px; height: 150px; background: #fff; padding: 8px; border-radius: var(--radius-sm); margin-top: 10px; }
   #qrInternet:empty { display: none; }
   #qrInternet svg { display: block; width: 100%; height: 100%; }
@@ -1173,6 +1173,24 @@
   .vc-meter { height: 8px; max-width: 460px; margin-top: 10px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
   .vc-meter i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3ddc97, #ffd23f 75%, #ff5c5c); transition: width .12s linear; }
   .vc-status.ok { color: #3ddc97; }
+  .vc-net { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; }
+  .vc-net > :first-child:empty + .hint { margin-top: 0; } .vc-net .hint { margin: 8px 0 0; } .vc-net code { margin-left: 6px; }
+  .vc-net-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 6px 0; } .vc-net-row span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+  .vs-manual input { flex: 0 1 230px; min-width: 0; }
+  #micSendCard select { display: block; width: 100%; max-width: 460px; } #micSendCard .vc-status { flex: 1 1 220px; margin: 0; }
+  .mic-sets, .mic-choice { display: flex; flex-wrap: wrap; gap: 8px; } .mic-sets { margin: 6px 0 16px; }
+  .mic-sets [aria-pressed=true], .mic-choice [aria-pressed=true] { background: rgba(124,92,255,.22); border-color: #7c5cff; color: #fff; }
+  .mic-choice button { min-height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .mic-levels { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 8px 14px; max-width: 620px; font-size: 13px; color: var(--dim2); }
+  .mic-levels .vc-meter { position: relative; width: 100%; max-width: none; margin: 0; overflow: visible; } .mic-levels .vc-meter i { max-width: 100%; }
+  .mic-levels b { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; border-radius: 2px; background: #fff; } .mic-levels b.shut { background: #ff7a90; }
+  #micNote { margin: 10px 0 0; } #micNote:empty { display: none; }
+  .mic-rows { max-width: 620px; margin-top: 14px; }
+  .mic-row { display: grid; grid-template-columns: 190px 26px minmax(120px, 1fr) 76px; align-items: center; gap: 6px 12px; min-height: 46px; } .mic-row > label, .mic-row > span:first-child { grid-column: 1; margin: 0; padding: 0; color: var(--text); font-weight: 600; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+  .mic-row > .info-tip { grid-column: 2; } .mic-row > input[type=range] { grid-column: 3; width: 100%; min-width: 0; margin: 0; accent-color: #7c5cff; color-scheme: dark; cursor: pointer; } .mic-row > output { grid-column: 4; text-align: right; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .mic-row > .mic-choice { grid-column: 3 / -1; } .mic-row.off > output { color: var(--dim2); }
+  #micMore { margin-top: 10px; } #micMore .mic-rows { margin-top: 6px; }
+  @media (max-width: 760px) { .mic-row { grid-template-columns: minmax(0, 1fr) 26px 76px; padding: 6px 0; } .mic-row > .info-tip { grid-column: 2; } .mic-row > output { grid-column: 3; grid-row: 1; } .mic-row > input[type=range], .mic-row > .mic-choice { grid-column: 1 / -1; } }
   .vc-status.bad { color: #ffb86b; }
   .vc-more { padding: 14px 0; border-top: 1px solid var(--border); }
   .vc-more .hint { margin: 8px 0 0; }
@@ -1197,7 +1215,7 @@
       <button class="rail-item" type="button" data-page="tts" title="Озвучка"><span class="rail-icon c-cyan"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></span><span class="rail-label">Озвучка</span></button>
       <button class="rail-item" type="button" data-page="overlays" title="Оверлеи"><span class="rail-icon c-blue"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="rail-label">Оверлеи</span></button>
       <button class="rail-item" type="button" data-page="setup" title="Настройка"><span class="rail-icon c-green"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="rail-label">Настройка</span></button>
-      <div class="rail-version" title="Версия программы">v1.0.15</div>
+      <div class="rail-version" title="Версия программы">v1.0.16</div>
     </aside>
     <aside class="subnav">
       <div class="subnav-head" id="subnavHead">Старт</div>
@@ -1620,11 +1638,16 @@
           <span id="ttsMsg" style="font-size:13px; margin-left:8px"></span>
         </div>
         <div class="card" data-block="voice" id="voiceCard">
-          <h2 style="margin-top:0">Изменение голоса<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Нужно для эффектов «Голос робота», «Голос бурундука» и «Эхо в голосе» в триггерах. Ваш голос идёт из микрофона в Triggera, а оттуда в эфир через ссылку, как оверлей. Пока эффекта нет, голос не меняется.</template></span></h2>
-          <p class="hint vc-lead">Подарок может на время сделать ваш голос роботом, бурундуком или добавить эхо. Для этого микрофон один раз нужно направить через Triggera.</p>
+          <h2 style="margin-top:0">Изменение голоса<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Нужно для эффектов, которые меняют голос: робот, бурундук, великан, демон и других. Ваш голос идёт из микрофона в Triggera, а оттуда в эфир через ссылку, как оверлей. Пока эффекта нет, голос не меняется.</template></span></h2>
+          <p class="hint vc-lead">Подарок может на время сделать ваш голос роботом, бурундуком, великаном или пустить его как по рации. Для этого микрофон один раз нужно направить через Triggera.</p>
           <ol class="vc-steps">
             <li><div><b>Выберите свой микрофон</b>
               <select id="vcInput" data-no-i18n></select>
+              <div class="vc-net" id="vcNet" hidden>
+                <div id="vcNetAsk"></div>
+                <p class="hint" id="vcNetHow">На компьютере с микрофоном установите Triggera (PRO там не нужен) и откройте «Озвучка» → «Отдать микрофон другому компьютеру». Она найдёт этот компьютер сама, а вы подтвердите здесь. Адрес, если понадобится:<code id="vcNetAddress" data-no-i18n></code></p>
+                <div id="vcNetList"></div>
+              </div>
               <div class="vc-meter" aria-hidden="true"><i id="vcLevel"></i></div></div></li>
             <li><div><b>Включите</b>
               <label class="checkbox-row"><input type="checkbox" id="vcOn"><span>Направлять микрофон через Triggera</span></label>
@@ -1648,7 +1671,37 @@
               <p class="hint"><b>В LIVE Studio, OBS или Discord выберите микрофон «CABLE Output»</b></p>
             </div></details>
           <div class="vc-try"><b>Послушать себя</b><span class="hint">Скажите что-нибудь: программа запишет 4 секунды и сыграет вам в наушники. В эфир это не попадёт.</span>
-            <div class="vc-row" id="vcTry"><button type="button" class="btn-secondary" data-v="">Без эффекта</button><button type="button" class="btn-secondary" data-v="robot">Робот</button><button type="button" class="btn-secondary" data-v="chipmunk">Бурундук</button><button type="button" class="btn-secondary" data-v="echo">Эхо</button><span class="hint" id="vcTryState" role="status"></span></div></div>
+            <div class="vc-row" id="vcTry"><button type="button" class="btn-secondary" data-v="">Без эффекта</button><button type="button" class="btn-secondary" data-v="robot">Робот</button><button type="button" class="btn-secondary" data-v="chipmunk">Бурундук</button><button type="button" class="btn-secondary" data-v="giant">Великан</button><button type="button" class="btn-secondary" data-v="demon">Демон</button><button type="button" class="btn-secondary" data-v="alien">Пришелец</button><button type="button" class="btn-secondary" data-v="radio">Рация</button><button type="button" class="btn-secondary" data-v="underwater">Под водой</button><button type="button" class="btn-secondary" data-v="stutter">Заика</button><button type="button" class="btn-secondary" data-v="echo">Эхо</button><span class="hint" id="vcTryState" role="status"></span></div></div>
+        </div>
+        <div class="card" data-block="voice" id="micCard">
+          <h2 style="margin-top:0">Настройки микрофона<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Работают, пока включено «Направлять микрофон через Triggera», и для микрофона с другого компьютера тоже. Порядок обработки: громкость, срез гула, шумоподавление, порог тишины, тембр, смягчение «с» и «ш», выравнивание громкости, потом эффекты за подарки.</template></span></h2>
+          <div class="mic-sets" id="micSets" role="group" aria-label="Готовые настройки"><button type="button" class="btn-secondary" data-set="off">Без обработки</button><button type="button" class="btn-secondary" data-set="clear">Чистый голос</button><button type="button" class="btn-secondary" data-set="noisy">Шумная комната</button><button type="button" class="btn-secondary" data-set="radio">Как на радио</button></div>
+          <div class="mic-levels" id="micLevels"><span>Микрофон</span><div class="vc-meter" aria-hidden="true"><i id="micIn"></i><b id="micGateMark"></b></div><span>После обработки</span><div class="vc-meter" aria-hidden="true"><i id="micOut"></i></div></div>
+          <p class="hint" id="micNote" role="status"></p>
+          <div class="mic-rows">
+            <div class="mic-row" data-k="gain"><label for="mic_gain">Громкость</label><input type="range" id="mic_gain" min="-20" max="30" step="1"><output data-no-i18n></output></div>
+            <div class="mic-row" data-k="noise"><span id="micNoiseName">Шумоподавление</span><span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Нейросеть RNNoise убирает вентилятор, гул и стук клавиатуры. Сильное давит всё, кроме голоса, но на шёпоте может приглушить слова. Добавляет 20 мс задержки.</template></span><div class="mic-choice" id="micNoise" role="group" aria-labelledby="micNoiseName"><button type="button" data-n="0">Выкл</button><button type="button" data-n="1">Слабое</button><button type="button" data-n="2">Среднее</button><button type="button" data-n="3">Сильное</button></div></div>
+            <div class="mic-row" data-k="lowcut"><label for="mic_lowcut">Срез гула</label><span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Убирает низкий гул: стук по столу, шаги, компьютер. Для мужского голоса обычно 70–90 Гц, для женского 100–130.</template></span><input type="range" id="mic_lowcut" min="0" max="200" step="1"><output data-no-i18n></output></div>
+            <div class="mic-row" data-k="gate"><label for="mic_gate">Порог тишины</label><span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Всё, что тише порога, не слышно совсем. Говорите тихо и поднимайте ползунок, пока голос не начнёт пропадать, потом немного верните назад.</template></span><input type="range" id="mic_gate" min="-80" max="-20" step="1"><output data-no-i18n></output></div>
+          </div>
+          <details class="vc-more" id="micMore"><summary>Тембр и выравнивание громкости</summary><div class="mic-rows">
+            <div class="mic-row" data-k="low"><label for="mic_low">Низкие</label><input type="range" id="mic_low" min="-12" max="12" step="1"><output data-no-i18n></output></div>
+            <div class="mic-row" data-k="mid"><label for="mic_mid">Средние</label><input type="range" id="mic_mid" min="-12" max="12" step="1"><output data-no-i18n></output></div>
+            <div class="mic-row" data-k="high"><label for="mic_high">Высокие</label><input type="range" id="mic_high" min="-12" max="12" step="1"><output data-no-i18n></output></div>
+            <div class="mic-row" data-k="comp"><label for="mic_comp">Выравнивать громкость</label><span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Тихие слова становятся громче, а крик тише. Это компрессор.</template></span><input type="range" id="mic_comp" min="0" max="100" step="1"><output data-no-i18n></output></div>
+            <div class="mic-row" data-k="deess"><label for="mic_deess">Смягчать «с» и «ш»</label><span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Если свистящие звуки режут слух. Это де-эссер.</template></span><input type="range" id="mic_deess" min="0" max="100" step="1"><output data-no-i18n></output></div>
+          </div></details>
+          <div class="vc-try"><b>Сравнить на слух</b><span class="hint">Скажите что-нибудь: программа запишет 4 секунды и сыграет вам в наушники. В эфир это не попадёт.</span>
+            <div class="vc-row" id="micTry"><button type="button" class="btn-secondary" data-raw="0">С обработкой</button><button type="button" class="btn-secondary" data-raw="1">Без обработки</button><span class="hint" id="micTryState" role="status"></span></div></div>
+        </div>
+        <div class="card" data-block="voice" data-free id="micSendCard">
+          <h2 style="margin-top:0">Отдать микрофон другому компьютеру</h2>
+          <p class="hint">Если стрим идёт с другого компьютера в этой же сети, Triggera передаст туда звук этого микрофона. PRO здесь не нужен. Там должен быть выбран «Микрофон с другого компьютера».</p>
+          <select id="vsInput" data-no-i18n></select>
+          <div class="vc-row"><button type="button" class="btn-primary" id="vsFind">Найти компьютер</button><button type="button" class="btn-secondary" id="vsStop">Отключить</button><span class="hint vc-status" id="vsState" role="status"></span></div>
+          <div id="vsFound"></div>
+          <div class="vc-row vs-manual"><input type="text" id="vsAddress" maxlength="100" placeholder="192.168.1.5:8080" data-no-i18n><button type="button" class="btn-secondary" id="vsConnect">Подключиться по адресу</button></div>
+          <div class="vc-meter" aria-hidden="true"><i id="vsLevel"></i></div>
         </div>
       </section>
 
@@ -1795,7 +1848,7 @@
             <tr><td>«Алерты» с картинкой, видео или звуком на 3 триггера</td><td class="pro-col">Медиа и звуки без лимита</td></tr>
             <tr><td>Пульт с телефона в своей Wi-Fi сети</td><td class="pro-col">Пульт через интернет по постоянной ссылке</td></tr>
             <tr><td>—</td><td class="pro-col">Blur и бегущая строка</td></tr>
-            <tr><td>—</td><td class="pro-col">Эффекты на время: запрет клавиши, мышь, голос робота, бурундука и эхо</td></tr>
+            <tr><td>—</td><td class="pro-col">Эффекты на время: запрет клавиши, мышь, 9 голосов (робот, бурундук, демон и другие)</td></tr>
           </table>
         </div>
         <div class="card" id="platformCard">
@@ -1867,15 +1920,15 @@
           <h3>Доступ через интернет <span class="pro-chip">PRO</span></h3>
           <div class="remote-net-row">
             <label class="checkbox-row"><input type="checkbox" id="remoteInternet" onchange="remoteToggleInternet(this)"><span>Открыть пульт через интернет</span></label>
-            <span id="remoteTunnelStatus" class="hint"></span>
+            <span id="remoteNetStatus" class="hint"></span>
           </div>
-          <div class="hint">Ссылки постоянные: после перезапуска программы они остаются прежними, а доступ включается сам. Работают, пока программа запущена. Через интернет открывается только пульт, панель и настройки остаются на этом компьютере. При первом включении программа один раз скачает cloudflared (56 МБ).</div>
+          <div class="hint">Ссылки постоянные: после перезапуска программы они остаются прежними, а доступ включается сам. Работают, пока программа запущена. Через интернет открывается только пульт, панель и настройки остаются на этом компьютере. Команды идут через сервер Triggera зашифрованными, прочитать их он не может.</div>
           <div id="remoteNetBox" hidden>
             <div class="poll-url-row"><span>Ваш пульт через интернет:</span><code id="remoteOwnerNet"></code><button type="button" class="btn-secondary" onclick="copyPollLink(this, (remoteInfo || {owner: {}}).owner.internet || '')">Копировать</button></div>
             <div id="qrInternet"></div>
           </div>
           <h3>Ссылки для помощников</h3>
-          <div class="hint">У каждого своя ссылка. Модератор нажимает только отмеченные кнопки. Суперадмин нажимает все и ещё создаёт новое: триггеры, голосования, колёса и цели. В журнале видно, кто что сделал. «Отозвать» — ссылка сразу перестаёт работать.</div>
+          <div class="hint">У каждого своя ссылка. Модератор нажимает только отмеченные кнопки. Суперадмин управляет всем, что есть у вас: триггерами, виджетами и их настройками. В журнале видно, кто что сделал. «Отозвать» — ссылка сразу перестаёт работать.</div>
           <div id="remoteLinks"></div>
           <div class="remote-add">
             <input type="text" id="remoteNewName" maxlength="40" placeholder="Имя, напр. Маша" onkeydown="if (event.key === 'Enter') remoteAddLink()">
@@ -2194,7 +2247,8 @@ function createTopLikers(settings) {
 }
 
 // «Эффекты на время»: names shown when the trigger has no caption of its own.
-const FX_NAMES = {mouse_slow: 'Медленная мышь', mouse_fast: 'Быстрая мышь', voice_robot: 'Голос: робот', voice_chipmunk: 'Голос: бурундук', voice_echo: 'Голос: эхо'};
+const FX_NAMES = {mouse_slow: 'Медленная мышь', mouse_fast: 'Быстрая мышь', voice_robot: 'Голос: робот', voice_chipmunk: 'Голос: бурундук', voice_giant: 'Голос: великан', voice_demon: 'Голос: демон',
+  voice_alien: 'Голос: пришелец', voice_radio: 'Голос: рация', voice_underwater: 'Голос: под водой', voice_stutter: 'Голос: заика', voice_echo: 'Голос: эхо'};
 const FX_KEYS = {space: 'Пробел', up: '↑', down: '↓', left: '←', right: '→'};
 function fxKeyName(key) { return FX_KEYS[key] ? fxT(FX_KEYS[key]) : String(key || '').toUpperCase(); }
 function fxT(s, arg) { const v = window.T ? window.T(s) : s; return arg == null ? v : v.split('{0}').join(arg); }
@@ -5076,7 +5130,7 @@ async function loadNetworkInfo() {
 }
 
 // --- «Пульт с телефона» (remote.py) ----------------------------------------
-const REMOTE_PERM_LABELS = [['polls', 'Голосования'], ['wheel', 'Колесо удачи'], ['timer', 'Сабатон-таймер'], ['goals', 'Цели'], ['triggers', 'Триггеры'], ['tts', 'Озвучка']];
+const REMOTE_PERM_LABELS = [['polls', 'Голосования'], ['wheel', 'Колесо удачи'], ['timer', 'Сабатон-таймер'], ['goals', 'Цели'], ['triggers', 'Триггеры'], ['tts', 'Озвучка'], ['ticker', 'Бегущая строка'], ['blur', 'Blur']];
 var remoteInfo = null;  // var: deckLink() may run before this line
 let remotePollTimer = null;
 let remoteNetQrFor = '';
@@ -5102,12 +5156,10 @@ async function loadRemote(qr) {
   if (data) renderRemote(data);
 }
 
-function remoteTunnelText(t) {
-  if (t.phase === 'downloading') return T('скачиваю cloudflared… {0}%', t.progress || 0);
+function remoteNetText(t) {
   if (t.phase === 'starting') return T('подключаюсь…');
-  if (t.phase === 'on' && t.address === 'error') return T('включено, но до сервера Triggera не достучаться: пока действует временная ссылка');
   if (t.phase === 'on') return T('включено — ссылки «через интернет» работают');
-  if (t.phase === 'error') return T(t.error || 'ошибка') + (t.reason ? ' (' + t.reason + ')' : '');
+  if (t.phase === 'error') return T(t.error || 'ошибка');
   return T('выключено');
 }
 
@@ -5117,12 +5169,12 @@ function renderRemote(data) {
   if (o.qr_remote) document.getElementById('qrImage').innerHTML = o.qr_remote;
   document.getElementById('remoteOwnerUrl').textContent = o.lan;
   document.getElementById('remotePanelUrl').textContent = o.panel;
-  const t = data.tunnel;
+  const t = data.internet;
   const box = document.getElementById('remoteInternet');
   box.checked = !!t.wanted;
   box.disabled = !data.pro || !data.enabled;
-  const status = document.getElementById('remoteTunnelStatus');
-  status.textContent = data.pro ? remoteTunnelText(t) : T('доступно в PRO');
+  const status = document.getElementById('remoteNetStatus');
+  status.textContent = data.pro ? remoteNetText(t) : T('доступно в PRO');
   status.classList.toggle('on', t.phase === 'on');
   status.classList.toggle('bad', t.phase === 'error');
   document.getElementById('remoteNetBox').hidden = !o.internet;
@@ -5138,10 +5190,8 @@ function renderRemote(data) {
   renderRemoteLinks(data);
   refreshDeckLinks();
   clearTimeout(remotePollTimer);
-  if (t.phase === 'downloading' || t.phase === 'starting') {
-    remotePollTimer = setTimeout(() => loadRemote(false), 1000);
-  } else if (t.wanted && (t.phase === 'error' || t.address === 'wait' || t.address === 'error')) {
-    remotePollTimer = setTimeout(() => loadRemote(remoteNetQrFor !== o.internet), 3000);
+  if (t.phase === 'starting' || t.phase === 'error') {
+    remotePollTimer = setTimeout(() => loadRemote(remoteNetQrFor !== o.internet), t.phase === 'error' ? 3000 : 1000);
   } else if (o.internet && remoteNetQrFor !== o.internet) {
     loadRemote(true);
   }
@@ -5204,7 +5254,7 @@ function renderRemoteLinks(data) {
     if (link.super) {
       const about = document.createElement('div');
       about.className = 'hint';
-      about.textContent = T('Все кнопки пульта и вкладка «Создать». Менять и удалять может только созданное с пульта, ваши триггеры не тронет. Давайте такую ссылку тем, кому доверяете: созданное сразу работает на эфире.');
+      about.textContent = T('Все кнопки пульта и вкладка «Настройка»: там можно менять и удалять все ваши триггеры и виджеты. Аккаунты, пароли, ключи и подписка на пульт не передаются. Давайте такую ссылку только тем, кому доверяете.');
       const lab = document.createElement('label');
       lab.className = 'checkbox-row';
       const cb = document.createElement('input');
@@ -5260,7 +5310,7 @@ async function remoteResetOwner() {
 async function remoteToggleInternet(box) {
   const want = box.checked;
   box.disabled = true;
-  const d = await remoteCall('POST', '/api/remote/tunnel', {on: want});
+  const d = await remoteCall('POST', '/api/remote/internet', {on: want});
   box.disabled = false;
   if (d) renderRemote(d); else loadRemote(false);
 }
@@ -5268,7 +5318,7 @@ async function remoteToggleInternet(box) {
 function updateRemoteUi(data) {
   if (!remoteInfo) return;
   const pro = !planFree();
-  if (data.remote_tunnel !== remoteInfo.tunnel.phase || pro !== remoteInfo.pro) loadRemote(false);
+  if (data.remote_internet !== remoteInfo.internet.phase || pro !== remoteInfo.pro) loadRemote(false);
 }
 
 async function refreshLogs() {
@@ -5927,7 +5977,7 @@ function applyPlanLocks() {
   const free = planFree();
   const proBlocks = new Set(free ? license.pro_blocks : []);
   document.querySelectorAll('.card').forEach(card => {
-    const locked = free && ((card.dataset.block && proBlocks.has(card.dataset.block)) || PLAN_LOCK_CARD_IDS.includes(card.id));
+    const locked = free && ((card.dataset.block && !card.hasAttribute('data-free') && proBlocks.has(card.dataset.block)) || PLAN_LOCK_CARD_IDS.includes(card.id));
     if (locked !== card.classList.contains('pro-locked')) setCardLock(card, locked);
   });
   const limits = (license && license.limits) || {};
@@ -6226,12 +6276,12 @@ let savedBody = '', failedBody = '', saveRetryAt = 0, lastInputAt = 0, saveChain
 const undoStack = [];
 const icon = name => '<svg class="i" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 const escHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-// What a superadmin made on the remote: who, and the id the phone knows it by.
+// The id the remote control knows an item by, and the superadmin who made it.
 function madeBySet(row, x) {
   row.dataset.remoteId = x.remote_id || '';
   row.dataset.createdBy = x.created_by || '';
   const head = row.querySelector('.poll-key-chip');
-  if (!x.remote_id || !head) return;
+  if (!x.created_by || !head) return;
   const chip = document.createElement('span');
   chip.className = 'by-chip';
   chip.title = 'Создано с пульта';
@@ -6239,8 +6289,9 @@ function madeBySet(row, x) {
   chip.textContent = madeByText(row);
   head.before(chip);
 }
-const madeByOf = row => ({remote_id: row.dataset.remoteId || '', created_by: row.dataset.createdBy || ''});
-const madeByText = row => row.dataset.remoteId ? '📱 ' + (row.dataset.createdBy || T('с пульта')) : '';
+const newItemId = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
+const madeByOf = row => ({remote_id: row.dataset.remoteId || (row.dataset.remoteId = newItemId()), created_by: row.dataset.createdBy || ''});
+const madeByText = row => row.dataset.createdBy ? '📱 ' + row.dataset.createdBy : '';
 const userText = s => '<span data-no-i18n>' + escHtml(s) + '</span>';
 
 function setSaveState(kind, text) {
@@ -6848,7 +6899,8 @@ function effectsMarkup() {
 
 // ===== «Эффект на время» ====================================================
 const FX_KINDS = [['key', 'Запретить клавишу'], ['mouse_slow', 'Сделать мышь медленной'], ['mouse_fast', 'Сделать мышь быстрой'],
-  ['voice_robot', 'Голос робота'], ['voice_chipmunk', 'Голос бурундука'], ['voice_echo', 'Эхо в голосе']];
+  ['voice_robot', 'Голос робота'], ['voice_chipmunk', 'Голос бурундука'], ['voice_giant', 'Голос великана'], ['voice_demon', 'Голос демона'],
+  ['voice_alien', 'Голос пришельца'], ['voice_radio', 'Голос по рации'], ['voice_underwater', 'Голос под водой'], ['voice_stutter', 'Заикание'], ['voice_echo', 'Эхо в голосе']];
 const FX_KEY_NAMES = new Set(("a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9 - = [ ] ; ' , . / ` space tab enter return esc escape backspace " +
   "ctrl shift up down left right insert delete home").split(' ').concat(['caps lock', 'page up', 'page down', String.fromCharCode(92)], Array.from({length: 24}, (x, i) => 'f' + (i + 1))));
 const fxKeyOf = text => String(text || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -6917,16 +6969,19 @@ async function voicePeek() {  // only what the triggers page needs to know
 }
 
 async function voiceOpen() {
-  if (disabledBlocks.has('voice') || (planFree() && license.pro_blocks.includes('voice'))) return;
+  if (disabledBlocks.has('voice')) return;
   await voicePeek();
-  if (!voiceDevices) await voiceScan();
+  // The free plan can only give its microphone to another computer: the
+  // sound helper isn't started before that is wanted.
+  const free = planFree() && license.pro_blocks.includes('voice');
+  if (!voiceDevices && (!free || (voiceState && voiceState.send.on))) await voiceScan();
   voiceRender();
   if (!voiceTimer) voiceTimer = setInterval(voiceTick, 250);
 }
 
 async function voiceTick() {
   if (activePage !== 'tts') { clearInterval(voiceTimer); voiceTimer = null; return; }
-  if (document.hidden || !voiceState || !(voiceState.config.on || voiceChecking)) return;
+  if (document.hidden || !voiceState || !(voiceState.config.on || voiceChecking || voiceState.config.input === MIC_NET || (voiceState.send || {}).state !== 'off')) return;
   const before = voiceSaves;
   let d = null;
   try { d = await (await fetch('/api/voice')).json(); } catch (e) { return; }
@@ -6951,18 +7006,21 @@ async function voiceSave() {
   voiceRender();
 }
 
+const MIC_NET = '@net';  // the microphone of another computer (mic_net.py)
 const isCable = name => /\bcable\b.*\binput\b/i.test(name);
 function voiceRender() {
   const byId = id => document.getElementById(id), d = voiceDevices || {inputs: [], outputs: []}, s = voiceState;
   if (!s) return;
-  const list = (id, first, names, value) => {
-    const el = byId(id), all = names.includes(value) || !value ? names : names.concat([value]), sig = JSON.stringify([first, all, value]);
+  const net = s.net || {computers: [], asking: []};
+  const list = (id, first, names, value, more) => {
+    const el = byId(id), all = names.includes(value) || !value || value === MIC_NET ? names : names.concat([value]), sig = JSON.stringify([first, all, value, more]);
     if (el._sig === sig || document.activeElement === el) return;
     el._sig = sig;
-    el.innerHTML = '<option value="">' + escHtml(first) + '</option>' + all.map(n => '<option value="' + escHtml(n) + '">' + escHtml(n) + '</option>').join('');
+    el.innerHTML = '<option value="">' + escHtml(first) + '</option>' + all.map(n => '<option value="' + escHtml(n) + '">' + escHtml(n) + '</option>').join('') + (more ? '<option value="' + MIC_NET + '">' + escHtml(more) + '</option>' : '');
     el.value = value;
   };
-  list('vcInput', T('Микрофон по умолчанию'), d.inputs, s.config.input);
+  list('vcInput', T('Микрофон по умолчанию'), d.inputs, s.config.input, T('Микрофон с другого компьютера') + (net.name ? ' (' + net.name + ')' : ''));
+  voiceNetRender(s, net, d, list);
   list('vcOutput', T('Автоматически: VB-CABLE'), d.outputs, s.config.output);
   const cable = d.outputs.some(isCable), state = byId('vcCable');
   state.className = 'vc-state' + (cable || s.config.output ? ' ok' : '');
@@ -6982,6 +7040,7 @@ on_air: link.sound || !byLink ? ((byLink ? link.delay_ms : st.delay_ms) ? T('Г�
       : link.silent ? T('Ссылка открыта, но звук в ней выключен. Включите звук этого источника.') : T('Микрофон работает. Осталось открыть ссылку в LIVE Studio или OBS (шаг 3).'),
     mute: T('Работает, но микрофон молчит. Скажите что-нибудь или выберите другой микрофон.'),
     starting: T('Запускается…'), no_cable: T('Виртуальный микрофон не найден. Поставьте VB-CABLE или выберите другое устройство.'),
+    no_net: net.mic === 'no_mic' ? T('На том компьютере не найден микрофон.') : net.name ? T('«{0}» на связи, но звука пока нет.', net.name) : T('Жду звук с другого компьютера.'),
     no_mic: T('Микрофон не найден. Проверьте, что он подключён.'), no_output: T('Выбранный выход не найден.'),
     error: T('Не получается открыть устройство. Закройте программы, которые заняли микрофон.'),
   };
@@ -6993,7 +7052,141 @@ on_air: link.sound || !byLink ? ((byLink ? link.delay_ms : st.delay_ms) ? T('Г�
   const c = s.check || {}, fresh = c.at && Date.now() / 1000 - c.at < 20, tried = byId('vcTryState');
   voiceChecking = !!fresh && ['starting', 'recording', 'playing'].includes(c.check);
   byId('vcTry').querySelectorAll('button').forEach(b => { b.disabled = voiceChecking; });
-  tried.textContent = !fresh ? '' : c.check === 'playing' ? T('Играю…') : c.check === 'done' ? '' : c.check === 'error' ? (c.error === 'no_mic' ? say.no_mic : say.error) : T('Говорите…');
+  tried.textContent = !fresh ? '' : c.check === 'playing' ? T('Играю…') : c.check === 'done' ? '' : c.check === 'error' ? (say[c.error] || say.error) : T('Говорите…');
+  micRender(s, st, tried.textContent);
+}
+
+// --- a microphone of another computer: here (vcNet) and there (vcSend) ---
+function netRow(text, buttons) {
+  const row = document.createElement('div'), label = document.createElement('span');
+  row.className = 'vc-net-row';
+  label.textContent = text;
+  label.setAttribute('data-no-i18n', '');
+  row.append(label, ...buttons.map(b => { const e = document.createElement('button'); e.type = 'button'; e.className = b[1]; e.textContent = b[0]; e.addEventListener('click', b[2]); return e; }));
+  return row;
+}
+function drawOnce(el, sig, rows) {  // a button must not be replaced under the pointer
+  if (el._sig === sig) return;
+  el._sig = sig;
+  el.replaceChildren(...rows());
+}
+async function voicePost(url, body, method) {
+  voiceSaves++;
+  let d = null;
+  if (method) { try { d = await (await fetch(url, {method: method})).json(); } catch (e) { toast('Нет связи с программой'); } } else d = await deskPost(url, body);
+  voiceSaves++;
+  if (d) voiceState = d;
+  voiceRender();
+  return d;
+}
+function voiceNetRender(s, net, d, list) {
+  const byId = id => document.getElementById(id), on = s.config.input === MIC_NET, send = s.send || {state: 'off'};
+  byId('vcNet').hidden = !on;
+  if (on) {
+    byId('vcNetAddress').textContent = net.address || '';
+    byId('vcNetHow').hidden = net.computers.some(c => c.online);
+    drawOnce(byId('vcNetAsk'), JSON.stringify(net.asking), () => net.asking.map(q => netRow(T('Компьютер «{0}» хочет передавать сюда звук микрофона.', q.name), [
+      [T('Разрешить'), 'btn-primary', () => voicePost('/api/mic/allow', {id: q.id, ok: true})], [T('Отклонить'), 'btn-secondary', () => voicePost('/api/mic/allow', {id: q.id, ok: false})]])));
+    drawOnce(byId('vcNetList'), JSON.stringify(net.computers), () => net.computers.map(c => netRow('🖥 ' + c.name + ' · ' + (c.online ? T('на связи') : T('не на связи')), [
+      [T('Отключить'), 'btn-secondary', () => { if (confirm(T('Отключить «{0}»? Чтобы вернуть его, понадобится новое разрешение.', c.name))) voicePost('/api/mic/computers/' + c.id, null, 'DELETE'); }]])));
+  }
+  list('vsInput', T('Микрофон по умолчанию'), d.inputs, send.input || '');
+  const busy = send.state !== 'off' && send.state !== 'refused', box = byId('vsState'), name = send.name || '';
+  byId('vsInput').style.display = voiceDevices ? '' : 'none';
+  byId('vsLevel').parentElement.style.display = busy ? '' : 'none';
+  byId('vsStop').style.display = busy ? '' : 'none';
+  byId('vsFind').style.display = busy ? 'none' : '';
+  document.querySelector('.vs-manual').style.display = busy ? 'none' : '';
+  if (busy) byId('vsFound').replaceChildren();
+  box.textContent = send.state === 'on' && send.mic === 'no_mic' ? T('Микрофон не найден. Проверьте, что он подключён.') : {
+    asking: T('Нажмите «Разрешить» в Triggera на компьютере «{0}».', name), refused: T('На том компьютере отказали. Найдите его ещё раз.'),
+    idle: T('Подключено к «{0}». Звук пойдёт, когда там включат микрофон.', name), on: T('Звук идёт на «{0}».', name), lost: T('Нет связи с «{0}». Подключаюсь снова…', name)}[send.state] || (vsSay || '');
+  box.className = 'hint vc-status' + (send.state === 'on' && send.mic !== 'no_mic' ? ' ok' : ['refused', 'lost', 'on'].includes(send.state) ? ' bad' : '');
+  byId('vsLevel').style.width = Math.min(100, Math.sqrt(send.level || 0) * 160) + '%';
+}
+let vsSay = '';
+async function vsFind() {
+  const byId = id => document.getElementById(id);
+  byId('vsFind').disabled = true; vsSay = T('ищу…'); voiceRender();
+  let found = [];
+  if (!voiceDevices) await voiceScan();
+  try { found = (await (await fetch('/api/mic/find')).json()).computers || []; } catch (e) {}
+  byId('vsFind').disabled = false;
+  vsSay = found.length ? '' : T('Не нашёл. Проверьте, что оба компьютера в одной сети, на том запущена Triggera и выбран «Микрофон с другого компьютера», а брандмауэр Windows её не блокирует. Можно вписать адрес вручную.');
+  byId('vsFound').replaceChildren(...found.map(c => netRow('🖥 ' + c.name + ' · ' + c.address, [[T('Подключить'), 'btn-primary', () => vsConnect(c.address)]])));
+  voiceRender();
+}
+async function vsConnect(address) {
+  if (!voiceDevices) await voiceScan();
+  vsSay = T('подключаюсь…'); voiceRender();
+  const d = await voicePost('/api/mic/send', {on: true, address: address, input: document.getElementById('vsInput').value});
+  vsSay = '';
+  if (!d) voiceRender();
+}
+
+// --- «Настройки микрофона» (mic_dsp.py) ---
+const MIC_SETS = {  // the volume stays as the streamer has set it
+  off: {gain: 0, noise: 0, lowcut: 0, gate: -80, low: 0, mid: 0, high: 0, comp: 0, deess: 0},
+  clear: {noise: 2, lowcut: 80, gate: -80, low: 0, mid: 1, high: 2, comp: 35, deess: 20},
+  noisy: {noise: 3, lowcut: 100, gate: -50, low: 0, mid: 1, high: 1, comp: 30, deess: 0},
+  radio: {noise: 2, lowcut: 70, gate: -80, low: 4, mid: -1, high: 4, comp: 65, deess: 40}};
+let micNow = null, micTimer = null, micTouched = 0;
+const micText = (k, v) => k === 'gain' || k === 'low' || k === 'mid' || k === 'high' ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' ' + T('дБ')
+  : k === 'gate' ? (v <= -80 ? T('выкл') : '−' + Math.abs(v) + ' ' + T('дБ')) : k === 'lowcut' ? (v < 40 ? T('выкл') : v + ' ' + T('Гц')) : v ? v + '%' : T('выкл');
+function micSet(change) {
+  micNow = Object.assign({}, micNow, change);
+  micTouched = Date.now();
+  micDraw();
+  clearTimeout(micTimer);
+  micTimer = setTimeout(async () => { const d = await deskPost('/api/voice/mic', micNow); micTouched = Date.now(); if (d) voiceState = d; }, 120);
+}
+function micDraw() {
+  const card = document.getElementById('micCard');
+  card.querySelectorAll('.mic-row[data-k]').forEach(row => {
+    const k = row.dataset.k, v = micNow[k], input = row.querySelector('input');
+    if (k === 'noise') { row.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === v))); return; }
+    if (Number(input.value) !== v) input.value = v;
+    const text = micText(k, v);
+    input.setAttribute('aria-valuetext', text);
+    row.querySelector('output').textContent = text;
+    row.classList.toggle('off', k === 'gate' ? v <= -80 : k === 'lowcut' ? v < 40 : !v);
+  });
+  card.querySelectorAll('[data-set]').forEach(b => { const want = MIC_SETS[b.dataset.set]; b.setAttribute('aria-pressed', String(Object.keys(want).every(k => want[k] === micNow[k]))); });
+  const mark = document.getElementById('micGateMark');  // on the microphone's own scale, so without the volume
+  mark.style.display = micNow.gate > -80 ? '' : 'none';
+  mark.style.left = Math.max(0, Math.min(100, (micNow.gate - micNow.gain + 80) / 80 * 100)) + '%';
+}
+function micRender(s, st, tried) {
+  if (!micNow || Date.now() - micTouched > 1500) {
+    const fresh = JSON.stringify(s.mic || {});
+    if (JSON.stringify(micNow) !== fresh) { micNow = JSON.parse(fresh); micDraw(); }
+  }
+  const byId = id => document.getElementById(id), live = s.config.on && st.state === 'on', width = v => (live && v > 0.0001 ? Math.max(0, Math.min(100, (20 * Math.log10(v) + 80) / 80 * 100)) : 0) + '%';
+  byId('micIn').style.width = width(st.level || 0);
+  byId('micOut').style.width = width(st.out || 0);
+  byId('micGateMark').classList.toggle('shut', live && st.gate === false);
+  const note = byId('micNote'), text = st.trouble ? T('Шумоподавление не запустилось: {0}', st.trouble) : s.config.on ? '' : T('Сейчас микрофон идёт мимо Triggera. Настройки заработают, когда выше включено «Направлять микрофон через Triggera».');
+  if (note.textContent !== text) note.textContent = text;
+  byId('micTry').querySelectorAll('button').forEach(b => { b.disabled = voiceChecking; });
+  byId('micTryState').textContent = tried;
+}
+function setupMic() {
+  const byId = id => document.getElementById(id), card = byId('micCard');
+  card.addEventListener('input', e => { const row = e.target.closest('.mic-row'); if (row && micNow) { const v = Number(e.target.value), k = row.dataset.k; micSet({[k]: k === 'lowcut' && v < 40 ? 0 : v}); } });
+  card.addEventListener('dblclick', e => { const row = e.target.closest('.mic-row'); if (row && e.target.type === 'range') micSet({[row.dataset.k]: MIC_SETS.off[row.dataset.k]}); });
+  byId('micNoise').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b && micNow) micSet({noise: Number(b.dataset.n)}); });
+  byId('micSets').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (b && micNow) micSet(MIC_SETS[b.dataset.set]); });
+  byId('micTry').addEventListener('click', async e => {
+    const b = e.target.closest('[data-raw]');
+    if (b && !voiceChecking) await voicePost('/api/voice/check', {voice: '', raw: b.dataset.raw === '1'});
+  });
+  byId('vsFind').addEventListener('click', vsFind);
+  byId('vsStop').addEventListener('click', () => voicePost('/api/mic/send', {on: false}));
+  byId('vsConnect').addEventListener('click', () => { const a = byId('vsAddress').value.trim(); if (a) vsConnect(a); else byId('vsAddress').focus(); });
+  byId('vsAddress').addEventListener('keydown', e => { if (e.key === 'Enter') byId('vsConnect').click(); });
+  byId('vsInput').addEventListener('change', () => { byId('vsInput').blur(); if (voiceState && voiceState.send.on) voicePost('/api/mic/send', {on: true, input: byId('vsInput').value}); });
+  byId('vsInput').setAttribute('aria-label', T('Выберите свой микрофон'));
+  byId('vsAddress').setAttribute('aria-label', T('Подключиться по адресу'));
 }
 
 // ===== «Бегущая строка» and «Blur» ===========================================
@@ -7114,6 +7307,7 @@ function setupLayers() {
 }
 
 function setupVoice() {
+  setupMic();
   const byId = id => document.getElementById(id);
   byId('vcInput').setAttribute('aria-label', T('Выберите свой микрофон'));
   byId('vcOutput').setAttribute('aria-label', T('Отправлять голос в виртуальный микрофон'));
@@ -7301,8 +7495,7 @@ function readTriggerAction(row) {
     overlay: overlaySettingsOf(row),
     ticker: tkOf(row),
     effect: fxOf(row),
-    remote_id: row.dataset.remoteId || '',
-    created_by: row.dataset.createdBy || '',
+    ...madeByOf(row),
   };
 }
 const tpSavable = {gift: row => !!row.querySelector('.trigger-gift').value.trim(), like: row => parseInt(row.querySelector('.like-trigger-likes').value, 10) > 0};

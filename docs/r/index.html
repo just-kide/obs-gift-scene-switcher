@@ -24,14 +24,14 @@
 </head>
 <body>
 <main><img src="../img/logo.svg" alt="Triggera"><h1 id="h" role="status"></h1><p id="p"></p><div class="bar" id="bar"><i></i></div><button type="button" id="b" hidden></button></main>
+<script src="relay.js?v=4305ee18"></script>
 <script>
-// The permanent link of a phone remote: /r/#<address id>.<key>. Asks our server
-// where that remote is right now and opens it there. What stands after # is
-// never sent to a server by the browser: only the id goes to ours.
+// The permanent link of a phone remote: /r/#<id>.<key>. Waits until the streamer's program
+// is there (relay.js), then opens the copy of the remote that goes with its version.
+// What stands after # is never sent to a server by the browser.
 var TEXTS = {"uk":{"wait":"Відкриваю пульт…","off":"Пульт зараз не на зв'язку","off_p":"Попросіть стримера запустити Triggera й увімкнути «Відкрити пульт через інтернет». Ця сторінка сама відкриє пульт, щойно він з'явиться.","again":"Перевірити зараз","bad":"Посилання неповне","bad_p":"Попросіть надіслати його ще раз і відкрийте повністю."},"en":{"wait":"Opening the remote…","off":"The remote is not online right now","off_p":"Ask the streamer to start Triggera and turn on “Open the remote over the internet”. This page will open the remote by itself as soon as it appears.","again":"Check now","bad":"The link is incomplete","bad_p":"Ask for it again and open the whole link."},"es":{"wait":"Abriendo el mando…","off":"El mando no está en línea ahora","off_p":"Pide al streamer que abra Triggera y active «Abrir el mando por internet». Esta página abrirá el mando sola en cuanto aparezca.","again":"Comprobar ahora","bad":"El enlace está incompleto","bad_p":"Pide que te lo envíen otra vez y ábrelo completo."},"ru":{"wait":"Открываю пульт…","off":"Пульт сейчас не на связи","off_p":"Попросите стримера запустить Triggera и включить «Открыть пульт через интернет». Эта страница сама откроет пульт, как только он появится.","again":"Проверить сейчас","bad":"Ссылка неполная","bad_p":"Попросите прислать её ещё раз и откройте целиком."},"kk":{"wait":"Пульт ашылуда…","off":"Пульт қазір желіде жоқ","off_p":"Стримерден Triggera-ны іске қосып, «Пультті интернет арқылы ашу» қосуын сұраңыз. Пульт пайда болғанда бұл бет оны өзі ашады.","again":"Қазір тексеру","bad":"Сілтеме толық емес","bad_p":"Оны қайта жіберуін сұрап, толық ашыңыз."},"fr":{"wait":"Ouverture de la télécommande…","off":"La télécommande n'est pas en ligne","off_p":"Demandez au streamer de lancer Triggera et d'activer « Ouvrir la télécommande par Internet ». Cette page ouvrira la télécommande dès qu'elle apparaîtra.","again":"Vérifier maintenant","bad":"Le lien est incomplet","bad_p":"Demandez-le à nouveau et ouvrez-le en entier."},"it":{"wait":"Apro il telecomando…","off":"Il telecomando ora non è in linea","off_p":"Chiedi allo streamer di avviare Triggera e attivare «Apri il telecomando via Internet». Questa pagina aprirà il telecomando da sola appena appare.","again":"Controlla ora","bad":"Il link è incompleto","bad_p":"Chiedi di inviartelo di nuovo e aprilo per intero."},"pt":{"wait":"Abrindo o controle…","off":"O controle não está online agora","off_p":"Peça ao streamer para abrir o Triggera e ativar «Abrir o controle pela internet». Esta página abre o controle sozinha assim que ele aparecer.","again":"Verificar agora","bad":"O link está incompleto","bad_p":"Peça para enviarem de novo e abra o link inteiro."},"de":{"wait":"Fernbedienung wird geöffnet…","off":"Die Fernbedienung ist gerade nicht online","off_p":"Bitten Sie den Streamer, Triggera zu starten und „Fernbedienung über das Internet öffnen“ einzuschalten. Diese Seite öffnet die Fernbedienung von selbst, sobald sie da ist.","again":"Jetzt prüfen","bad":"Der Link ist unvollständig","bad_p":"Lassen Sie ihn sich noch einmal schicken und öffnen Sie ihn vollständig."},"pl":{"wait":"Otwieram pilota…","off":"Pilot nie jest teraz online","off_p":"Poproś streamera, żeby uruchomił Triggerę i włączył „Otwórz pilota przez internet”. Ta strona sama otworzy pilota, gdy tylko się pojawi.","again":"Sprawdź teraz","bad":"Link jest niepełny","bad_p":"Poproś o ponowne wysłanie i otwórz go w całości."},"lt":{"wait":"Atidaromas pultas…","off":"Pultas dabar nepasiekiamas","off_p":"Paprašykite transliuotojo paleisti „Triggera“ ir įjungti „Atidaryti pultą per internetą“. Šis puslapis pats atidarys pultą, kai tik jis atsiras.","again":"Tikrinti dabar","bad":"Nuoroda nepilna","bad_p":"Paprašykite atsiųsti ją dar kartą ir atidarykite visą."},"lv":{"wait":"Atver pulti…","off":"Pults pašlaik nav tiešsaistē","off_p":"Palūdziet straumētājam palaist Triggera un ieslēgt „Atvērt pulti caur internetu”. Šī lapa pati atvērs pulti, tiklīdz tas parādīsies.","again":"Pārbaudīt tagad","bad":"Saite ir nepilnīga","bad_p":"Palūdziet to atsūtīt vēlreiz un atveriet visu."},"ja":{"wait":"リモコンを開いています…","off":"リモコンは今オフラインです","off_p":"配信者にTriggeraを起動して「インターネット経由でリモコンを開く」をオンにしてもらってください。つながると、このページが自動でリモコンを開きます。","again":"今すぐ確認","bad":"リンクが途中で切れています","bad_p":"もう一度送ってもらい、リンク全体を開いてください。"},"zh":{"wait":"正在打开遥控…","off":"遥控目前不在线","off_p":"请主播启动 Triggera 并开启“通过互联网打开遥控”。遥控上线后，此页面会自动打开它。","again":"立即检查","bad":"链接不完整","bad_p":"请对方重新发送，并打开完整的链接。"},"ko":{"wait":"리모컨을 여는 중…","off":"리모컨이 지금 연결되어 있지 않습니다","off_p":"스트리머에게 Triggera를 실행하고 “인터넷으로 리모컨 열기”를 켜 달라고 하세요. 리모컨이 연결되면 이 페이지가 자동으로 엽니다.","again":"지금 확인","bad":"링크가 완전하지 않습니다","bad_p":"다시 보내 달라고 하고 링크 전체를 여세요."}};
-var WHERE = 'https://license.triggera.workers.dev/v1/remote/where?id=';
 var lang = (navigator.languages || [navigator.language || 'en']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); }).find(function (l) { return TEXTS[l]; }) || 'en';
-var T = TEXTS[lang], link = /^#([a-z2-7]{16})\.([A-Za-z0-9_-]{20,64})$/.exec(location.hash), tries = 0, timer = 0, busy = false;
+var T = TEXTS[lang], link = /^#([a-z2-7]{16})\.([A-Za-z0-9_-]{20,64})$/.test(location.hash), net = window.remoteNet;
 var $ = function (id) { return document.getElementById(id); };
 document.documentElement.lang = lang;
 $('b').textContent = T.again;
@@ -42,34 +42,22 @@ function show(title, text, waiting, button) {
   $('bar').hidden = !waiting;
   $('b').hidden = !button;
 }
-function get(url, ms) {
-  var stop = new AbortController();
-  var t = setTimeout(function () { stop.abort(); }, ms);
-  return fetch(url, {cache: 'no-store', credentials: 'omit', signal: stop.signal}).finally(function () { clearTimeout(t); });
+async function open() {
+  var want = String(net.info.page || '').replace(/[^0-9a-z]/g, ''), page = want, l = String(net.info.lang || '').replace(/[^a-z]/g, '');
+  try { if (!want || !(await fetch('app/' + want + '/', {method: 'HEAD', cache: 'no-store'})).ok) page = 'latest'; } catch (e) { page = 'latest'; }
+  location.replace('app/' + page + '/?l=' + l + '&p=' + want + location.hash);
 }
-async function go() {
-  if (busy || document.hidden) return;
-  busy = true;
-  clearTimeout(timer);
-  try {
-    var where = (await (await get(WHERE + link[1], 10000)).json()).url || '';
-    // Only the addresses the program's tunnel can have.
-    if (/^https:\/\/[a-z0-9]+(-[a-z0-9]+)+\.trycloudflare\.com$/.test(where) && (await get(where + '/api/remote/ping', 8000)).ok) {
-      location.replace(where + '/remote?k=' + encodeURIComponent(link[2]));
-      return;
-    }
-  } catch (e) {}
-  busy = false;
-  tries++;
-  if (tries >= 2) show(T.off, T.off_p, true, true);
-  timer = setTimeout(go, tries < 15 ? 4000 : tries < 60 ? 10000 : 30000);
+function look() {
+  if (net.status === 'on') open();
+  else if (net.status === 'off') show(T.off, T.off_p, true, true);
+  else if (net.status === 'refused') show(net.detail || T.off, '', false, true);
 }
 
 if (!link) show(T.bad, T.bad_p, false, false);
-else { show(T.wait, '', true, false); go(); }
-$('b').addEventListener('click', go);
-document.addEventListener('visibilitychange', function () { if (link && !document.hidden) go(); });
+else { show(T.wait, '', true, false); if (net) { net.onchange = look; look(); } else show(T.off, '', false, false); }
+$('b').addEventListener('click', function () { show(T.wait, '', true, false); net.status = 'wait'; net.retry(); });
 window.addEventListener('hashchange', function () { location.reload(); });
+window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 </script>
 </body>
 </html>

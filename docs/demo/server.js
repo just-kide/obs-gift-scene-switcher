@@ -125,7 +125,8 @@
   function sceneOf(t) { return (t.type === 'obs_scene' || t.type === 'obs_source') && !off(t, 'obs') ? t.type === 'obs_source' ? t.source || t.scene : t.scene : ''; }
   function keysOf(t) { return off(t, 'keys') ? '' : t.keys || ''; }
   // «Эффект на время»: only the countdown, nothing happens to the visitor's own keys and mouse.
-  var effects = {}, voice = {on: false, mode: 'link', input: '', output: ''};
+  var effects = {}, voice = {on: false, mode: 'link', input: '', output: ''},
+    micSet = {gain: 0, noise: 0, lowcut: 0, gate: -80, low: 0, mid: 0, high: 0, comp: 0, deess: 0};
   function effectOf(t) { var e = t.effect || {}; return e.kind && !off(t, 'effect') && (e.kind !== 'key' || e.key) ? e : null; }
   function effectList() { return Object.keys(effects).map(function (k) { var e = effects[k]; return Object.assign({}, e, {left: Math.max(0, e.until - now())}); }).filter(function (e) { return e.left > 0; }); }
   function startEffect(e, short) {
@@ -351,26 +352,36 @@
     if (acts.length) { quiet = now() + 14; if (cur) skip(); cur = null; run(t, t.display_name || (t.gift && t.gift !== '*' ? t.gift : TX.test), ctx, true); }
     return {actions: acts, overlay: 1, ticker: 1, title: t.display_name || t.gift || ''};
   }
-  // --- The phone remote: ?k=mod is a moderator, ?k=super may create new things ----------
-  var made = [];
-  var SECTION = {gift: 'triggers', chat: 'chat_triggers', like: 'like_triggers', poll: 'polls', wheel: 'wheels', goal: 'goals'};
+  // --- The phone remote: ?k=mod is a moderator, ?k=super edits everything --------------
+  // The described fields are the program's own (remote_editor.py, see build_site.py).
+  var RE = DATA.remote, SECTION = Object.assign({}, RE.sections, RE.singles), PERMS = ['polls', 'wheel', 'timer', 'goals', 'triggers', 'tts', 'ticker', 'blur'];
   var fail = function (text) { return {status: 400, body: {detail: text}}; };
+  var one = function (kind) { return !!RE.singles[kind]; };
+  var newId = function () { return 'r' + (++ids) + Math.random().toString(36).slice(2, 8); };
   function remoteState(k) {
-    var s = status(), out = {name: TX.helper, owner: false, perms: SETUP.perms || ['polls', 'wheel', 'timer', 'goals', 'triggers', 'tts'], version: DATA.version,
+    var s = status(), out = {name: TX.helper, owner: false, perms: SETUP.perms || (k === 'super' ? PERMS : PERMS.slice(0, 6)), version: DATA.version,
       polls: (cfg.polls || []).map(function (p) { return {id: p.id, question: p.question}; }), poll: s.poll,
       wheels: (cfg.wheels || []).map(function (w) { return {id: w.id, title: w.title}; }), wheel: s.wheel, timer: s.subathon, goals: s.goals,
       triggers: (cfg.triggers || []).filter(function (t) { return t.gift && t.gift !== '*' && t.enabled !== false; }).map(function (t) { return {gift: t.gift, title: t.display_name || t.gift}; }),
-      tts: {enabled: ttsOn, queue: 0}};
-    ['polls', 'wheel', 'timer', 'goals', 'triggers', 'tts'].forEach(function (p) {
+      tts: {enabled: ttsOn, queue: 0}, blur: {on: (s.blur || {}).on, open: true}, ticker: {text: (s.ticker || {}).text || '', open: true}};
+    PERMS.forEach(function (p) {
       if (out.perms.indexOf(p) >= 0) return;
       ({polls: ['polls', 'poll'], wheel: ['wheels', 'wheel']}[p] || [p]).forEach(function (key) { delete out[key]; });
     });
-    if (k === 'super') out.create = {kinds: Object.keys(SECTION), keys: false, obs: true, scenes: [TX.scene], items: made.map(function (m) {
-      return {kind: m.kind, id: m.id, title: titleOf(m.kind, m.item), by: TX.helper, on: m.item.enabled !== false, likes: m.item.likes, run: m.item.id};
-    })};
+    if (k === 'super') {
+      var items = [];
+      Object.keys(RE.sections).forEach(function (kind) {
+        (cfg[SECTION[kind]] || []).forEach(function (x) {
+          x.remote_id = x.remote_id || newId();
+          items.push({kind: kind, id: x.remote_id, title: titleOf(kind, x), by: x.created_by || '', on: x.enabled !== false, likes: x.likes, run: x.id, event: kind === 'platform' ? x.platform + ':' + x.event : undefined, name: x.name || '', min: x.min_amount || 0});
+        });
+      });
+      Object.keys(RE.singles).forEach(function (kind) { items.push({kind: kind, id: '', title: '', by: '', on: (cfg[SECTION[kind]] || {}).enabled !== false}); });
+      out.create = {kinds: Object.keys(SECTION), keys: true, obs: true, scenes: [TX.scene], targets: [], items: items, triggers: out.triggers ? out.triggers.map(function (x) { return [x.gift, x.title]; }) : []};
+    }
     return out;
   }
-  function titleOf(kind, x) { return kind === 'poll' ? x.question : kind === 'wheel' || kind === 'goal' ? x.title : x.display_name || x.gift || (x.words || []).slice(0, 3).join(', ') || ''; }
+  function titleOf(kind, x) { return kind === 'poll' ? x.question : kind === 'wheel' || kind === 'goal' ? x.title : x.display_name || (kind === 'platform' ? '' : x.gift || (x.words || []).slice(0, 3).join(', ')) || ''; }
   function remoteAction(a, id, value) {
     if (a === 'poll_start') startPoll(id); else if (a === 'poll_stop') stopPoll(); else if (a === 'poll_hide') hidePoll();
     else if (a === 'wheel_spin') spin((cfg.wheels || []).find(function (x) { return x.id === id; }), '📱 ' + TX.helper);
@@ -381,33 +392,107 @@
     else if (a === 'goal_reset') { progress[id] = 0; send('goals', goalState()); }
     else if (a === 'trigger') { var t = (cfg.triggers || []).find(function (x) { return norm(x.gift) === norm(id); }); if (t) run(t, t.display_name || t.gift, sample(t.gift)); }
     else if (a === 'tts_mute' || a === 'tts_unmute') ttsOn = a === 'tts_unmute';
+    else if (a.indexOf('blur_') === 0) route('/api/blur/' + a.slice(5), {method: 'POST'});
+    else if (a.indexOf('ticker_') === 0) route('/api/ticker/' + a.slice(7), {method: 'POST'});
     hook('remote', a);
   }
+  var SPOT = RE.start;
+  function plainOf(kind, x) {
+    if (kind !== 'random') return x;
+    var out = {};
+    Object.keys(x).forEach(function (k) { out[k.replace(/^extra_/, '')] = x[k]; });
+    return out;
+  }
+  function fieldsOf(list, x) {
+    return (list || []).map(function (f) {
+      var v = x[f.k];
+      if (f.t === 'event') v = {event: (x.platform || 'twitch') + ':' + (x.event || 'bits'), min: x.min_amount || 0, name: x.name || ''};
+      if (f.t === 'gift') v = {name: x.gift || '', ids: x.gift_ids || []};
+      if (f.t === 'color') v = v || f.usual;
+      return Object.assign({}, f, {v: v});
+    });
+  }
+  function remoteForm(kind, item) {
+    var out = {fields: fieldsOf(RE.fields[kind], item), rows: RE.rows[kind]};
+    var row = function (x) { var r = {label: x.label || ''}; RE.rows[kind].forEach(function (f) { r[f.k] = x[f.k]; }); return r; };
+    if (kind === 'poll') return Object.assign(out, {question: item.question, options: (item.options || []).map(row), seconds: item.duration_seconds});
+    if (kind === 'wheel') return Object.assign(out, {title: item.title, sectors: (item.sectors || []).map(row), words: item.words || [], gift: item.gift || ''});
+    if (kind === 'goal') return Object.assign(out, {title: item.title, kind: item.kind, gift: item.gift, target: item.target});
+    if (kind === 'timer') return Object.assign(out, {enabled: !!item.enabled});
+    if (kind === 'blur') return Object.assign(out, {monitors: [[1920, 1080]]});
+    if (kind === 'overlay') {
+      var items = {};
+      RE.layout.forEach(function (k) { items[k] = Object.assign({}, item[k], {on: !!(item[k] || {}).enabled}); });
+      return {theme: item.theme || '', items: items};
+    }
+    if (RE.triggers.indexOf(kind) < 0) return out;
+    var x = plainOf(kind, item), ov = x.overlay || {}, bl = ov.blocks || {}, off = x.off_actions || [], place = {media: {x: ov.media ? ov.x : 50, y: ov.media ? ov.y : 38, width: ov.media ? ov.width : 50}}, on = {}, tk = x.ticker || {}, fx = x.effect || {};
+    var has = function (name) { return off.indexOf(name) < 0; };
+    Object.keys(SPOT).forEach(function (b) { place[b] = Object.assign({}, SPOT[b], bl[b]); on[b] = !!(bl[b] || {}).enabled; });
+    Object.assign(out, {enabled: x.enabled !== false, title: x.display_name || '',
+      alert: {on: has('alert') && (on.gift || on.avatar || on.nick || on.text || !!ov.media), gift: on.gift, avatar: on.avatar, nick: on.nick, text: on.text ? bl.text.text : '', media: ov.media || '', seconds: ov.duration || 0, place: place, volume: ov.volume, chroma: ov.chroma || '', similarity: ov.similarity, smoothness: ov.smoothness},
+      sound: {on: !!x.sound_file && has('sound'), file: x.sound_file || '', volume: x.sound_volume == null ? 100 : x.sound_volume, target: x.sound_target || 'pc'},
+      ticker: {on: !!tk.text && has('ticker'), text: tk.text || '', seconds: tk.seconds || 15},
+      scene: {on: x.type !== 'none' && !!x.scene && has('obs'), what: x.type === 'obs_source' ? 'source' : 'scene', name: x.scene || '', source: x.source || '', seconds: x.duration_seconds || 5, targets: []},
+      effect: Object.assign({kind: 'key', key: '', raw: false, seconds: 60, label: ''}, fx, {on: !!fx.kind && has('effect'), kind: fx.kind || 'key'}),
+      keys: {on: !!x.keys && has('keys'), combo: x.keys || '', hold: x.keys_hold_seconds || 0},
+      gift: x.gift || '', gift_ids: x.gift_ids || [], words: x.words || [], match: x.match || 'word', cooldown: x.cooldown_seconds, likes: x.likes});
+    return out;
+  }
+  function takeMore(kind, x, more) {
+    (RE.fields[kind] || []).forEach(function (f) {
+      if (!more || !(f.k in more)) return;
+      var v = more[f.k];
+      if (f.t === 'event') { var at = v.event.split(':'); Object.assign(x, {platform: at[0], event: at[1], min_amount: +v.min || 0, name: v.name || ''}); }
+      else if (f.t === 'gift') Object.assign(x, {gift: v.name, gift_ids: v.ids});
+      else x[f.k] = f.t === 'int' || f.t === 'num' ? Math.max(f.min, Math.min(f.max, +v || 0)) : f.t === 'color' && v === f.usual ? '' : v;
+    });
+  }
   function remoteBuild(kind, d, old) {
-    var clean = function (list) { return (list || []).map(function (s) { return String(s).trim(); }).filter(Boolean); }, x = Object.assign({form: d}, old || {}, {form: d});
-    if (kind === 'poll') { x.question = d.question; x.options = clean(d.options).map(function (l) { return {label: l}; }); x.duration_seconds = +d.seconds || 0; x.results_seconds = 6; return x.question && x.options.length > 1 ? x : null; }
-    if (kind === 'wheel') { x.title = d.title; x.gift = d.gift; x.sectors = clean(d.sectors).map(function (l, i) { return {label: l, color: ['#8b5cf6', '#ec4899', '#06b6d4', '#f59e0b', '#22c55e', '#ef4444'][i % 6]}; }); x.spin_seconds = 5; return x.sectors.length > 1 ? x : null; }
+    var clean = function (list) { return (list || []).map(function (s) { return String(s).trim(); }).filter(Boolean); }, x = clone(old || {});
+    var rows = function (list, was) { return (list || []).map(function (r, i) { var o = Object.assign({}, (was || []).find(function (w) { return w.label === r.was; }), r); delete o.was; if (kind === 'wheel' && !o.color) o.color = ['#8b5cf6', '#ec4899', '#06b6d4', '#f59e0b', '#22c55e', '#ef4444'][i % 6]; return o; }); };
+    takeMore(kind, x, d.more);
+    if (kind === 'poll') { x.question = d.question; x.options = rows(d.options, x.options); x.duration_seconds = +d.seconds || 0; return x.question && x.options.length > 1 ? x : null; }
+    if (kind === 'wheel') { x.title = d.title; x.gift = d.gift; x.words = d.words || []; x.sectors = rows(d.sectors, x.sectors); x.spin_seconds = x.spin_seconds || 5; return x.sectors.length > 1 ? x : null; }
     if (kind === 'goal') { x.title = d.title; x.kind = d.kind || 'coins'; x.gift = d.gift; x.target = +d.target || 0; return x.title && x.target > 0 ? x : null; }
-    var al = d.alert || {}, sc = d.scene || {}, spot = {gift: {x: 50, y: 40, size: 30}, avatar: {x: 50, y: 22, size: 20}, nick: {x: 50, y: 56, size: 7}, text: {x: 50, y: 62, size: 7}}, blocks = {};
-    if (al.on) ['gift', 'avatar', 'nick', 'text'].forEach(function (b) { if (al[b]) blocks[b] = Object.assign({enabled: true}, spot[b], b === 'text' ? {text: al.text} : {}); });
-    Object.assign(x, {display_name: d.title || '', overlay: {duration: +al.seconds || 5, blocks: blocks}, type: sc.on && sc.name ? 'obs_scene' : 'none', scene: sc.on ? sc.name : '', duration_seconds: +sc.seconds || 5});
-    if (kind === 'gift') Object.assign(x, {gift: d.gift, gift_ids: d.gift_ids || [], combo_once: true}); else if (kind === 'chat') x.words = clean(d.words); else x.likes = +d.likes || 0;
-    return (x.gift || (x.words || []).length || x.likes) && (Object.keys(blocks).length || x.scene) ? x : null;
+    if (kind === 'overlay') {
+      x.theme = d.theme;
+      RE.layout.forEach(function (k) { if (d.items[k]) { x[k] = Object.assign({}, x[k], d.items[k], {enabled: d.items[k].on}); delete x[k].on; } });
+      return x;
+    }
+    if ('enabled' in d) x.enabled = d.enabled;
+    if (RE.triggers.indexOf(kind) < 0) return x;
+    var p = plainOf(kind, x), al = d.alert || {}, so = d.sound || {}, tk = d.ticker || {}, sc = d.scene || {}, fx = d.effect || {}, ke = d.keys || {}, off = [], ov = Object.assign({}, p.overlay), bl = clone(ov.blocks || {}), act = {};
+    ['gift', 'avatar', 'nick', 'text'].forEach(function (b) { bl[b] = Object.assign({}, SPOT[b], bl[b], (al.place || {})[b], {enabled: !!al[b]}); });
+    bl.text.text = al.text || '';
+    Object.assign(ov, al.media ? (al.place || {}).media : {}, {media: al.media || '', blocks: bl, duration: +al.seconds || 0, chroma: al.chroma || '', volume: +al.volume, similarity: +al.similarity, smoothness: +al.smoothness});
+    if (!al.on) off.push('alert'); if (!so.on) off.push('sound'); if (!tk.on) off.push('ticker'); if (!sc.on) off.push('obs'); if (!fx.on) off.push('effect'); if (!ke.on) off.push('keys');
+    Object.assign(act, {overlay: ov, off_actions: off, sound_file: so.file || '', sound_volume: +so.volume, sound_target: so.target, ticker: {text: tk.text || '', seconds: +tk.seconds || 15}, type: sc.name ? (sc.what === 'source' ? 'obs_source' : 'obs_scene') : 'none', scene: sc.name || null, source: sc.source || null, duration_seconds: +sc.seconds || 5,
+      effect: {kind: fx.on || fx.key ? fx.kind : '', key: fx.key || '', raw: !!fx.raw, seconds: +fx.seconds || 60, label: fx.label || ''}, keys: ke.combo || null, keys_hold_seconds: +ke.hold || 0});
+    Object.keys(act).forEach(function (k) { x[(kind === 'random' ? 'extra_' : '') + k] = act[k]; });
+    if (one(kind)) return x;
+    x.display_name = d.title || '';
+    if (kind === 'gift') Object.assign(x, {gift: d.gift, gift_ids: d.gift_ids || []}); else if (kind === 'chat') Object.assign(x, {words: clean(d.words), match: d.match, cooldown_seconds: +d.cooldown || 0}); else if (kind === 'like') x.likes = +d.likes || 0;
+    return (x.gift || (x.words || []).length || x.likes || x.event) && off.length < 6 ? x : null;
   }
   function remoteEdit(b) {
-    var list = cfg[SECTION[b.kind]] = cfg[SECTION[b.kind]] || [], i = made.findIndex(function (m) { return m.id === b.id; }), m = made[i];
-    if (b.op === 'get') return m ? {status: 200, body: {id: m.id, form: m.item.form, state: remoteState('super')}} : fail(TX.inApp);
+    var key = SECTION[b.kind], single = one(b.kind), list = single ? [] : cfg[key] = cfg[key] || [], i = list.findIndex(function (x) { return b.id && x.remote_id === b.id; }), old = single ? cfg[key] || {} : list[i], id = b.id;
+    if (!single && !old && (b.id || (b.op !== 'save' && b.op !== 'get'))) return fail(TX.inApp);
+    if (b.op === 'get') return {status: 200, body: {id: id, form: old ? remoteForm(b.kind, old) : {new: true, fields: fieldsOf(RE.fields[b.kind], RE.fresh[b.kind] || {}), rows: RE.rows[b.kind]}, state: remoteState('super')}};
+    var before = clone(cfg);
     if (b.op === 'save') {
-      var x = remoteBuild(b.kind, b.data || {}, m && m.item); if (!x) return fail(TX.fillAll);
-      if (m) { list[list.indexOf(m.item)] = x; m.item = x; }
-      else { m = {kind: b.kind, id: 'r' + (++ids), item: x}; x.id = x.id || m.id; if (b.kind === 'goal') progress[x.id] = 0; if (b.kind === 'gift') list.unshift(x); else list.push(x); made.push(m); }
-      if (b.kind === 'goal') refresh();
-    } else if (!m) return fail(TX.inApp);
-    else if (b.op === 'toggle') m.item.enabled = m.item.enabled === false;
-    else if (b.op === 'delete') { list.splice(list.indexOf(m.item), 1); made.splice(i, 1); if (b.kind === 'goal') refresh(); }
-    else if (b.op === 'test') run(m.item, titleOf(b.kind, m.item), sample(m.item.gift), true);
+      var x = remoteBuild(b.kind, b.data || {}, old || RE.fresh[b.kind]); if (!x) return fail(TX.fillAll);
+      if (single) cfg[key] = x;
+      else if (old) list[i] = x;
+      else { id = x.remote_id = newId(); x.id = newId(); x.created_by = TX.helper; if (b.kind === 'goal') progress[x.id] = 0; if (b.kind === 'gift') list.unshift(x); else list.push(x); }
+    } else if (b.op === 'toggle') old.enabled = old.enabled === false;
+    else if (b.op === 'delete') list.splice(i, 1);
+    else if (b.op === 'test') run(plainOf(b.kind, old), titleOf(b.kind, old), sample(old.gift), true);
+    if (b.op !== 'test') { if (b.kind === 'overlay') widgetsChanged(); if (b.kind === 'ticker') tickerConfig(before.ticker); refresh(); hook('config', {before: before, now: cfg}); }
     rev++; hook('remote', b.op);
-    return {status: 200, body: {id: m.id, state: remoteState('super')}};
+    var r = {id: id, state: remoteState('super')};
+    if (b.op === 'test') Object.assign(r, {actions: ['alert'], overlay: 1});
+    return {status: 200, body: r};
   }
   function route(url, options) {
     var parts = url.split('?'), path = parts[0], q = new URLSearchParams(parts[1] || ''), post = (options.method || 'GET').toUpperCase() !== 'GET', body = {}, m;
@@ -432,10 +517,14 @@
     }
     if (path === '/test' || path === '/gift') { handleGift(q.get('gift') || body.gift || 'Rose', 1, YOU); return ok(); }
     if (path === '/api/effects/stop') { Object.keys(effects).forEach(function (k) { if (!body.id || k === body.id) delete effects[k]; }); send('overlay', {type: 'effects', items: effectList()}); return ok(desk()); }
-    if (path.indexOf('/api/voice') === 0) {
+    if (path === '/api/mic/find') return ok({computers: []});
+    if (path.indexOf('/api/voice') === 0 || path.indexOf('/api/mic/') === 0) {
       if (path === '/api/voice/devices') return ok({inputs: ['USB Microphone'], outputs: []});
       if (post && path === '/api/voice') voice = {on: !!body.on, mode: body.mode === 'device' ? 'device' : 'link', input: body.input || '', output: ''};
-      return ok({config: voice, state: voice.on ? {state: voice.mode === 'link' ? 'on' : 'no_cable', level: 0.05} : {state: 'off'}, check: {}, blocked: false, link: {open: false, sound: false, silent: false, delay_ms: 0, path: '/voice/demo.html'}});
+      if (post && path === '/api/voice/mic') micSet = body;
+      if (post && path === '/api/mic/send') return {status: 400, body: {detail: 'Тот компьютер не отвечает. Проверьте, что там запущена Triggera и выбран «Микрофон с другого компьютера»'}, headers: {}};
+      return ok({mic: micSet, net: {open: voice.input === '@net', address: '192.168.1.5:8080', asking: [], computers: [], name: '', mic: ''}, send: {on: false, state: 'off', name: '', input: ''},
+        config: voice, state: voice.on ? {state: voice.input === '@net' ? 'no_net' : voice.mode === 'link' ? 'on' : 'no_cable', level: 0.05, out: 0.07, gate: true, trouble: ''} : {state: 'off'}, check: {}, blocked: false, link: {open: false, sound: false, silent: false, delay_ms: 0, path: '/voice/demo.html'}});
     }
     if (path === '/api/overlay/widgets') { hook('config', {before: {overlay_widgets: cfg.overlay_widgets}, now: {overlay_widgets: body}}); cfg.overlay_widgets = body; rev++; widgetsChanged(); return ok({overlay_widgets: body}); }
     if (path === '/api/overlay/preview') {

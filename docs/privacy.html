@@ -41,7 +41,7 @@
   <p>We store the license key, the identifiers of the devices it is activated on, and the subscription status, to enforce the one-computer limit and to know whether PRO is paid. Our server runs on Cloudflare, which processes your IP address to deliver the request; we do not store IP addresses.</p>
   <p>When you connect to a TikTok LIVE stream, the App also asks our server for a temporary access pass. It sends the anonymous device identifier, the App version and, if PRO is on, proof of it. If the stream goes through tik.tools, it also sends the TikTok username, and we pass that name to tik.tools. We do not store any of this.</p>
   <p>If the App cannot connect to TikTok several times in a row, it reports this to our server: the type of error, the App version, whether PRO is on, and the device identifier. We receive the report as a Telegram message with only the first 8 characters of the identifier. The server deletes its copy when the problem is over.</p>
-  <p>If you turn on the remote over the internet, the App tells our server the temporary address of your remote, so that the permanent links can find it. The server keeps that address with a random code and deletes it when you turn the access off, or 2 days after the App last ran. The key in a link is never sent to our server.</p>
+  <p>If you turn on the remote over the internet, the App and the phones that open its links connect to our server, and it passes their messages on: button presses, the state of the stream, files a helper sends. These messages are encrypted with the key from the link, which is never sent to our server, so we cannot read them. The server does not store them.</p>
 
   <h2>3. Purchases</h2>
   <p>Payments are handled by Creem (creem.io), our Merchant of Record. Creem collects your name, email, billing address and payment details under its own privacy policy. From Creem we receive your email, name, country, order and subscription status, and your license key — to deliver PRO and to answer your support requests. We never receive your card details.</p>
@@ -55,7 +55,7 @@
     <tr><td>Twitch, Kick, YouTube</td><td>The channel name you enter; for Twitch sign-in, the official Twitch login (the token stays on your computer)</td></tr>
     <tr><td>Donatello, Donatik</td><td>Your API key for that service, to receive your donations</td></tr>
     <tr><td>Voice providers: Microsoft (free voices), Google Cloud, ElevenLabs</td><td>The text of the chat messages you choose to read aloud</td></tr>
-    <tr><td>Cloudflare (only if you turn on the remote over the internet)</td><td>The data passed between a moderator’s remote and your computer</td></tr>
+    <tr><td>Cloudflare (only if you turn on the remote over the internet)</td><td>The encrypted data passed between a moderator’s remote and your computer</td></tr>
     <tr><td>GitHub</td><td>A request to check for App updates and to download them</td></tr>
     <tr><td>National Bank of Ukraine, open.er-api.com</td><td>A request for exchange rates (to convert Super Chats and donations)</td></tr>
   </table>
@@ -100,7 +100,7 @@
   <p>Ми зберігаємо ключ, ідентифікатори пристроїв, на яких його активовано, і статус підписки, щоб дотримуватися ліміту в один комп'ютер й знати, чи оплачено PRO. Сервер працює на Cloudflare, який обробляє вашу IP-адресу, щоб доставити запит; ми IP-адрес не зберігаємо.</p>
   <p>Коли ви підключаєтеся до ефіру TikTok, Програма також просить у нашого сервера тимчасову перепустку. Вона надсилає анонімний ідентифікатор пристрою, версію Програми та, якщо PRO увімкнено, його підтвердження. Якщо ефір іде через tik.tools, вона надсилає ще й ім'я TikTok, і ми передаємо це ім'я сервісу tik.tools. Ми нічого з цього не зберігаємо.</p>
   <p>Якщо Програма кілька разів поспіль не може підключитися до TikTok, вона повідомляє про це наш сервер: вид помилки, версію Програми, чи ввімкнено PRO та ідентифікатор пристрою. Ми отримуємо це повідомлення в Telegram лише з першими 8 символами ідентифікатора. Сервер видаляє свою копію, коли збій минув.</p>
-  <p>Якщо ви вмикаєте пульт через інтернет, Програма повідомляє нашому серверу тимчасову адресу вашого пульта, щоб постійні посилання могли його знайти. Сервер зберігає цю адресу з випадковим кодом і видаляє її, коли ви вимикаєте доступ, або через 2 дні після останньої роботи Програми. Ключ із посилання на наш сервер не надсилається.</p>
+  <p>Якщо ви вмикаєте пульт через інтернет, Програма й телефони, на яких відкрито його посилання, підключаються до нашого сервера, і він передає їхні повідомлення: натискання кнопок, стан ефіру, файли від помічника. Ці повідомлення зашифровано ключем із посилання, який на наш сервер не надсилається, тому прочитати їх ми не можемо. Сервер їх не зберігає.</p>
 
   <h2>3. Покупки</h2>
   <p>Оплату приймає Creem (creem.io), наш продавець-посередник (Merchant of Record). Creem збирає ім'я, email, платіжну адресу й дані оплати за своєю політикою конфіденційності. Від Creem ми отримуємо email, ім'я, країну, статус замовлення й підписки та ваш ключ, щоб видати PRO й відповідати на звернення. Даних картки ми не отримуємо ніколи.</p>
@@ -114,7 +114,7 @@
     <tr><td>Twitch, Kick, YouTube</td><td>Назва каналу, яку ви ввели; для входу в Twitch використовується офіційна сторінка Twitch (токен залишається на вашому комп'ютері)</td></tr>
     <tr><td>Donatello, Donatik</td><td>Ваш ключ API цього сервісу, щоб отримувати ваші донати</td></tr>
     <tr><td>Сервіси озвучки: Microsoft (безкоштовні голоси), Google Cloud, ElevenLabs</td><td>Текст повідомлень чату, які ви вирішили озвучувати</td></tr>
-    <tr><td>Cloudflare (лише якщо ви ввімкнули пульт через інтернет)</td><td>Дані, що передаються між пультом модератора та вашим комп'ютером</td></tr>
+    <tr><td>Cloudflare (лише якщо ви ввімкнули пульт через інтернет)</td><td>Зашифровані дані, що передаються між пультом модератора та вашим комп'ютером</td></tr>
     <tr><td>GitHub</td><td>Запит перевірки й завантаження оновлень</td></tr>
     <tr><td>Національний банк України, open.er-api.com</td><td>Запит курсу валют (для перерахунку Super Chat і донатів)</td></tr>
   </table>
@@ -158,7 +158,7 @@
   <p>Мы храним ключ, идентификаторы устройств, на которых он активирован, и статус подписки — чтобы соблюдать лимит в один компьютер и знать, оплачен ли PRO. Сервер работает на Cloudflare, который обрабатывает ваш IP-адрес, чтобы доставить запрос; мы IP-адреса не храним.</p>
   <p>Когда вы подключаетесь к эфиру TikTok, Программа также просит у нашего сервера временный пропуск. Она отправляет анонимный идентификатор устройства, версию Программы и, если PRO включён, его подтверждение. Если эфир идёт через tik.tools, она отправляет ещё и ник TikTok, и мы передаём этот ник сервису tik.tools. Ничего из этого мы не храним.</p>
   <p>Если Программа несколько раз подряд не может подключиться к TikTok, она сообщает об этом на наш сервер: вид ошибки, версию Программы, включён ли PRO и идентификатор устройства. Мы получаем это сообщение в Telegram только с первыми 8 символами идентификатора. Сервер удаляет свою копию, когда сбой прошёл.</p>
-  <p>Если вы включаете пульт через интернет, Программа сообщает нашему серверу временный адрес вашего пульта, чтобы постоянные ссылки могли его найти. Сервер хранит этот адрес со случайным кодом и удаляет его, когда вы выключаете доступ, или через 2 дня после последней работы Программы. Ключ из ссылки на наш сервер не отправляется.</p>
+  <p>Если вы включаете пульт через интернет, Программа и телефоны, на которых открыты его ссылки, подключаются к нашему серверу, и он передаёт их сообщения: нажатия кнопок, состояние эфира, файлы от помощника. Эти сообщения зашифрованы ключом из ссылки, который на наш сервер не отправляется, поэтому прочитать их мы не можем. Сервер их не хранит.</p>
 
   <h2>3. Покупки</h2>
   <p>Оплату принимает Creem (creem.io) — наш продавец-посредник (Merchant of Record). Creem собирает имя, email, платёжный адрес и данные оплаты по своей политике конфиденциальности. От Creem мы получаем email, имя, страну, статус заказа и подписки и ваш ключ — чтобы выдать PRO и отвечать на обращения. Данные карты мы не получаем никогда.</p>
@@ -172,7 +172,7 @@
     <tr><td>Twitch, Kick, YouTube</td><td>Имя канала, которое вы ввели; при входе в Twitch — официальная страница входа Twitch (токен остаётся на вашем компьютере)</td></tr>
     <tr><td>Donatello, Donatik</td><td>Ваш ключ API этого сервиса, чтобы получать ваши донаты</td></tr>
     <tr><td>Сервисы озвучки: Microsoft (бесплатные голоса), Google Cloud, ElevenLabs</td><td>Текст сообщений чата, которые вы решили озвучивать</td></tr>
-    <tr><td>Cloudflare (только если вы включили пульт через интернет)</td><td>Данные, которые передаются между пультом модератора и вашим компьютером</td></tr>
+    <tr><td>Cloudflare (только если вы включили пульт через интернет)</td><td>Зашифрованные данные, которые передаются между пультом модератора и вашим компьютером</td></tr>
     <tr><td>GitHub</td><td>Запрос проверки и скачивания обновлений</td></tr>
     <tr><td>Национальный банк Украины, open.er-api.com</td><td>Запрос курса валют (для пересчёта Super Chat и донатов)</td></tr>
   </table>
