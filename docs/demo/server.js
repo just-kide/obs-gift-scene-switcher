@@ -130,7 +130,7 @@
   function effectOf(t) { var e = t.effect || {}; return e.kind && !off(t, 'effect') && (e.kind !== 'key' || e.key) ? e : null; }
   function effectList() { return Object.keys(effects).map(function (k) { var e = effects[k]; return Object.assign({}, e, {left: Math.max(0, e.until - now())}); }).filter(function (e) { return e.left > 0; }); }
   function startEffect(e, short) {
-    var id = e.kind === 'key' ? 'key:' + e.key : e.kind.split('_')[0], old = effects[id], from = old && old.kind === e.kind && old.until > now() ? old.until : now(), sec = short ? Math.min(10, e.seconds) : e.seconds;
+    var id = e.kind === 'key' ? 'key:' + e.key : /^click_/.test(e.kind) ? e.kind : e.kind.split('_')[0], old = effects[id], from = old && old.kind === e.kind && old.until > now() ? old.until : now(), sec = short ? Math.min(10, e.seconds) : e.seconds;
     effects[id] = {id: id, kind: e.kind, key: e.key, label: e.label || '', until: from + sec, total: from + sec - now()};
     send('overlay', {type: 'effects', items: effectList()});
     hook('effect', {kind: e.kind, key: e.key, seconds: effects[id].total});
@@ -530,6 +530,9 @@
     }
     if (path === '/test' || path === '/gift') { handleGift(q.get('gift') || body.gift || 'Rose', 1, YOU); return ok(); }
     if (path === '/api/effects/stop') { Object.keys(effects).forEach(function (k) { if (!body.id || k === body.id) delete effects[k]; }); send('overlay', {type: 'effects', items: effectList()}); return ok(desk()); }
+    if (post && path === '/api/network') { var net = DATA.answers[path]; net.remote = !!body.remote; net.base = net.remote ? net.name : net.here; return ok(net); }
+    if (path === '/api/news') return ok({items: []});
+    if (path === '/api/news/read') return ok({unread: 0, sig: ''});
     if (path === '/api/mic/find') return ok({computers: []});
     if (path.indexOf('/api/voice') === 0 || path.indexOf('/api/mic/') === 0) {
       if (path === '/api/voice/devices') return ok({inputs: ['USB Microphone'], outputs: []});

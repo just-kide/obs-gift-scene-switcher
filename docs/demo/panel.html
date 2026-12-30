@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=f3bc7d71"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=bff5bba4"></script>
 <meta charset="utf-8">
 <title>Triggera</title>
 <style>
@@ -1093,6 +1093,27 @@
   .ov-size-hint { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 12px; background: rgba(255,176,32,0.1); border: 1px solid rgba(255,176,32,0.4); color: var(--text); font-size: 13.5px; line-height: 1.5; } .ov-size-hint b { color: #ffd27a; } .ov-side .ov-size-hint, .tut .ov-size-hint { margin: 10px 0; }
   .cv-top { display: flex; align-items: center; gap: 16px; } .cv-top > div { flex: 1; min-width: 0; }
   .cv-link { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 10px 10px 16px; border-radius: 12px; background: var(--surface); } .cv-link-l { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dim2); } .cv-link code { flex: 1 1 200px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--text); }
+  /* the bell, the update window and own questions */
+  .bell { position: relative; } .bell b { position: absolute; right: 1px; top: 0; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #ff3b5f; color: #fff; font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; display: none; } .bell.has b { display: block; } .bell.has { color: var(--text); }
+  .bell.has svg.i { animation: bell 1.1s ease 2; transform-origin: 50% 10%; } @keyframes bell { 0%, 60%, 100% { transform: none; } 12% { transform: rotate(14deg); } 24% { transform: rotate(-12deg); } 36% { transform: rotate(8deg); } 48% { transform: rotate(-5deg); } }
+  .news-box { position: fixed; z-index: 150; width: min(400px, calc(100vw - 24px)); max-height: min(560px, calc(100vh - 90px)); overflow-y: auto; border: 1px solid var(--border-strong); border-radius: 16px; background: #14161e; box-shadow: 0 24px 60px -16px rgba(0,0,0,0.8); padding: 6px 18px 12px; } .news-box[hidden] { display: none; }
+  .news-box > h2 { margin: 12px 0 4px; font-size: 16px; font-weight: 650; text-transform: none; letter-spacing: normal; color: var(--text); }
+  .nw { padding: 12px 0 14px; } .nw + .nw { border-top: 1px solid var(--border-soft); } .nw h3 { margin: 0; font-size: 14.5px; font-weight: 650; color: var(--text); } .nw.new h3::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 8px 1px 0; border-radius: 50%; background: #ff3b5f; } .nw time { color: var(--dim2); font-size: 12.5px; }
+  .nw-none { color: var(--dim2); font-size: 13.5px; }
+  .rich { font-size: 14px; line-height: 1.55; color: #cfd3df; overflow-wrap: anywhere; } .rich p { margin: 8px 0; } .rich h3 { margin: 18px 0 6px; font-size: 15px; font-weight: 650; color: var(--text); } .rich > :first-child { margin-top: 4px; } .rich ul { margin: 6px 0; padding-left: 20px; } .rich li { margin: 7px 0; } .rich b { color: var(--text); font-weight: 650; } .rich a { color: var(--accent-text); } .rich code { background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+  a.btn-secondary { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 13.5px; }
+  .ask { width: min(440px, calc(100vw - 32px)); } .ask p { margin: 0; padding: 24px 24px 20px; font-size: 15px; line-height: 1.55; white-space: pre-line; } .ask .dlg-f { padding-top: 0; }
+  .dlg-f { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 14px 22px 20px; } .dlg-f .sp { flex: 1; }
+  .upd { width: min(620px, calc(100vw - 32px)); max-height: min(720px, calc(100vh - 48px)); } .upd[open] { display: flex; flex-direction: column; }
+  .upd-h { display: flex; align-items: center; gap: 16px; padding: 22px 16px 18px 24px; background: linear-gradient(110deg, rgba(124,92,255,0.28), rgba(255,59,122,0.2)); border-bottom: 1px solid var(--border-soft); }
+  .upd-h .mark { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #7c5cff, #ff3b7a); } .upd-h .mark svg { width: 44px; height: 44px; } .upd-h div:nth-child(2) { flex: 1; min-width: 0; } .upd-h h2 { margin: 0; font-size: 22px; font-weight: 700; color: var(--text); } .upd-h span { color: #cfcbe6; font-size: 13.5px; } .upd-h .icon-btn { align-self: flex-start; }
+  .upd-b { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 24px 10px; } .upd-b[hidden] { display: none; }
+  .upd-how { padding: 12px 24px 0; color: var(--dim2); font-size: 13.5px; line-height: 1.5; border-top: 1px solid var(--border-soft); } .upd-how:empty { display: none; }
+  .upd-bar { height: 8px; margin: 14px 24px 0; border-radius: 99px; background: var(--surface-3); overflow: hidden; } .upd-bar[hidden] { display: none; } .upd-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #7c5cff, #ff3b7a); transition: width .3s ease; }
+  #updMsg { flex: 1; font-size: 13.5px; color: var(--dim2); } #updMsg.bad { color: #ffb0ba; }
+  .news-pop { width: min(480px, calc(100vw - 32px)); } .news-pop-i { display: grid; place-items: center; width: 52px; height: 52px; margin: 26px auto 0; border-radius: 50%; background: linear-gradient(135deg, #7c5cff, #ff3b7a); color: #fff; } .news-pop-i svg.i { width: 26px; height: 26px; } .news-pop h2 { margin: 14px 24px 0; font-size: 20px; font-weight: 700; text-align: center; color: var(--text); } .news-pop .rich { max-height: 46vh; overflow-y: auto; padding: 6px 28px 4px; } .news-pop .dlg-f { justify-content: center; }
+  .net-where { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; font-size: 13px; color: var(--dim2); } .net-where p { flex: 1 1 100%; margin: 0; line-height: 1.5; max-width: 80ch; } .net-where .tp-tabs { flex: none; }
+  .tp-stage .tp-fx { position: absolute; transform: translate(-50%, -50%); z-index: 4; pointer-events: auto; cursor: grab; border-radius: 99px; } .tp-stage .tp-fx .w-fx { pointer-events: none; } .tp-stage .tp-fx:hover { outline: 1px dashed rgba(255,255,255,0.5); outline-offset: 3px; }
   .cv-stage-wrap { flex: 1; min-height: 260px; display: grid; place-items: center; }
   .cv-stage { position: relative; overflow: hidden; border-radius: 16px; container-type: inline-size; border: 1px solid var(--border-strong); background: repeating-conic-gradient(#1a1d27 0 25%, #14171f 0 50%) 0 0 / 26px 26px; }
   .cv-el { position: absolute; cursor: grab; touch-action: none; outline: 1px dashed transparent; outline-offset: 2px; border-radius: 4px; }
@@ -1220,7 +1241,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 7.7 7 6a2.3 2.3 0 0 1 4.2-1.3L12 9l.8-4.3A2.3 2.3 0 0 1 17 6c0 1.7-2 3-5 3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.500 10.500h7M8.500 14h4.500"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.500 15.500 3.500 9.500A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.800c0 6-8.500 11-8.500 11z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c.6-4 3.300-6 7-6s6.400 2 7 6M19 8v6M16 11h6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-5 0-8 1.500-10 5 0-6 3-10 10-10z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.200c-.6-.9-1.700-1.200-3-1.200-1.700 0-3 .7-3 2s1.300 1.800 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.4-3-1.300"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15.500l5-4.500 4 3.500 3-2.500 6 5"/><circle cx="15.500" cy="8.800" r="1.200"/></symbol><symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.500 14h9"/></symbol><symbol id="i-obs" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.200"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18.500 5v14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M4 9l4.500-4.500M4 9l4.500 4.500"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.800 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.500V5h14v1.500M12 5v14M9.500 19h5"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol><symbol id="i-effect" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5.500 8 9s-8 4-8 9M16 3c0 5-8 5.500-8 9s8 4 8 9"/></symbol><symbol id="i-ticker" viewBox="0 0 24 24"><rect x="2.500" y="7" width="19" height="10" rx="2.500"/><path d="M6.500 12h7M11 9.500l2.500 2.500-2.500 2.500M17 12h.01"/></symbol><symbol id="i-speech" viewBox="0 0 24 24"><path d="M20.500 11.500a7.500 7 0 0 1-11 6.200L4 19.500l1.600-4.400a7 7 0 1 1 14.900-3.600z"/><path d="M9.500 10v3M12.500 8.800v5.400M15.500 10v3"/></symbol><symbol id="i-blur" viewBox="0 0 24 24"><path d="M12 3.500c4 4.300 6 7.300 6 10a6 6 0 0 1-12 0c0-2.700 2-5.700 6-10z"/><path d="M9.500 14a2.600 2.600 0 0 0 2.500 2.600"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 12.500V4.500h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.200"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700h.01"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 7.7 7 6a2.3 2.3 0 0 1 4.2-1.3L12 9l.8-4.3A2.3 2.3 0 0 1 17 6c0 1.7-2 3-5 3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.500 10.500h7M8.500 14h4.500"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.500 15.500 3.500 9.500A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.800c0 6-8.500 11-8.500 11z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c.6-4 3.300-6 7-6s6.400 2 7 6M19 8v6M16 11h6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-5 0-8 1.500-10 5 0-6 3-10 10-10z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.200c-.6-.9-1.700-1.200-3-1.200-1.700 0-3 .7-3 2s1.300 1.800 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.4-3-1.300"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15.500l5-4.500 4 3.500 3-2.500 6 5"/><circle cx="15.500" cy="8.800" r="1.200"/></symbol><symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.500 14h9"/></symbol><symbol id="i-obs" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.200"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18.500 5v14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M4 9l4.500-4.500M4 9l4.500 4.500"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.800 20h18.400zM12 10v4.500M12 17.300h.01"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.500V5h14v1.500M12 5v14M9.500 19h5"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol><symbol id="i-effect" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5.500 8 9s-8 4-8 9M16 3c0 5-8 5.500-8 9s8 4 8 9"/></symbol><symbol id="i-ticker" viewBox="0 0 24 24"><rect x="2.500" y="7" width="19" height="10" rx="2.500"/><path d="M6.500 12h7M11 9.500l2.500 2.500-2.500 2.500M17 12h.01"/></symbol><symbol id="i-speech" viewBox="0 0 24 24"><path d="M20.500 11.500a7.500 7 0 0 1-11 6.200L4 19.500l1.600-4.400a7 7 0 1 1 14.900-3.600z"/><path d="M9.500 10v3M12.500 8.800v5.400M15.500 10v3"/></symbol><symbol id="i-blur" viewBox="0 0 24 24"><path d="M12 3.500c4 4.300 6 7.300 6 10a6 6 0 0 1-12 0c0-2.700 2-5.700 6-10z"/><path d="M9.500 14a2.600 2.600 0 0 0 2.500 2.600"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 12.500V4.500h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.200"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700h.01"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol><symbol id="i-poll" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10zM10 20a2.200 2.200 0 0 0 4 0"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol></defs></svg>
   <div class="app">
     <aside class="rail">
       <div class="rail-logo" title="Triggera"><svg class="tg-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="12" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="18" r="8" fill="#fff"/></svg></div>
@@ -1232,7 +1253,7 @@
       <button class="rail-item" type="button" data-page="tts" title="Озвучка"><span class="rail-icon c-cyan"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></span><span class="rail-label">Озвучка</span></button>
       <button class="rail-item" type="button" data-page="overlays" title="Оверлеи"><span class="rail-icon c-blue"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="rail-label">Оверлеи</span></button>
       <button class="rail-item" type="button" data-page="setup" title="Настройка"><span class="rail-icon c-green"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="rail-label">Настройка</span></button>
-      <div class="rail-version" title="Версия программы">v1.0.18</div>
+      <div class="rail-version" title="Версия программы">v1.0.19</div>
     </aside>
     <aside class="subnav">
       <div class="subnav-head" id="subnavHead">Старт</div>
@@ -1255,6 +1276,7 @@
         <button class="btn-primary connect-btn" type="button" id="connectBtn" onclick="toggleConnection()"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span id="connectLabel">Подключиться к TikTok LIVE</span></button>
         <button class="plan-chip" type="button" id="planChip" style="display:none" onclick="openLicenseCard()" title="Подписка PRO">FREE</button>
         <div class="lang-switch" title="Язык интерфейса"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><select id="uiLangSelect" data-no-i18n onchange="setUiLanguage(this.value)"></select></div>
+        <button type="button" class="icon-btn bell" id="bellBtn" title="Уведомления" aria-label="Уведомления" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><b data-no-i18n></b></button>
         <button type="button" class="icon-btn" id="helpBtn" title="Обучение" aria-label="Обучение"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button>
         <div class="account"><div class="avatar" id="accountAvatar">?</div><div><div class="account-name" id="accountName">—</div><div class="account-status" id="accountStatus">Отключено</div></div></div>
       </header>
@@ -1731,6 +1753,7 @@
             </div>
             <div class="cv-link"><span class="cv-link-l">Ссылка для OBS или LIVE Studio<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template><b>OBS:</b> источник «Браузер», вставьте ссылку и растяните на весь экран.<br><b>TikTok LIVE Studio:</b> «Добавить источник» → «Ссылка». Включите «Включить звук», «Сделать постоянно активным» и «Свое разрешение», впишите 1080 и 1920 (для горизонтального эфира 1920 и 1080) и нажмите «По размеру». Запускайте Triggera раньше LIVE Studio.</template></span></span>
               <code id="cvUrl"></code><button type="button" class="btn-primary" id="cvCopy">Копировать</button><button type="button" class="btn-secondary" id="cvOpen">Открыть</button></div>
+            <div class="net-where"></div>
             <div class="ov-size-hint" style="display:none"></div>
             <div class="cv-stage-wrap" id="cvStageWrap"><div class="cv-stage" id="cvStage" data-no-i18n></div></div>
           </div>
@@ -2074,6 +2097,20 @@
 <div id="tour" class="tour" style="display:none"><div class="tour-hole" id="tourHole"></div>
   <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle"><h3 id="tourTitle"></h3><p id="tourText"></p>
     <div class="tour-foot"><span id="tourStep"></span><span class="sp"></span><button type="button" class="btn-link" id="tourEnd">Закончить</button><button type="button" class="btn-primary" id="tourNext">Дальше</button></div></div></div>
+<dialog id="askDlg" class="dlg ask"><p></p><div class="dlg-f"><button type="button" class="btn-secondary"></button><button type="button" class="btn-primary"></button></div></dialog>
+<dialog id="updDlg" class="dlg upd" aria-labelledby="updTitle">
+  <div class="upd-h"><div class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="12" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="18" r="8" fill="#fff"/></svg></div>
+    <div><h2 id="updTitle" data-no-i18n></h2><span id="updNow" data-no-i18n></span></div><button type="button" class="icon-btn" id="updX" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="upd-b rich" id="updNotes" data-no-i18n tabindex="0"></div>
+  <div class="upd-how" id="updHow" data-no-i18n></div>
+  <div class="upd-bar" id="updBar" hidden><i></i></div>
+  <div class="dlg-f"><span id="updMsg" role="status" data-no-i18n></span><button type="button" class="btn-secondary" id="updLater">Позже</button><button type="button" class="btn-primary" id="updGo">Обновить</button></div>
+</dialog>
+<dialog id="newsPop" class="dlg news-pop" aria-labelledby="newsPopTitle">
+  <div class="news-pop-i"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></div><h2 id="newsPopTitle" data-no-i18n></h2><div class="rich" id="newsPopText" data-no-i18n></div>
+  <div class="dlg-f"><span id="newsPopLink" data-no-i18n></span><button type="button" class="btn-primary" id="newsPopOk">Понятно</button></div>
+</dialog>
+<div class="news-box" id="newsBox" role="region" aria-label="Уведомления" hidden><h2>Уведомления</h2><div id="newsList" data-no-i18n></div></div>
 <div class="toast" id="toast" role="status"><span></span><button type="button" hidden>Отменить</button></div>
 <script>
 window.T = window.T || function (s) { var a = arguments; s = String(s); for (var i = 1; i < a.length; i++) s = s.split('{' + (i - 1) + '}').join(a[i]); return s; };
@@ -2280,7 +2317,7 @@ function createTopLikers(settings) {
 }
 
 // «Эффекты на время»: names shown when the trigger has no caption of its own.
-const FX_NAMES = {mouse_slow: 'Медленная мышь', mouse_fast: 'Быстрая мышь', voice_robot: 'Голос: робот', voice_chipmunk: 'Голос: бурундук', voice_giant: 'Голос: великан', voice_demon: 'Голос: демон',
+const FX_NAMES = {click_left: 'Без левого клика', click_right: 'Без правого клика', click_all: 'Без кнопок мыши', mouse_slow: 'Медленная мышь', mouse_fast: 'Быстрая мышь', voice_robot: 'Голос: робот', voice_chipmunk: 'Голос: бурундук', voice_giant: 'Голос: великан', voice_demon: 'Голос: демон',
   voice_alien: 'Голос: пришелец', voice_radio: 'Голос: рация', voice_underwater: 'Голос: под водой', voice_stutter: 'Голос: заика', voice_echo: 'Голос: эхо'};
 const FX_KEYS = {space: 'Пробел', up: '↑', down: '↓', left: '←', right: '→'};
 function fxKeyName(key) { return FX_KEYS[key] ? fxT(FX_KEYS[key]) : String(key || '').toUpperCase(); }
@@ -3078,7 +3115,7 @@ function addGoalRow(g, collapsed) {
   row.querySelector('.goal-open').addEventListener('click', () => openPopup('/goal.html?id=' + encodeURIComponent(row.dataset.goalId), 'goal-' + row.dataset.goalId, 700, 200));
   row.querySelector('.goal-reset').addEventListener('click', async e => {
     e.stopPropagation();
-    if (!confirm(T('Сбросить прогресс этой цели до нуля?'))) return;
+    if (!(await askUser(T('Сбросить прогресс этой цели до нуля?'), 'Сбросить'))) return;
     await saveConfig();
     widgetPost('/api/goals/reset', {id: row.dataset.goalId});
   });
@@ -3173,7 +3210,7 @@ async function subathonAction(action, seconds) {
 }
 
 async function subathonStop() {
-  if (!confirm(T('Остановить сабатон-таймер и обнулить время?'))) return;
+  if (!(await askUser(T('Остановить сабатон-таймер и обнулить время?'), 'Остановить'))) return;
   widgetPost('/api/subathon/stop');
 }
 
@@ -4888,7 +4925,7 @@ async function loadProfile() {
 async function deleteProfile() {
   const name = document.getElementById('profileSelect').value;
   if (!name) { alert(T('Выберите профиль')); return; }
-  if (!confirm(T('Удалить профиль "{0}"?', name))) return;
+  if (!(await askUser(T('Удалить профиль "{0}"?', name), 'Удалить'))) return;
   await fetch('/api/profiles/' + encodeURIComponent(name), { method: 'DELETE' });
   await refreshProfiles();
 }
@@ -5026,6 +5063,7 @@ async function refreshStatus() {
   updatePollUi(data.poll);
   updateWidgetsUi(data);
   updateRemoteUi(data);
+  newsCheck(data.news);
 
   document.getElementById('likesCount').textContent = data.likes_total || 0;
   document.getElementById('queueBadge').textContent = T('В очереди: {0}', data.queue_size || 0);
@@ -5159,8 +5197,7 @@ async function loadNetworkInfo() {
   try {
     const res = await fetch('/api/network');
     const data = await res.json();
-    lanBase = data.lan_url || '';
-    renderOverlays();
+    netUse(data);
   } catch (e) {}
 }
 
@@ -5264,7 +5301,7 @@ function renderRemoteLinks(data) {
     del.className = 'btn-secondary';
     del.textContent = T('Отозвать');
     del.addEventListener('click', async () => {
-      if (!confirm(T('Отозвать ссылку «{0}»? Она сразу перестанет работать.', link.name))) return;
+      if (!(await askUser(T('Отозвать ссылку «{0}»? Она сразу перестанет работать.', link.name), 'Отозвать'))) return;
       const d = await remoteCall('DELETE', '/api/remote/links/' + encodeURIComponent(link.id));
       if (d) renderRemote(d);
     });
@@ -5337,7 +5374,7 @@ async function remoteAddLink() {
 }
 
 async function remoteResetOwner() {
-  if (!confirm(T('Сменить ключ? Ваш пульт и панель на других устройствах перестанут открываться по старым ссылкам — отсканируйте новый код. Ссылки помощников не изменятся.'))) return;
+  if (!(await askUser(T('Сменить ключ? Ваш пульт и панель на других устройствах перестанут открываться по старым ссылкам — отсканируйте новый код. Ссылки помощников не изменятся.'), 'Сменить'))) return;
   const d = await remoteCall('POST', '/api/remote/owner-reset');
   if (d) renderRemote(d);
 }
@@ -6150,7 +6187,7 @@ async function refreshLicense() {
 }
 
 async function deactivateLicense() {
-  if (!confirm(T('Отключить PRO на этом компьютере? Ключ освободится, и его можно будет активировать на другом ПК.'))) return;
+  if (!(await askUser(T('Отключить PRO на этом компьютере? Ключ освободится, и его можно будет активировать на другом ПК.'), 'Отключить'))) return;
   try {
     const lic = await licenseRequest('/api/license/deactivate');
     applyLicense(lic);
@@ -6850,6 +6887,31 @@ function drawAlertOn(stage, st, ctx, tag) {
   return out;
 }
 
+// The countdown badge of an effect: one place for all effects (the canvas has the same one).
+const fxSampleOf = e => Object.assign({}, e, {id: 'demo', left: e.seconds, total: e.seconds});
+function fxSamples() {
+  const all = tpNodes().map(edOf).filter(e => actWorks(e, 'effect')).map(e => fxSampleOf(fxOf(e.effects))), seen = new Set();
+  const own = all.filter(e => !seen.has(fxTitle(e)) && seen.add(fxTitle(e))).slice(0, 1);
+  return own.length ? own : WIDGET_SAMPLE.effects;
+}
+let tpFx = null;
+function tpDrawFx(stage, ed) {
+  const e = fxOf(ed.effects), st = Object.assign({}, WIDGET_DEFAULTS.effects, overlayWidgets.effects), show = actShown(ed, 'effect') && fxWorks(e) && st.enabled;
+  const sig = show ? JSON.stringify([e, st, overlayWidgets.theme, overlayWidgets.style]) : '';
+  if (tpFx && tpFx._sig === sig && tpFx.parentNode === stage) return tpFx;
+  if (tpFx) { tpFx.remove(); tpFx = null; }
+  if (!show) return null;
+  const w = createWidget('effects', st);
+  tpFx = document.createElement('div');
+  tpFx.className = 'tp-fx w-wrap'; tpFx.dataset.k = 'fx'; tpFx._sig = sig;
+  tpFx.style.cssText = 'left:' + st.x + '%;top:' + st.y + '%;width:' + st.width + '%';
+  tpFx.appendChild(w.el);
+  w.update([fxSampleOf(e)]);
+  setLook(tpFx, overlayLook(overlayWidgets, 'effects'));
+  stage.appendChild(tpFx);
+  return tpFx;
+}
+
 let tpBlocks = [];
 function tpRenderStage(play) {
   const stage = document.getElementById('tpStage');
@@ -6873,7 +6935,7 @@ function tpRenderStage(play) {
   if (tpMedia) { tpMedia.el.style.left = st.x + '%'; tpMedia.el.style.top = st.y + '%'; tpMedia.el.style.width = st.width + '%'; if (tpMedia.layer) tpMedia.layer.update(st); }
   tpBlocks = drawAlertOn(stage, on ? st : {blocks: {}}, tpSample(ed), tpBlocks);
   let none = stage.querySelector('.none');
-  const empty = !tpMedia && !tpBlocks.length;
+  const empty = !tpDrawFx(stage, ed) && !tpMedia && !tpBlocks.length;
   if (empty && !none) { none = document.createElement('div'); none.className = 'none'; stage.appendChild(none); }
   if (none) { if (empty) none.textContent = on ? T('Включите хотя бы один элемент') : T('Алерт выключен, на оверлее ничего не появится'); else none.remove(); }
   if (play) {
@@ -6887,11 +6949,12 @@ function setupStageDrag() {
   const stage = document.getElementById('tpStage');
   const round = v => Math.round(v * 2) / 2, clamp = v => Math.max(0, Math.min(100, v));
   stage.addEventListener('pointerdown', e => {
-    const el = e.target.closest('.ab, .tp-media');
+    const el = e.target.closest('.ab, .tp-media, .tp-fx');
     if (!el || !TP.sel) return;
     e.preventDefault();
-    const row = edOf(TP.sel).effects, st = overlaySettingsOf(row), k = el.dataset.k, r = stage.getBoundingClientRect(), t = k === 'media' ? st : st.blocks[k];
-    stage._drag = {el, row, st, t, r, dx: e.clientX - r.left - t.x / 100 * r.width, dy: e.clientY - r.top - t.y / 100 * r.height, moved: false};
+    const row = edOf(TP.sel).effects, st = overlaySettingsOf(row), k = el.dataset.k, r = stage.getBoundingClientRect(), before = k === 'fx' ? JSON.stringify(overlayWidgets) : '';
+    const t = k === 'fx' ? (overlayWidgets.effects = Object.assign({}, WIDGET_DEFAULTS.effects, overlayWidgets.effects)) : k === 'media' ? st : st.blocks[k];
+    stage._drag = {el, row, st, t, r, before, dx: e.clientX - r.left - t.x / 100 * r.width, dy: e.clientY - r.top - t.y / 100 * r.height, moved: false};
     stage.setPointerCapture(e.pointerId);
     el.classList.add('drag');
   });
@@ -6904,7 +6967,7 @@ function setupStageDrag() {
     d.t.y = round(clamp((e.clientY - d.r.top - d.dy) / d.r.height * 100));
     d.el.style.left = d.t.x + '%'; d.el.style.top = d.t.y + '%';
   });
-  const end = () => { const d = stage._drag; if (!d) return; stage._drag = null; d.el.classList.remove('drag'); if (d.moved) tpWriteOverlay(d.row, d.st); };
+  const end = () => { const d = stage._drag; if (!d) return; stage._drag = null; d.el.classList.remove('drag'); if (d.moved && d.before) saveOverlayWidgets(d.before, 'Плашка эффекта передвинута'); else if (d.moved) tpWriteOverlay(d.row, d.st); };
   stage.addEventListener('pointerup', end);
   stage.addEventListener('pointercancel', end);
 }
@@ -6949,12 +7012,13 @@ function effectsMarkup() {
       <label class="beh fx-f-raw"><span><b>Для шутеров</b><small>Для игр, которые не замечают скорость мыши в Windows. Программа подмешивает своё движение к вашему.</small></span><input type="checkbox" class="fx-raw"></label>
       ${fldHtml('Сколько секунд', '<input type="number" class="fx-sec" min="3" max="600">')}
       ${fldHtml('Подпись на экране', '<input type="text" class="fx-label" maxlength="40">')}
+      <p class="ed-hint fx-place"><span>Плашку с отсчётом двигайте мышкой прямо на экране предпросмотра. Место одно для всех эффектов.</span> <button type="button" class="btn-secondary fx-canvas">Размер и стиль плашки</button></p>
       <p class="fx-note"></p>
     </div>`);
 }
 
 // ===== «Эффект на время» ====================================================
-const FX_KINDS = [['key', 'Запретить клавишу'], ['mouse_slow', 'Сделать мышь медленной'], ['mouse_fast', 'Сделать мышь быстрой'],
+const FX_KINDS = [['key', 'Запретить клавишу'], ['click_left', 'Запретить левый клик'], ['click_right', 'Запретить правый клик'], ['click_all', 'Запретить все кнопки мыши'], ['mouse_slow', 'Сделать мышь медленной'], ['mouse_fast', 'Сделать мышь быстрой'],
   ['voice_robot', 'Голос робота'], ['voice_chipmunk', 'Голос бурундука'], ['voice_giant', 'Голос великана'], ['voice_demon', 'Голос демона'],
   ['voice_alien', 'Голос пришельца'], ['voice_radio', 'Голос по рации'], ['voice_underwater', 'Голос под водой'], ['voice_stutter', 'Заикание'], ['voice_echo', 'Эхо в голосе']];
 const FX_KEY_NAMES = new Set(("a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9 - = [ ] ; ' , . / ` space tab enter return esc escape backspace " +
@@ -6999,6 +7063,7 @@ function setupTriggerFx(box, e) {
   q('.fx-label').value = e.label || '';
   box.querySelector('.trigger-fx').addEventListener('input', () => { fxSync(box); tpChanged(); });
   q('.fx-record').addEventListener('click', ev => recordKey(ev.currentTarget, q('.fx-key'), () => { fxSync(box); tpChanged(); }));
+  q('.fx-canvas').addEventListener('click', () => { showPage('overlays'); if (!cvOn('effects')) { overlayWidgets.effects = Object.assign({}, WIDGET_DEFAULTS.effects, overlayWidgets.effects, {enabled: true}); saveOverlayWidgets(); } cvSelect('effects'); });
   q('.fx-note').addEventListener('click', ev => { if (ev.target.closest('button')) { if (fxLocked()) openLicenseCard(); else goToCard(document.getElementById('voiceCard')); } });
   fxSync(box);
 }
@@ -7010,6 +7075,7 @@ function fxSync(box) {
   q('.fx-label').placeholder = fxTitle(Object.assign({}, e, {label: ''}));
   let text = T('Работает на этом компьютере. Alt+End сразу снимает все эффекты. В играх со строгим античитом за такое могут забанить.'), bad = false, button = false;
   if (e.kind === 'key' && typed && !FX_KEY_NAMES.has(e.key)) { text = T('Эту клавишу запретить нельзя. Подойдут буквы, цифры, F1–F24, пробел, Shift, Ctrl, Tab и стрелки.'); bad = true; }
+  if (e.kind.startsWith('click_')) text = T('Alt+End сразу вернёт кнопки мыши. В играх, которые читают мышь напрямую (часть шутеров), одиночный клик пройдёт, а удержание нет. В играх со строгим античитом за такое могут забанить.');
   if (voice) {
     const on = voiceState && voiceState.config.on, there = on && (voiceState.config.mode === 'device' || voiceState.link.open);
     text = there ? T('Меняется голос, который идёт через Triggera.') : on ? T('Ссылка «Голос» сейчас не открыта в LIVE Studio или OBS, без неё эффект не сработает.') : T('Сначала направьте микрофон через Triggera, иначе голос не изменится.');
@@ -7154,7 +7220,7 @@ function voiceNetRender(s, net, d, list) {
     drawOnce(byId('vcNetAsk'), JSON.stringify(net.asking), () => net.asking.map(q => netRow(T('Компьютер «{0}» хочет передавать сюда звук микрофона.', q.name), [
       [T('Разрешить'), 'btn-primary', () => voicePost('/api/mic/allow', {id: q.id, ok: true})], [T('Отклонить'), 'btn-secondary', () => voicePost('/api/mic/allow', {id: q.id, ok: false})]])));
     drawOnce(byId('vcNetList'), JSON.stringify(net.computers), () => net.computers.map(c => netRow('🖥 ' + c.name + ' · ' + (c.online ? T('на связи') : T('не на связи')), [
-      [T('Отключить'), 'btn-secondary', () => { if (confirm(T('Отключить «{0}»? Чтобы вернуть его, понадобится новое разрешение.', c.name))) voicePost('/api/mic/computers/' + c.id, null, 'DELETE'); }]])));
+      [T('Отключить'), 'btn-secondary', async () => { if (await askUser(T('Отключить «{0}»? Чтобы вернуть его, понадобится новое разрешение.', c.name), 'Отключить')) voicePost('/api/mic/computers/' + c.id, null, 'DELETE'); }]])));
   }
   list('vsInput', T('Микрофон по умолчанию'), d.inputs, send.input || '');
   const busy = send.state !== 'off' && send.state !== 'refused', box = byId('vsState'), name = send.name || '';
@@ -7384,7 +7450,7 @@ function setupVoice() {
     toast(voiceState && await copyText(host + voiceState.link.path) ? text : 'Не удалось скопировать');
   };
   byId('vcCopy').addEventListener('click', () => copy('http://127.0.0.1:' + (location.port || 80), 'Ссылка скопирована'));
-  byId('vcCopyLan').addEventListener('click', () => copy((lanBase || location.origin).replace(/[/]+$/, ''), 'Ссылка скопирована'));
+  byId('vcCopyLan').addEventListener('click', () => copy(netFar(), 'Ссылка скопирована'));
   ['vcOn', 'vcDevice', 'vcInput', 'vcOutput'].forEach(id => byId(id).addEventListener('change', () => { byId(id).blur(); voiceSave(); }));
   byId('vcRescan').addEventListener('click', async () => { await voiceScan(); voiceRender(); });
   byId('vcTry').addEventListener('click', async e => {
@@ -8122,7 +8188,7 @@ function setupDesk() {
 // ===== «Холст оверлея» =======================================================
 const CV_ITEMS = [
   {key: 'goal', name: 'Цель эфира', block: 'goals', page: 'goalsCard'}, {key: 'likes_gauge', name: 'Шкала лайков'}, {key: 'top_likers', name: 'Топ по лайкам'},
-  {key: 'effects', name: 'Эффекты'}, {key: 'chat', name: 'Чат', block: 'chat', page: 'chatOverlayCard'}, {key: 'poll', name: 'Голосование', block: 'polls', page: 'pollsCard'},
+  {key: 'effects', name: 'Плашка эффекта с отсчётом'}, {key: 'chat', name: 'Чат', block: 'chat', page: 'chatOverlayCard'}, {key: 'poll', name: 'Голосование', block: 'polls', page: 'pollsCard'},
   {key: 'timer', name: 'Сабатон-таймер', block: 'subathon', page: 'subathonCard'}, {key: 'wheel', name: 'Колесо удачи', block: 'wheel', page: 'wheelsCard'},
   {key: 'ticker', name: 'Бегущая строка', block: 'ticker', page: 'tickerCard'},
 ];
@@ -8281,13 +8347,14 @@ function lookStart(owner, was) {  // «Свой» for the first time: like the l
   if (!owner.style) owner.style = Object.assign({}, was.theme === 'custom' && was.style ? was.style : LOOK_PRESETS[was.theme] || LOOK_PRESETS['']);
 }
 
+const cvSig = key => JSON.stringify(key === 'effects' ? fxSamples() : [overlayWidgets[key].vertical, overlayWidgets[key].count, overlayWidgets[key].names]);
 function cvRender() {
   if (activePage !== 'overlays') return;
   const stage = document.getElementById('cvStage');
   cvLayout();
   const want = cvItems().filter(i => cvDrawn(i.key));
   Object.keys(CV.els).forEach(key => {
-    const st = overlayWidgets[key], sig = JSON.stringify([st.vertical, st.count, st.names]);
+    const st = overlayWidgets[key], sig = cvSig(key);
     if (!want.some(i => i.key === key) || CV.els[key]._sig !== sig) { CV.els[key].remove(); delete CV.els[key]; }
   });
   want.forEach(i => {
@@ -8300,7 +8367,7 @@ function cvRender() {
       el.tabIndex = 0;
       el.setAttribute('role', 'button');
       el.setAttribute('aria-label', T(i.name));
-      el._sig = JSON.stringify([overlayWidgets[i.key].vertical, overlayWidgets[i.key].count, overlayWidgets[i.key].names]);
+      el._sig = cvSig(i.key);
       if (EMBED_WIDGETS[i.key]) {
         const m = EMBED_WIDGETS[i.key], f = document.createElement('iframe');
         f.style.width = m.w + 'px'; f.style.height = m.h + 'px';
@@ -8311,7 +8378,7 @@ function cvRender() {
         el.appendChild(f);
       } else {
         const w = createWidget(i.key, st), box = document.createElement('div');
-        w.update(WIDGET_SAMPLE[i.key]);
+        w.update(i.key === 'effects' ? fxSamples() : WIDGET_SAMPLE[i.key]);
         box.className = 'w-wrap';
         box.appendChild(w.el);
         el.appendChild(box);
@@ -8555,11 +8622,12 @@ const TUT_STEPS = [
   }},
   {title: 'Откройте оверлей в программе для эфира', draw(box) {
     const url = (lanBase || location.origin).replace(/[/]+$/, '') + '/alerts.html', studio = streamPlatform === 'studio';
-    box.innerHTML = '<p>Оверлей — прозрачный слой, на котором появляются алерты. Добавьте его один раз.</p><div class="tut-url"><code data-no-i18n>' + escHtml(url) + '</code><button type="button" class="btn-primary">Копировать</button></div><ol class="tut-steps">' +
+    box.innerHTML = '<p>Оверлей — прозрачный слой, на котором появляются алерты. Добавьте его один раз.</p><div class="net-where"></div><div class="tut-url"><code id="tutUrl" data-no-i18n>' + escHtml(url) + '</code><button type="button" class="btn-primary">Копировать</button></div><ol class="tut-steps">' +
       (studio ? '<li>В LIVE Studio нажмите «Добавить источник» → «Ссылка» и вставьте адрес.</li><li>Включите «Включить звук» и «Сделать постоянно активным».</li><li>Включите «Свое разрешение» и впишите 1080 и 1920. Для горизонтального эфира 1920 и 1080.</li><li>Нажмите «По размеру», чтобы слой занял весь экран.</li>'
         : '<li>В OBS добавьте источник «Браузер» и вставьте адрес.</li><li>Задайте ширину 1080 и высоту 1920 для вертикального эфира или 1920 и 1080 для горизонтального.</li><li>Растяните источник на весь экран.</li>') + '</ol><div class="tut-ok" id="tutAlive"></div><div class="ov-size-hint" style="display:none"></div>';
+    netDraw();
     showOverlaySize(overlaySize);
-    box.querySelector('button').addEventListener('click', async e => { const ok = await copyText(url); e.target.textContent = ok ? 'Скопировано' : 'Не удалось'; });
+    box.querySelector('.tut-url button').addEventListener('click', async e => { const ok = await copyText(document.getElementById('tutUrl').textContent); e.target.textContent = ok ? 'Скопировано' : 'Не удалось'; });
     const show = () => { const el = document.getElementById('tutAlive'); if (!el) return; el.classList.toggle('ok', !!overlayAlive); el.textContent = overlayAlive ? T('Оверлей открыт, всё работает.') : T('Жду, когда оверлей откроется. Это можно сделать и позже.'); };
     show();
     clearInterval(TUT.timer);
@@ -8680,6 +8748,184 @@ function setupTutorial() {
   }).catch(() => {});
 }
 
+// ===== Own dialogs ===========================================================
+// The browser's confirm() and alert() show the page's address on top; these don't.
+// Release notes and news: headings, lists, **bold**, links. The rest stays text.
+function richText(text) {
+  const link = (url, name) => '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + name + '</a>';
+  const inline = s => escHtml(s).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s<]*[^\s<.,!?;:)])/g, (all, name, url, bare) => url ? link(url, name) : link(bare, bare.slice(8)))
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\x60([^\x60]+)\x60/g, '<code>$1</code>');
+  let html = '', list = false;
+  String(text || '').split('\n').forEach(raw => {
+    const line = raw.trim(), item = /^[-*•]\s+(.*)$/.exec(line), head = /^#{1,4}\s+(.*)$/.exec(line) || /^\*\*([^*]+)\*\*:?$/.exec(line);
+    if (list && !item) { html += '</ul>'; list = false; }
+    if (item) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + inline(item[1]) + '</li>'; }
+    else if (head) html += '<h3>' + inline(head[1]) + '</h3>';
+    else if (line) html += '<p>' + inline(line) + '</p>';
+  });
+  return html + (list ? '</ul>' : '');
+}
+
+let askDone = null;
+function askShow(text, ok, cancel) {
+  const dlg = document.getElementById('askDlg'), q = s => dlg.querySelector(s);
+  if (askDone) askDone(false);
+  q('p').textContent = text;
+  q('.btn-primary').textContent = ok;
+  q('.btn-secondary').textContent = cancel || '';
+  q('.btn-secondary').hidden = !cancel;
+  return new Promise(done => {
+    askDone = answer => { askDone = null; if (dlg.open) dlg.close(); done(answer); };
+    if (!dlg.open) dlg.showModal();
+    q('.btn-primary').focus();
+  });
+}
+const askUser = (text, ok) => askShow(text, ok || 'Да', 'Отмена');
+window.alert = text => { askShow(String(text), 'Понятно', ''); };
+
+function setupDialogs() {
+  const ask = document.getElementById('askDlg');
+  ask.querySelector('.btn-primary').addEventListener('click', () => askDone && askDone(true));
+  ask.querySelector('.btn-secondary').addEventListener('click', () => askDone && askDone(false));
+  ask.addEventListener('cancel', e => { e.preventDefault(); if (askDone) askDone(false); });
+  const upd = document.getElementById('updDlg');
+  upd.addEventListener('cancel', e => { if (upd.classList.contains('busy')) e.preventDefault(); });
+  document.getElementById('updLater').addEventListener('click', () => upd.close());
+  document.getElementById('updX').addEventListener('click', () => upd.close());
+  document.getElementById('updGo').addEventListener('click', updateGo);
+  setupNews();
+}
+
+// ===== «Обновление» ==========================================================
+function installUpdate() {
+  const s = updateState, dlg = document.getElementById('updDlg'), byId = id => document.getElementById(id);
+  if (!s || !s.available || dlg.open) return;
+  byId('updTitle').textContent = 'Triggera ' + s.latest;
+  byId('updNow').textContent = T('Сейчас у вас {0}', s.current);
+  byId('updNotes').innerHTML = richText(s.notes);
+  byId('updNotes').hidden = !s.notes;
+  byId('updGo').textContent = s.can_install ? 'Обновить' : 'Открыть страницу загрузки';
+  byId('updHow').textContent = s.can_install ? T('Программа закроется на несколько секунд и откроется уже обновлённой. Настройки сохранятся.') : '';
+  updateBusy(-1, '');
+  dlg.showModal();
+  byId('updNotes').scrollTop = 0;
+  byId('updGo').focus();
+}
+
+function updateBusy(percent, text, bad) {  // percent < 0: nothing is going on
+  const byId = id => document.getElementById(id), busy = percent >= 0;
+  byId('updDlg').classList.toggle('busy', busy);
+  byId('updGo').disabled = byId('updLater').disabled = byId('updX').disabled = busy;
+  byId('updBar').hidden = !busy;
+  byId('updBar').firstElementChild.style.width = Math.max(0, percent) + '%';
+  byId('updMsg').textContent = text;
+  byId('updMsg').classList.toggle('bad', !!bad);
+}
+
+async function updateGo() {
+  const s = updateState;
+  if (!s.can_install) { if (s.page_url) window.open(s.page_url, '_blank'); document.getElementById('updDlg').close(); return; }
+  updateBusy(0, T('Скачиваю обновление…'));
+  const watch = setInterval(async () => {
+    try { const d = await (await fetch('/api/update/status')).json(); if (d.installing) updateBusy(d.progress, d.progress < 100 ? T('Скачиваю обновление…') : T('Устанавливаю. Программа сейчас перезапустится.')); } catch (e) {}
+  }, 400);
+  try {
+    const res = await fetch('/api/update/install', {method: 'POST'}), data = await res.json().catch(() => ({}));
+    clearInterval(watch);
+    if (!res.ok) throw new Error(T(data.detail || 'HTTP ' + res.status));
+    updateBusy(100, T('Устанавливаю. Программа сейчас перезапустится.'));
+  } catch (e) {
+    clearInterval(watch);
+    updateBusy(-1, T('Не удалось обновить: {0}', e.message), true);
+  }
+}
+
+// ===== The bell ==============================================================
+const NEWS = {sig: '', items: [], timer: null, at: null};
+const newsDate = at => new Date(at * 1000).toLocaleDateString(document.documentElement.lang || undefined, {day: 'numeric', month: 'long'});
+const newsLink = i => i.link ? '<a class="btn-secondary" href="' + escHtml(i.link) + '" target="_blank" rel="noopener noreferrer">' + escHtml(T('Подробнее')) + '</a>' : '';
+
+async function newsCheck(s) {  // with every /api/status
+  if (!s || s.sig === NEWS.sig) return;
+  NEWS.sig = s.sig;
+  try { NEWS.items = (await (await fetch('/api/news')).json()).items; } catch (e) { NEWS.sig = ''; return; }
+  newsDraw();
+  newsPopup();
+}
+
+function newsDraw() {
+  const bell = document.getElementById('bellBtn'), n = NEWS.items.filter(i => !i.read).length, box = document.getElementById('newsList');
+  bell.classList.toggle('has', n > 0);
+  bell.lastElementChild.textContent = n > 9 ? '9+' : n || '';
+  bell.setAttribute('aria-label', n ? T('Уведомления, новых: {0}', n) : T('Уведомления'));
+  box.innerHTML = NEWS.items.map(i => '<article class="nw' + (i.read ? '' : ' new') + '"><h3>' + escHtml(i.title) + '</h3><time>' + escHtml(newsDate(i.at)) + '</time><div class="rich">' + richText(i.text) + '</div>' + newsLink(i) + '</article>').join('') ||
+    '<p class="nw-none">' + escHtml(T('Пока ничего нового. Здесь появятся новости Triggera.')) + '</p>';
+}
+
+function newsRead(ids) {
+  if (!ids.length) return;
+  NEWS.items.forEach(i => { if (ids.includes(i.id)) i.read = true; });
+  fetch('/api/news/read', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ids})}).then(r => r.json()).then(s => { NEWS.sig = s.sig; }).catch(() => {});
+}
+
+// One at a time, and never on top of another window or the tutorial.
+function newsPopup() {
+  clearTimeout(NEWS.timer);
+  const item = NEWS.items.filter(i => i.popup && !i.read).pop(), dlg = document.getElementById('newsPop'), tour = document.getElementById('tour');
+  if (!item) return;
+  if (document.querySelector('dialog[open]') || (tour && tour.style.display !== 'none')) { NEWS.timer = setTimeout(newsPopup, 3000); return; }
+  NEWS.at = item.id;
+  document.getElementById('newsPopTitle').textContent = item.title;
+  document.getElementById('newsPopText').innerHTML = richText(item.text);
+  document.getElementById('newsPopLink').innerHTML = newsLink(item);
+  dlg.showModal();
+  document.getElementById('newsPopOk').focus();
+}
+
+function newsOpen(on) {
+  const box = document.getElementById('newsBox'), bell = document.getElementById('bellBtn');
+  box.hidden = !on;
+  bell.setAttribute('aria-expanded', String(on));
+  if (on) {
+    const r = bell.getBoundingClientRect();
+    box.style.top = (r.bottom + 10) + 'px';
+    box.style.right = Math.max(12, window.innerWidth - r.right - 8) + 'px';
+    newsRead(NEWS.items.filter(i => !i.read).map(i => i.id));
+    bell.classList.remove('has');
+    bell.lastElementChild.textContent = '';
+    bell.setAttribute('aria-label', T('Уведомления'));
+  } else newsDraw();  // what was new is no longer marked
+}
+
+function setupNews() {
+  const bell = document.getElementById('bellBtn'), box = document.getElementById('newsBox'), pop = document.getElementById('newsPop');
+  bell.addEventListener('click', e => { e.stopPropagation(); newsOpen(box.hidden); });
+  document.addEventListener('pointerdown', e => { if (!box.hidden && !box.contains(e.target) && !bell.contains(e.target)) newsOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) { newsOpen(false); bell.focus(); } });
+  window.addEventListener('resize', () => { if (!box.hidden) newsOpen(false); });
+  document.getElementById('newsPopOk').addEventListener('click', () => pop.close());
+  document.getElementById('newsPopLink').addEventListener('click', () => pop.close());
+  pop.addEventListener('close', () => { newsRead([NEWS.at]); newsDraw(); NEWS.timer = setTimeout(newsPopup, 600); });
+  newsDraw();
+}
+
+// ===== The overlay's address =================================================
+// 127.0.0.1 never changes; for a second computer this one is called by its name,
+// because the number the router gives it may be another one tomorrow.
+let NET = {remote: false, here: '', name: '', ip: '', base: ''};
+const netFar = () => NET.name || NET.ip || location.origin;
+function netUse(data) { NET = data; lanBase = data.base + '/'; renderOverlays(); renderChatOverlayLinks(); netDraw(); cvRender(); }
+async function netSet(remote) { try { netUse(await deskPost('/api/network', {remote})); } catch (e) {} }
+
+function netHtml() {
+  const b = (v, t) => '<button type="button" data-far="' + v + '" aria-pressed="' + (String(NET.remote) === v) + '">' + t + '</button>';
+  const note = !NET.remote ? '' : NET.name ? '<p>' + escHtml(T('В адресе имя этого компьютера, поэтому он не меняется после перезапуска. Оба компьютера должны быть в одной сети.')) + ' ' + escHtml(T('Если по имени не открывается, возьмите запасной адрес: {0}', NET.ip + '/alerts.html')) + '</p>'
+    : '<p>' + escHtml(T('Этот адрес раздаёт роутер, после перезапуска он может измениться. Закрепите его за компьютером в настройках роутера или дайте компьютеру имя латинскими буквами.')) + '</p>';
+  return '<span>Где открыта программа для эфира</span><div class="tp-tabs" role="group">' + b('false', 'На этом компьютере') + b('true', 'На другом компьютере') + '</div>' + note;
+}
+function netDraw() { document.querySelectorAll('.net-where').forEach(el => { el.innerHTML = netHtml(); }); }
+document.addEventListener('click', e => { const b = e.target.closest('.net-where [data-far]'); if (b) netSet(b.dataset.far === 'true').then(() => { const u = document.getElementById('tutUrl'); if (u) u.textContent = lanBase + 'alerts.html'; }); });
+
 setupCollapsibleCards();
 document.querySelectorAll('.rail-item').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
 renderChatFilters();
@@ -8713,32 +8959,6 @@ async function checkForUpdate() {
     }
   } catch (e) {}
 }
-async function installUpdate() {
-  const s = updateState;
-  if (!s || !s.available) return;
-  if (!s.can_install) {
-    if (s.page_url) window.open(s.page_url, '_blank');
-    return;
-  }
-  const NL = String.fromCharCode(10);
-  const notes = s.notes ? NL + NL + T('Что нового:') + NL + s.notes.slice(0, 600) : '';
-  if (!confirm(T('Установить версию v{0}? Программа закроется на несколько секунд и откроется уже обновлённой. Настройки сохранятся.', s.latest) + notes)) return;
-  const btn = document.getElementById('updateBtn');
-  const label = document.getElementById('updateLabel');
-  btn.disabled = true;
-  label.textContent = 'Скачиваю обновление…';
-  try {
-    const res = await fetch('/api/update/install', { method: 'POST' });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || ('HTTP ' + res.status));
-    label.textContent = 'Устанавливаю… программа перезапустится';
-  } catch (err) {
-    btn.disabled = false;
-    label.textContent = T('Обновить до v{0}', s.latest);
-    alert(T('Не удалось обновить: {0}', err.message));
-  }
-}
-
 try { savedPage = localStorage.getItem('activePage') || 'start'; } catch (e) {}
 showPage(location.hash.slice(1) || savedPage);
 window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
@@ -8756,6 +8976,7 @@ setupLayers();
 setupCanvas();
 setupTutorial();
 setupAutosave();
+setupDialogs();
 checkForUpdate();
 setInterval(refreshStatus, 2000);
 setInterval(refreshLogs, 2000);
