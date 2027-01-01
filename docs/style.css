@@ -449,3 +449,8 @@ html[data-lang="en"] [data-set="en"], html[data-lang="uk"] [data-set="uk"], html
   html { scroll-behavior: auto; } @view-transition { navigation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* The question about counting visits */
+.consent { position: fixed; z-index: 50; left: 20px; bottom: 20px; width: min(430px, calc(100vw - 32px)); padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 18px; background: var(--surface); box-shadow: 0 18px 50px -12px rgba(0, 0, 0, .75); font-size: 15px; line-height: 1.5; } .consent[hidden] { display: none; } .consent p { margin: 0 0 14px; } .consent div { display: flex; gap: 10px; } .consent button { flex: 1; min-height: 44px; }
+.as-link { padding: 0; border: 0; background: none; color: var(--dim); font: inherit; cursor: pointer; } .as-link:hover { text-decoration: underline; }
+@media (max-width: 520px) { .consent { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 15px 16px; } }

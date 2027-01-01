@@ -21,6 +21,46 @@
     document.addEventListener('visibilitychange', () => { if (shown) loop(); });
   }
 
+  // --- Counting visits: Google Analytics, only after the visitor allows it --------------
+  // Until then nothing of Google's is loaded. The choice can be changed with «Cookies» in the footer.
+  const GA = document.documentElement.dataset.ga;
+  let counting = false;
+  const count = (name, data) => { if (counting) window.gtag('event', name, data || {}); };
+  if (GA) {
+    const box = $('consent'), saved = () => { try { return localStorage.getItem('consent'); } catch (e) { return null; } };
+    const save = v => { try { localStorage.setItem('consent', v); } catch (e) {} };
+    const on = () => {
+      window['ga-disable-' + GA] = false;
+      if (counting) return;
+      counting = true;
+      if (window.gtag) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+      window.gtag('js', new Date());
+      let from = null; try { from = sessionStorage.getItem('from'); sessionStorage.removeItem('from'); } catch (e) {}
+      window.gtag('config', GA, Object.assign({allow_google_signals: false, allow_ad_personalization_signals: false, site_language: LANG}, from ? {page_referrer: from} : {}));
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.append(s);
+    };
+    const off = () => {
+      counting = false; window['ga-disable-' + GA] = true;
+      document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n)).forEach(n => ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(d => { document.cookie = n + '=; path=/; max-age=0' + d; }));
+    };
+    const ask = focus => { box.hidden = false; if (focus) $('ckNo').focus(); };
+    $('ckYes').addEventListener('click', () => { save('yes'); box.hidden = true; on(); });
+    $('ckNo').addEventListener('click', () => { save('no'); box.hidden = true; off(); });
+    $('ckAgain').addEventListener('click', () => ask(true));
+    if (saved() === 'yes') on(); else if (saved() !== 'no' && !navigator.globalPrivacyControl) ask(false);
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      if (/[.]exe$/.test(a.href)) count('download_app', {site_language: LANG, page: document.documentElement.dataset.page});
+      else if (/creem[.]io[/]payment/.test(a.href)) count('begin_checkout', {currency: 'USD', value: 10, site_language: LANG, page: document.documentElement.dataset.page});
+    });
+    let tried = false;  // somebody clicked into the live demo
+    addEventListener('blur', () => { const f = document.activeElement; if (!tried && f && f.tagName === 'IFRAME' && !f.closest('.vid-stage')) { tried = true; count('demo_start', {page: document.documentElement.dataset.page}); } });
+  }
+
   // --- Menus, languages, tabs, copying ------------------------------------------------
   all('[data-lang]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {} a.hash = location.hash; }));
   document.addEventListener('click', e => all('.menu[open]').forEach(m => { if (!m.contains(e.target) || e.target.closest('.menu-list a')) m.open = false; }));
@@ -514,6 +554,7 @@
         frame = document.createElement('iframe'); frame.title = 'YouTube'; frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen = true; frame.referrerPolicy = 'strict-origin-when-cross-origin';
         frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&hl=' + document.documentElement.lang + '&origin=' + encodeURIComponent(location.origin);
         const f = frame; f.addEventListener('load', () => { if (f === frame) say({event: 'listening', id: 1, channel: 'widget'}); });
+        count('video_start', {video: id});
         link.hidden = true; stage.classList.remove('cover'); stage.append(frame); frame.focus({preventScroll: true});
       },
       pause() { say({event: 'command', func: 'pauseVideo', args: []}); },
