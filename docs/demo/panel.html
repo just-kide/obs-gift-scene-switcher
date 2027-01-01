@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=bff5bba4"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=5c8764e7"></script>
 <meta charset="utf-8">
 <title>Triggera</title>
 <style>
@@ -1192,6 +1192,7 @@
   .fx-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fx-row b { font-variant-numeric: tabular-nums; }
   .fx-warn.bad { padding: 10px 12px; border-radius: 10px; background: rgba(220,38,60,.18); color: #ffb3bd; font-weight: 600; }
+  .pc-note { flex-basis: 100%; } .pc-note.fx-warn.fine { color: var(--text-dim); }
   .fx-warn { margin: 0; font-size: 13px; line-height: 1.4; color: #ffb86b; }
   .trigger-fx .fx-note { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-dim, #9aa0ad); }
   .trigger-fx .fx-note.bad { color: #ffb86b; }
@@ -1215,6 +1216,8 @@
   .vc-net > :first-child:empty + .hint { margin-top: 0; } .vc-net .hint { margin: 8px 0 0; } .vc-net code { margin-left: 6px; }
   .vc-net-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 6px 0; } .vc-net-row span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
   .vs-manual input { flex: 0 1 230px; min-width: 0; }
+  #pcCard .vc-status { flex: 1 1 260px; margin: 0; } .pc-steps { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6; color: var(--text-dim); } .pc-code { padding: 6px 12px; border-radius: 10px; background: rgba(124,92,255,.22); color: #fff; font-size: 20px; letter-spacing: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; } .pc-code:empty { display: none; }
+  #pcHow[hidden] + .vc-row { margin-top: 0; } #pcWait[hidden] + div > .vc-net-row:first-child { padding-top: 0; }
   #micSendCard select { display: block; width: 100%; max-width: 460px; } #micSendCard .vc-status { flex: 1 1 220px; margin: 0; }
   .mic-sets, .mic-choice { display: flex; flex-wrap: wrap; gap: 8px; } .mic-sets { margin: 6px 0 16px; }
   .mic-sets [aria-pressed=true], .mic-choice [aria-pressed=true] { background: rgba(124,92,255,.22); border-color: #7c5cff; color: #fff; }
@@ -1253,7 +1256,7 @@
       <button class="rail-item" type="button" data-page="tts" title="Озвучка"><span class="rail-icon c-cyan"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></span><span class="rail-label">Озвучка</span></button>
       <button class="rail-item" type="button" data-page="overlays" title="Оверлеи"><span class="rail-icon c-blue"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="rail-label">Оверлеи</span></button>
       <button class="rail-item" type="button" data-page="setup" title="Настройка"><span class="rail-icon c-green"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="rail-label">Настройка</span></button>
-      <div class="rail-version" title="Версия программы">v1.0.19</div>
+      <div class="rail-version" title="Версия программы">v1.0.20</div>
     </aside>
     <aside class="subnav">
       <div class="subnav-head" id="subnavHead">Старт</div>
@@ -1920,6 +1923,23 @@
           <h2 style="margin-top:0">Подключения к OBS<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Можно подключить несколько OBS одновременно (например, по одной на каждый ПК в локальной сети) — укажите для каждой её название, host/IP, port и пароль WebSocket, затем нажмите «Проверить», чтобы убедиться в связи. У каждого триггера (подарки, лайки, защита, таймер неактивности — раздел «Триггеры») есть выбор, к какой из этих OBS он относится.</template></span></h2>
           <div id="obsTargetRows"></div>
           <button class="btn-secondary" onclick="addObsTargetRow()">+ добавить OBS</button>
+        </div>
+        <div class="card" id="pcCard">
+          <h2 style="margin-top:0">Игра на другом компьютере<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Триггеры работают там, где стрим, а нажатия клавиш, запрет клавиш и кликов и скорость мыши уходят на компьютер с игрой. Сцены OBS, оверлеи, звуки, озвучка и изменение голоса остаются на компьютере со стримом. Если в триггерах настроены горячие клавиши LIVE Studio, они тоже уйдут на компьютер с игрой. Оба компьютера должны быть в одной сети, команды между ними зашифрованы.</template></span></h2>
+          <p class="hint">Стримите с одного компьютера, а играете на другом? Клавиши и мышь из триггеров могут срабатывать там, где игра.</p>
+          <div class="mic-choice" id="pcRole" role="group" aria-label="Игра на другом компьютере"><button type="button" data-role="">Всё на этом компьютере</button><button type="button" data-role="stream">Здесь стрим, игра на другом</button><button type="button" data-role="game">Здесь игра</button></div>
+          <div class="vc-net" id="pcStream" hidden>
+            <ol class="pc-steps" id="pcHow"><li>На компьютере с игрой установите Triggera, откройте эту же страницу и выберите «Здесь игра». PRO и подключение к эфиру там не нужны.</li><li>Здесь нажмите «Найти компьютер» и подключитесь.</li><li>Там нажмите «Разрешить».</li></ol>
+            <div class="vc-row"><button type="button" class="btn-primary" id="pcFind">Найти компьютер</button><span class="hint vc-status" id="pcState" role="status"></span><b class="pc-code" id="pcCode" data-no-i18n></b><button type="button" class="btn-secondary" id="pcStop">Отключить</button></div>
+            <div id="pcFound"></div>
+            <div class="vc-row vs-manual" id="pcManual"><input type="text" id="pcAddress" maxlength="100" placeholder="192.168.1.6:8080" data-no-i18n><button type="button" class="btn-secondary" id="pcConnect">Подключиться по адресу</button></div>
+          </div>
+          <div class="vc-net" id="pcGame" hidden>
+            <div id="pcAsk"></div>
+            <p class="hint" id="pcWait">Жду компьютер со стримом. Там выберите «Здесь стрим, игра на другом» и нажмите «Найти компьютер». Адрес, если понадобится:<code id="pcHere" data-no-i18n></code></p>
+            <div id="pcList"></div>
+            <p class="hint">Alt+End здесь сразу снимает все эффекты. Если связь прервётся, они снимутся сами.</p>
+          </div>
         </div>
         <div class="card" data-block="profiles">
           <h2 style="margin-top:0">Профили<span class="info-tip" tabindex="0" role="button" aria-label="Подсказка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><template>Профиль сохраняет все текущие настройки формы (OBS, сцены, триггеры, триггеры по лайкам, защита, таймер неактивности) под указанным именем — заодно сохраняются и обычные настройки. «Загрузить» подставляет настройки выбранного профиля в форму и сразу применяет их.</template></span></h2>
@@ -3553,9 +3573,10 @@ function applyStreamPlatform(platform, hotkeys) {
   streamPlatform = platform === 'studio' ? 'studio' : 'obs';
   if (hotkeys !== undefined) studioHotkeys = !!hotkeys;
   document.body.classList.toggle('platform-studio', streamPlatform === 'studio');
-  document.body.classList.toggle('studio-nohotkeys', streamPlatform === 'studio' && !studioHotkeys);
+  const keysAway = pcRole() === 'stream';  // the game's keys on another computer, not those of LIVE Studio
+  document.body.classList.toggle('studio-nohotkeys', streamPlatform === 'studio' && !studioHotkeys && !keysAway);
   const hkRow = document.getElementById('studioHotkeysRow');
-  if (hkRow) hkRow.style.display = streamPlatform === 'studio' ? '' : 'none';
+  if (hkRow) hkRow.style.display = streamPlatform === 'studio' && !keysAway ? '' : 'none';
   const hkBox = document.getElementById('studioHotkeys');
   if (hkBox) hkBox.checked = studioHotkeys;
   const radio = document.querySelector('input[name="streamPlatform"][value="' + streamPlatform + '"]');
@@ -5517,6 +5538,7 @@ function showPage(name) {
   if (activePage === 'start') { connectChat(); if (deskStatus) renderDesk(deskStatus); deskPoll(); }
   if (activePage === 'triggers') { loadGifts(); tpChanged(); voicePeek(); }
   if (activePage === 'tts') voiceOpen();
+  if (activePage === 'triggers' || activePage === 'setup') pcOpen();
   if (activePage === 'overlays') { cvRender(); cvAlertOptions(); }
 }
 
@@ -6550,7 +6572,7 @@ const offActions = node => TP_ACTIONS.filter(a => offOf(node).has(a));
 
 function actAllowed(key) {
   if (key === 'obs') return streamPlatform !== 'studio';
-  if (key === 'keys') return streamPlatform !== 'studio' || studioHotkeys;
+  if (key === 'keys') return streamPlatform !== 'studio' || studioHotkeys || pcRole() === 'stream';
   if (key === 'ticker') return !disabledBlocks.has('ticker');
   if (key === 'speech') return !disabledBlocks.has('tts');
   return true;
@@ -7073,9 +7095,11 @@ function fxSync(box) {
   q('.fx-f-key').style.display = e.kind === 'key' ? '' : 'none';
   q('.fx-f-raw').style.display = e.kind.startsWith('mouse_') ? '' : 'none';
   q('.fx-label').placeholder = fxTitle(Object.assign({}, e, {label: ''}));
-  let text = T('Работает на этом компьютере. Alt+End сразу снимает все эффекты. В играх со строгим античитом за такое могут забанить.'), bad = false, button = false;
+  const pc = voice ? null : pcSays();
+  let text = pc ? T('Alt+End сразу снимает все эффекты. В играх со строгим античитом за такое могут забанить.') : T('Работает на этом компьютере. Alt+End сразу снимает все эффекты. В играх со строгим античитом за такое могут забанить.'), bad = false, button = false;
   if (e.kind === 'key' && typed && !FX_KEY_NAMES.has(e.key)) { text = T('Эту клавишу запретить нельзя. Подойдут буквы, цифры, F1–F24, пробел, Shift, Ctrl, Tab и стрелки.'); bad = true; }
   if (e.kind.startsWith('click_')) text = T('Alt+End сразу вернёт кнопки мыши. В играх, которые читают мышь напрямую (часть шутеров), одиночный клик пройдёт, а удержание нет. В играх со строгим античитом за такое могут забанить.');
+  if (pc && !bad) { text = pc.ok ? pc.text + ' ' + text : pc.text; bad = !pc.ok; }
   if (voice) {
     const on = voiceState && voiceState.config.on, there = on && (voiceState.config.mode === 'device' || voiceState.link.open);
     text = there ? T('Меняется голос, который идёт через Triggera.') : on ? T('Ссылка «Голос» сейчас не открыта в LIVE Studio или OBS, без неё эффект не сработает.') : T('Сначала направьте микрофон через Triggera, иначе голос не изменится.');
@@ -7254,6 +7278,110 @@ async function vsConnect(address) {
   const d = await voicePost('/api/mic/send', {on: true, address: address, input: document.getElementById('vsInput').value});
   vsSay = '';
   if (!d) voiceRender();
+}
+
+// ===== «Игра на другом компьютере» (pc_net.py) ===============================
+let pcState = null, pcTimer = null, pcSaves = 0, pcSay = '', pcSig = 'null';
+function pcRole() { return pcState ? pcState.role : ''; }
+function pcSays() {  // for the triggers: where their keys go
+  if (pcRole() !== 'stream') return null;
+  const t = pcState.there;
+  return t.state === 'on' ? {ok: true, text: T('Сработает на компьютере «{0}».', t.name)} : {ok: false, text: T('Компьютер с игрой не на связи, поэтому клавиши и мышь не сработают. Проверьте «Настройка» → «Игра на другом компьютере».')};
+}
+function pcTake(d) {
+  const before = pcRole();
+  pcState = d;
+  if (before !== d.role) applyStreamPlatform(streamPlatform);
+  pcRender();
+  pcNotes();
+}
+async function pcPeek() {
+  const before = pcSaves;
+  let d = null;
+  try { d = await (await fetch('/api/pc')).json(); } catch (e) { return; }
+  if (before === pcSaves && d && d.there) pcTake(d);  // an answer older than a click must not turn it back
+}
+function pcOpen() {
+  pcPeek();
+  if (!pcTimer) pcTimer = setInterval(() => {
+    if (activePage !== 'setup' && activePage !== 'triggers') { clearInterval(pcTimer); pcTimer = null; return; }
+    if (!document.hidden && pcRole()) pcPeek();
+  }, 1000);
+}
+async function pcPost(url, body, method) {
+  pcSaves++;
+  let d = null;
+  if (method) { try { d = await (await fetch(url, {method: method})).json(); } catch (e) { toast('Нет связи с программой'); } } else d = await deskPost(url, body);
+  pcSaves++;
+  if (d) pcTake(d);
+  return d;
+}
+function pcNotes() {  // under «Нажатие клавиш» of every trigger
+  const pc = pcSays(), sig = JSON.stringify(pc);
+  document.querySelectorAll('.act[data-act=keys] > .act-b').forEach(box => {
+    if ((box._pc || 'null') === sig) return;
+    box._pc = sig;
+    let note = box.querySelector('.pc-note');
+    if (!pc) { if (note) note.remove(); return; }
+    if (!note) { note = document.createElement('p'); note.setAttribute('data-no-i18n', ''); box.append(note); }
+    note.className = 'pc-note fx-warn' + (pc.ok ? ' fine' : '');
+    note.textContent = pc.text;
+  });
+  if (pcSig !== sig) { pcSig = sig; fxSyncAll(); }
+}
+function pcRender() {
+  const byId = id => document.getElementById(id), role = pcRole(), t = pcState.there, h = pcState.here;
+  byId('pcRole').querySelectorAll('[data-role]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === role)));
+  byId('pcStream').hidden = role !== 'stream';
+  byId('pcGame').hidden = role !== 'game';
+  const busy = ['asking', 'on', 'lost'].includes(t.state), box = byId('pcState');
+  byId('pcHow').hidden = busy;
+  byId('pcFind').style.display = byId('pcManual').style.display = busy ? 'none' : '';
+  byId('pcStop').style.display = busy ? '' : 'none';
+  if (busy) byId('pcFound').replaceChildren();
+  const say = {asking: T('Нажмите «Разрешить» в Triggera на компьютере «{0}».', t.name) + (t.code ? ' ' + T('Код там должен быть таким же:') : ''), refused: T('На том компьютере отказали. Найдите его ещё раз.'),
+    on: T('Подключено. Клавиши и мышь срабатывают на «{0}».', t.name) + (t.delay_ms ? ' ' + T('Задержка {0} мс.', t.delay_ms) : ''), lost: T('Нет связи с «{0}». Подключаюсь снова…', t.name)}[t.state] || pcSay;
+  if (box.textContent !== say) box.textContent = say;
+  box.className = 'hint vc-status' + (t.state === 'on' ? ' ok' : ['asking', 'refused', 'lost'].includes(t.state) ? ' bad' : '');
+  byId('pcCode').textContent = t.code || '';
+  byId('pcHere').textContent = h.address || '';
+  byId('pcWait').hidden = h.computers.some(c => c.online);
+  drawOnce(byId('pcAsk'), JSON.stringify(h.asking), () => h.asking.map(q => {
+    const row = netRow(T('Компьютер «{0}» хочет управлять клавишами и мышью здесь. На том компьютере должен быть такой же код:', q.name), [
+      [T('Разрешить'), 'btn-primary', () => pcPost('/api/pc/allow', {id: q.id, ok: true})], [T('Отклонить'), 'btn-secondary', () => pcPost('/api/pc/allow', {id: q.id, ok: false})]]);
+    const code = document.createElement('b');
+    code.className = 'pc-code'; code.textContent = q.code; code.setAttribute('data-no-i18n', '');
+    row.children[0].after(code);
+    return row;
+  }));
+  drawOnce(byId('pcList'), JSON.stringify(h.computers), () => h.computers.map(c => netRow('🖥 ' + c.name + ' · ' + (c.online ? T('на связи') : T('не на связи')), [
+    [T('Отключить'), 'btn-secondary', async () => { if (await askUser(T('Отключить «{0}»? Чтобы вернуть его, понадобится новое разрешение.', c.name), 'Отключить')) pcPost('/api/pc/computers/' + c.id, null, 'DELETE'); }]])));
+}
+async function pcFind() {
+  const byId = id => document.getElementById(id);
+  byId('pcFind').disabled = true; pcSay = T('ищу…'); pcRender();
+  let found = [];
+  try { found = (await (await fetch('/api/pc/find')).json()).computers || []; } catch (e) {}
+  byId('pcFind').disabled = false;
+  pcSay = found.length ? '' : T('Не нашёл. Проверьте, что оба компьютера в одной сети, на том запущена Triggera и выбрано «Здесь игра», а брандмауэр Windows её не блокирует. Можно вписать адрес вручную.');
+  byId('pcFound').replaceChildren(...found.map(c => netRow('🖥 ' + c.name + ' · ' + c.address, [[T('Подключить'), 'btn-primary', () => pcConnect(c.address)]])));
+  pcRender();
+}
+async function pcConnect(address) {
+  pcSay = T('подключаюсь…'); pcRender();
+  const d = await pcPost('/api/pc/connect', {address: address});
+  pcSay = '';
+  if (!d) pcRender();
+}
+function setupPc() {
+  const byId = id => document.getElementById(id);
+  byId('pcRole').addEventListener('click', e => { const b = e.target.closest('[data-role]'); if (b && pcState && b.dataset.role !== pcRole()) { pcSay = ''; byId('pcFound').replaceChildren(); pcPost('/api/pc/role', {role: b.dataset.role}); } });
+  byId('pcFind').addEventListener('click', pcFind);
+  byId('pcStop').addEventListener('click', () => pcPost('/api/pc/connect', {}));
+  byId('pcConnect').addEventListener('click', () => { const a = byId('pcAddress').value.trim(); if (a) pcConnect(a); else byId('pcAddress').focus(); });
+  byId('pcAddress').addEventListener('keydown', e => { if (e.key === 'Enter') byId('pcConnect').click(); });
+  byId('pcAddress').setAttribute('aria-label', T('Подключиться по адресу'));
+  pcPeek();
 }
 
 // --- «Настройки микрофона» (mic_dsp.py) ---
@@ -8055,6 +8183,8 @@ function deskRenderFx() {
   if (list.length > 1) html += '<button type="button" class="btn-secondary" data-fx="">Снять все эффекты</button>';
   const v = deskData.voice || {}, live = deskStatus && (deskStatus.tiktok_running || Object.values(deskStatus.live || {}).some(p => p && p.running));
   if (live && v.on && (v.state !== 'on' ? v.state !== 'starting' : v.mode !== 'device' && !(v.link || {}).open)) html += '<p class="fx-warn bad">Ваш голос не идёт в эфир! Откройте ссылку «Голос» в LIVE Studio или OBS либо включите там обычный микрофон.</p>';
+  const pc = deskData.pc || {};
+  if (pc.on && pc.state !== 'on') html += '<p class="fx-warn bad">Компьютер с игрой не на связи: клавиши и эффекты с клавишами и мышью пропускаются.</p>';
   if (list.length && deskData.effects_warning === 'admin') html += '<p class="fx-warn">Игра запущена от имени администратора и может не поддаться эффекту. Запустите Triggera тоже от имени администратора.</p>';
   if (box._html !== html) { box._html = html; box.innerHTML = html; }
 }
@@ -8972,6 +9102,7 @@ setupOverlayEditor();
 setupTriggersPage();
 setupDesk();
 setupVoice();
+setupPc();
 setupLayers();
 setupCanvas();
 setupTutorial();

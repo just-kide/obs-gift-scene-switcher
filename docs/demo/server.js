@@ -126,7 +126,8 @@
   function keysOf(t) { return off(t, 'keys') ? '' : t.keys || ''; }
   // «Эффект на время»: only the countdown, nothing happens to the visitor's own keys and mouse.
   var effects = {}, voice = {on: false, mode: 'link', input: '', output: ''},
-    micSet = {gain: 0, noise: 0, lowcut: 0, gate: -80, low: 0, mid: 0, high: 0, comp: 0, deess: 0};
+    micSet = {gain: 0, noise: 0, lowcut: 0, gate: -80, low: 0, mid: 0, high: 0, comp: 0, deess: 0},
+    pcRole = '';
   function effectOf(t) { var e = t.effect || {}; return e.kind && !off(t, 'effect') && (e.kind !== 'key' || e.key) ? e : null; }
   function effectList() { return Object.keys(effects).map(function (k) { var e = effects[k]; return Object.assign({}, e, {left: Math.max(0, e.until - now())}); }).filter(function (e) { return e.left > 0; }); }
   function startEffect(e, short) {
@@ -533,7 +534,13 @@
     if (post && path === '/api/network') { var net = DATA.answers[path]; net.remote = !!body.remote; net.base = net.remote ? net.name : net.here; return ok(net); }
     if (path === '/api/news') return ok({items: []});
     if (path === '/api/news/read') return ok({unread: 0, sig: ''});
-    if (path === '/api/mic/find') return ok({computers: []});
+    if (path === '/api/mic/find' || path === '/api/pc/find') return ok({computers: []});
+    if (path.indexOf('/api/pc') === 0) {
+      if (path === '/api/pc/role') pcRole = body.role || '';
+      if (path === '/api/pc/connect' && body.address) return {status: 400, body: {detail: 'Тот компьютер не отвечает. Проверьте, что там запущена Triggera и выбрано «Здесь игра»'}, headers: {}};
+      return ok({role: pcRole, here: {open: pcRole === 'game', address: '192.168.1.5:8080', asking: [], computers: [], name: ''},
+        there: {on: pcRole === 'stream', state: pcRole === 'stream' ? 'none' : 'off', name: '', address: '', code: '', warning: '', delay_ms: null}});
+    }
     if (path.indexOf('/api/voice') === 0 || path.indexOf('/api/mic/') === 0) {
       if (path === '/api/voice/devices') return ok({inputs: ['USB Microphone'], outputs: []});
       if (post && path === '/api/voice') voice = {on: !!body.on, mode: body.mode === 'device' ? 'device' : 'link', input: body.input || '', output: ''};

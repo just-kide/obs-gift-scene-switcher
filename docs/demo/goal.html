@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex"><script src="server.js?v=bff5bba4"></script>
+<head><meta name="robots" content="noindex"><script src="server.js?v=5c8764e7"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Цель эфира</title>
@@ -86,7 +86,7 @@ function setLook(el, look) {
 }
 
 if (document.documentElement.dataset.look) setLook(document.documentElement, JSON.parse(document.documentElement.dataset.look));
-const APP_VERSION = '1.0.19';
+const APP_VERSION = '1.0.20';
 const PARAMS = new URLSearchParams(location.search);
 const PREVIEW = PARAMS.has('preview');
 const T = window.T || function (s) { let v = String(s); for (let i = 1; i < arguments.length; i++) v = v.split('{' + (i - 1) + '}').join(arguments[i]); return v; };
